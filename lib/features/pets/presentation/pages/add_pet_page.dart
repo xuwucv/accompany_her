@@ -52,174 +52,178 @@ class _AddPetPageState extends ConsumerState<AddPetPage> {
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.addPetTitle)),
-      body: SafeArea(
-        child: Column(
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(
-                AppSpacing.md,
-                AppSpacing.sm,
-                AppSpacing.md,
-                0,
+      body: GestureDetector(
+        behavior: HitTestBehavior.translucent,
+        onTap: _dismissKeyboard,
+        child: SafeArea(
+          child: Column(
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(
+                  AppSpacing.md,
+                  AppSpacing.sm,
+                  AppSpacing.md,
+                  0,
+                ),
+                child: TweenAnimationBuilder<double>(
+                  tween: Tween(begin: 0, end: progress),
+                  duration: AppDuration.normal,
+                  builder: (context, value, child) {
+                    return LinearProgressIndicator(value: value);
+                  },
+                ),
               ),
-              child: TweenAnimationBuilder<double>(
-                tween: Tween(begin: 0, end: progress),
-                duration: AppDuration.normal,
-                builder: (context, value, child) {
-                  return LinearProgressIndicator(value: value);
-                },
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(
-                AppSpacing.md,
-                AppSpacing.sm,
-                AppSpacing.md,
-                0,
-              ),
-              child: Row(
-                children: [
-                  Text(
-                    l10n.stepProgress(_stepIndex + 1, _stepsCount),
-                    style: Theme.of(context).textTheme.labelLarge,
-                  ),
-                  const Spacer(),
-                  AnimatedSwitcher(
-                    duration: AppDuration.normal,
-                    child: Text(
-                      _stepTitle,
-                      key: ValueKey(_stepTitle),
-                      style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                        color: Theme.of(context).colorScheme.primary,
-                      ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(
+                  AppSpacing.md,
+                  AppSpacing.sm,
+                  AppSpacing.md,
+                  0,
+                ),
+                child: Row(
+                  children: [
+                    Text(
+                      l10n.stepProgress(_stepIndex + 1, _stepsCount),
+                      style: Theme.of(context).textTheme.labelLarge,
                     ),
-                  ),
-                ],
-              ),
-            ),
-            Expanded(
-              child: PageView(
-                controller: _pageController,
-                physics: const NeverScrollableScrollPhysics(),
-                children: [
-                  _AvatarStep(
-                    avatarBytes: _avatarBytes,
-                    isPickingImage: _isPickingImage,
-                    onPickImage: _pickAvatarImage,
-                    onUseDefault: () {
-                      setState(() {
-                        _avatarKey = 'pet';
-                        _avatarBytes = null;
-                        _errorText = null;
-                      });
-                    },
-                  ),
-                  _TextStep(
-                    title: l10n.petNameStepTitle,
-                    subtitle: l10n.petNameStepSubtitle,
-                    controller: _nameController,
-                    labelText: l10n.petNameLabel,
-                    hintText: l10n.petNameHint,
-                    autofocus: true,
-                    onSubmitted: (_) => _next(),
-                  ),
-                  _KindStep(
-                    selectedSpeciesKey: _speciesKey,
-                    selectedBreedKey: _breedKey,
-                    onSpeciesSelected: (value) {
-                      setState(() {
-                        _speciesKey = value;
-                        _breedKey = _defaultBreedKey(value);
-                        _errorText = null;
-                      });
-                    },
-                    onBreedSelected: (value) {
-                      setState(() {
-                        _breedKey = value;
-                        _errorText = null;
-                      });
-                    },
-                  ),
-                  _AgeStep(
-                    title: l10n.petAgeStepTitle,
-                    subtitle: l10n.petAgeStepSubtitle,
-                    selectedYears: _ageYears,
-                    selectedMonths: _ageMonths,
-                    onYearsChanged: (value) {
-                      setState(() {
-                        _ageYears = value;
-                        _errorText = null;
-                      });
-                    },
-                    onMonthsChanged: (value) {
-                      setState(() {
-                        _ageMonths = value;
-                        _errorText = null;
-                      });
-                    },
-                  ),
-                  _TextStep(
-                    title: l10n.nextCareStepTitle,
-                    subtitle: l10n.nextCareStepSubtitle,
-                    controller: _nextCareController,
-                    labelText: l10n.nextCareLabel,
-                    hintText: l10n.nextCareHint,
-                    textInputAction: TextInputAction.done,
-                    onSubmitted: (_) => _submit(),
-                  ),
-                ],
-              ),
-            ),
-            AnimatedSwitcher(
-              duration: AppDuration.normal,
-              child: _errorText == null
-                  ? const SizedBox(height: AppSpacing.md)
-                  : Padding(
-                      key: ValueKey(_errorText),
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: AppSpacing.md,
-                      ),
-                      child: Align(
-                        alignment: Alignment.centerLeft,
-                        child: Text(
-                          _errorText!,
-                          style: TextStyle(
-                            color: Theme.of(context).colorScheme.error,
-                          ),
+                    const Spacer(),
+                    AnimatedSwitcher(
+                      duration: AppDuration.normal,
+                      child: Text(
+                        _stepTitle,
+                        key: ValueKey(_stepTitle),
+                        style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                          color: Theme.of(context).colorScheme.primary,
                         ),
                       ),
                     ),
-            ),
-            Padding(
-              padding: const EdgeInsets.all(AppSpacing.md),
-              child: Row(
-                children: [
-                  OutlinedButton.icon(
-                    onPressed: _stepIndex == 0 || _isSaving ? null : _back,
-                    icon: const Icon(Icons.arrow_back),
-                    label: Text(l10n.back),
-                  ),
-                  const Spacer(),
-                  FilledButton.icon(
-                    onPressed: _isSaving ? null : _primaryAction,
-                    icon: _isSaving
-                        ? const SizedBox.square(
-                            dimension: 18,
-                            child: CircularProgressIndicator(strokeWidth: 2),
-                          )
-                        : Icon(
-                            _stepIndex == _stepsCount - 1
-                                ? Icons.check
-                                : Icons.arrow_forward,
-                          ),
-                    label: Text(
-                      _stepIndex == _stepsCount - 1 ? l10n.save : l10n.next,
-                    ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
-          ],
+              Expanded(
+                child: PageView(
+                  controller: _pageController,
+                  physics: const NeverScrollableScrollPhysics(),
+                  children: [
+                    _AvatarStep(
+                      avatarBytes: _avatarBytes,
+                      isPickingImage: _isPickingImage,
+                      onPickImage: _pickAvatarImage,
+                      onUseDefault: () {
+                        setState(() {
+                          _avatarKey = 'pet';
+                          _avatarBytes = null;
+                          _errorText = null;
+                        });
+                      },
+                    ),
+                    _TextStep(
+                      title: l10n.petNameStepTitle,
+                      subtitle: l10n.petNameStepSubtitle,
+                      controller: _nameController,
+                      labelText: l10n.petNameLabel,
+                      hintText: l10n.petNameHint,
+                      autofocus: true,
+                      onSubmitted: (_) => _next(),
+                    ),
+                    _KindStep(
+                      selectedSpeciesKey: _speciesKey,
+                      selectedBreedKey: _breedKey,
+                      onSpeciesSelected: (value) {
+                        setState(() {
+                          _speciesKey = value;
+                          _breedKey = _defaultBreedKey(value);
+                          _errorText = null;
+                        });
+                      },
+                      onBreedSelected: (value) {
+                        setState(() {
+                          _breedKey = value;
+                          _errorText = null;
+                        });
+                      },
+                    ),
+                    _AgeStep(
+                      title: l10n.petAgeStepTitle,
+                      subtitle: l10n.petAgeStepSubtitle,
+                      selectedYears: _ageYears,
+                      selectedMonths: _ageMonths,
+                      onYearsChanged: (value) {
+                        setState(() {
+                          _ageYears = value;
+                          _errorText = null;
+                        });
+                      },
+                      onMonthsChanged: (value) {
+                        setState(() {
+                          _ageMonths = value;
+                          _errorText = null;
+                        });
+                      },
+                    ),
+                    _TextStep(
+                      title: l10n.nextCareStepTitle,
+                      subtitle: l10n.nextCareStepSubtitle,
+                      controller: _nextCareController,
+                      labelText: l10n.nextCareLabel,
+                      hintText: l10n.nextCareHint,
+                      textInputAction: TextInputAction.done,
+                      onSubmitted: (_) => _submit(),
+                    ),
+                  ],
+                ),
+              ),
+              AnimatedSwitcher(
+                duration: AppDuration.normal,
+                child: _errorText == null
+                    ? const SizedBox(height: AppSpacing.md)
+                    : Padding(
+                        key: ValueKey(_errorText),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: AppSpacing.md,
+                        ),
+                        child: Align(
+                          alignment: Alignment.centerLeft,
+                          child: Text(
+                            _errorText!,
+                            style: TextStyle(
+                              color: Theme.of(context).colorScheme.error,
+                            ),
+                          ),
+                        ),
+                      ),
+              ),
+              Padding(
+                padding: const EdgeInsets.all(AppSpacing.md),
+                child: Row(
+                  children: [
+                    OutlinedButton.icon(
+                      onPressed: _stepIndex == 0 || _isSaving ? null : _back,
+                      icon: const Icon(Icons.arrow_back),
+                      label: Text(l10n.back),
+                    ),
+                    const Spacer(),
+                    FilledButton.icon(
+                      onPressed: _isSaving ? null : _primaryAction,
+                      icon: _isSaving
+                          ? const SizedBox.square(
+                              dimension: 18,
+                              child: CircularProgressIndicator(strokeWidth: 2),
+                            )
+                          : Icon(
+                              _stepIndex == _stepsCount - 1
+                                  ? Icons.check
+                                  : Icons.arrow_forward,
+                            ),
+                      label: Text(
+                        _stepIndex == _stepsCount - 1 ? l10n.save : l10n.next,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -238,6 +242,8 @@ class _AddPetPageState extends ConsumerState<AddPetPage> {
   }
 
   void _primaryAction() {
+    _dismissKeyboard();
+
     if (_stepIndex == _stepsCount - 1) {
       _submit();
     } else {
@@ -246,6 +252,8 @@ class _AddPetPageState extends ConsumerState<AddPetPage> {
   }
 
   void _back() {
+    _dismissKeyboard();
+
     setState(() {
       _stepIndex -= 1;
       _errorText = null;
@@ -254,6 +262,8 @@ class _AddPetPageState extends ConsumerState<AddPetPage> {
   }
 
   void _next() {
+    _dismissKeyboard();
+
     if (!_validateStep(_stepIndex)) {
       return;
     }
@@ -263,6 +273,10 @@ class _AddPetPageState extends ConsumerState<AddPetPage> {
       _errorText = null;
     });
     _animateToStep();
+  }
+
+  void _dismissKeyboard() {
+    FocusManager.instance.primaryFocus?.unfocus();
   }
 
   bool _validateStep(int stepIndex) {

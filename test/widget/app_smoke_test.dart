@@ -2,8 +2,13 @@ import 'package:chongji/app/app.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+  });
+
   testWidgets('shows empty pet state', (tester) async {
     await tester.pumpWidget(const ProviderScope(child: ChongjiApp()));
     await tester.pumpAndSettle();
@@ -38,6 +43,13 @@ void main() {
     expect(find.text('小栗'), findsOneWidget);
     expect(find.text('British Shorthair · 6 mo'), findsOneWidget);
     expect(find.text('No notes yet'), findsOneWidget);
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pumpWidget(const ProviderScope(child: ChongjiApp()));
+    await tester.pumpAndSettle();
+
+    expect(find.text('小栗'), findsOneWidget);
+    expect(find.text('British Shorthair · 6 mo'), findsOneWidget);
   });
 }
 

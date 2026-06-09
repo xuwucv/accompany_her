@@ -1,12 +1,12 @@
 import '../../domain/entities/pet.dart';
 import '../../domain/repositories/pet_repository.dart';
-import '../datasources/in_memory_pet_datasource.dart';
+import '../datasources/local_pet_datasource.dart';
 import '../mappers/pet_mapper.dart';
 
 class PetRepositoryImpl implements PetRepository {
   const PetRepositoryImpl(this._datasource);
 
-  final InMemoryPetDatasource _datasource;
+  final LocalPetDatasource _datasource;
 
   @override
   Future<List<Pet>> watchPets() async {
