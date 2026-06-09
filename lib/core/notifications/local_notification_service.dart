@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:app_settings/app_settings.dart';
 import 'package:alarm/alarm.dart';
 import 'package:auto_start_flutter/auto_start_flutter.dart' as auto_start;
@@ -18,6 +20,18 @@ class LocalNotificationService {
 
   static const _autoStartConfirmedKey = 'reminder_auto_start_confirmed';
   static const _alarmKitIdPrefix = 'alarmkit_id_';
+  static final _notificationTapController =
+      StreamController<String>.broadcast();
+  static final _pendingNotificationTapReminderIds = <String>[];
+
+  static Stream<String> get notificationTaps =>
+      _notificationTapController.stream;
+
+  static List<String> consumePendingNotificationTapReminderIds() {
+    final reminderIds = List<String>.of(_pendingNotificationTapReminderIds);
+    _pendingNotificationTapReminderIds.clear();
+    return reminderIds;
+  }
 
   final FlutterLocalNotificationsPlugin _notifications =
       FlutterLocalNotificationsPlugin();
@@ -50,7 +64,18 @@ class LocalNotificationService {
         ),
       );
 
-      await _notifications.initialize(settings: initializationSettings);
+      await _notifications.initialize(
+        settings: initializationSettings,
+        onDidReceiveNotificationResponse: _handleNotificationResponse,
+      );
+
+      final launchDetails = await _notifications
+          .getNotificationAppLaunchDetails();
+      final launchPayload = launchDetails?.notificationResponse?.payload;
+      if (launchDetails?.didNotificationLaunchApp == true &&
+          launchPayload != null) {
+        _publishNotificationTap(launchPayload);
+      }
 
       _isInitialized = true;
     } catch (error, stackTrace) {
@@ -616,5 +641,19 @@ class LocalNotificationService {
       DateTime.saturday => Weekday.saturday,
       _ => Weekday.sunday,
     };
+  }
+
+  void _handleNotificationResponse(NotificationResponse response) {
+    final payload = response.payload;
+    if (payload == null || payload.isEmpty) {
+      return;
+    }
+
+    _publishNotificationTap(payload);
+  }
+
+  void _publishNotificationTap(String reminderId) {
+    _pendingNotificationTapReminderIds.add(reminderId);
+    _notificationTapController.add(reminderId);
   }
 }

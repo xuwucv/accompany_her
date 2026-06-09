@@ -4,6 +4,7 @@ import 'package:alarm/alarm.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../core/notifications/local_notification_service.dart';
 import '../features/care_reminders/domain/entities/care_reminder.dart';
 import '../features/care_reminders/presentation/providers/care_reminders_providers.dart';
 import '../l10n/app_localizations.dart';
@@ -51,6 +52,7 @@ class _WeakReminderPopupListenerState
   final _shownDueKeys = <String>{};
   late final DateTime _startedAt;
   Timer? _timer;
+  StreamSubscription<String>? _notificationTapSubscription;
   String? _visibleReminderKey;
 
   @override
@@ -59,11 +61,20 @@ class _WeakReminderPopupListenerState
     _startedAt = DateTime.now();
     WidgetsBinding.instance.addPostFrameCallback((_) => _checkDueReminders());
     _timer = Timer.periodic(_checkInterval, (_) => _checkDueReminders());
+    _notificationTapSubscription = LocalNotificationService.notificationTaps
+        .listen(_handleNotificationTap);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      for (final reminderId
+          in LocalNotificationService.consumePendingNotificationTapReminderIds()) {
+        _handleNotificationTap(reminderId);
+      }
+    });
   }
 
   @override
   void dispose() {
     _timer?.cancel();
+    _notificationTapSubscription?.cancel();
     super.dispose();
   }
 
@@ -100,7 +111,44 @@ class _WeakReminderPopupListenerState
     }
   }
 
-  Future<void> _showReminderDialog(CareReminder reminder, String dueKey) async {
+  Future<void> _handleNotificationTap(String reminderId) async {
+    if (!mounted || _visibleReminderKey != null) {
+      return;
+    }
+
+    final reminder = await _findReminder(reminderId);
+    if (reminder == null || !mounted) {
+      return;
+    }
+
+    await _showReminderDialog(
+      reminder,
+      'notification-$reminderId-${DateTime.now().millisecondsSinceEpoch}',
+      checkNextAfterDismiss: false,
+    );
+  }
+
+  Future<CareReminder?> _findReminder(String reminderId) async {
+    final useCase = ref.read(getCareRemindersUseCaseProvider);
+    final reminders = <CareReminder>[
+      ...await useCase.call(),
+      ...await useCase.reminded(limit: 50),
+    ];
+
+    for (final reminder in reminders) {
+      if (reminder.id == reminderId) {
+        return reminder;
+      }
+    }
+
+    return null;
+  }
+
+  Future<void> _showReminderDialog(
+    CareReminder reminder,
+    String dueKey, {
+    bool checkNextAfterDismiss = true,
+  }) async {
     _visibleReminderKey = dueKey;
     _shownDueKeys.add(dueKey);
 
@@ -133,7 +181,7 @@ class _WeakReminderPopupListenerState
     );
 
     _visibleReminderKey = null;
-    if (mounted) {
+    if (mounted && checkNextAfterDismiss) {
       await _checkDueReminders();
     }
   }
