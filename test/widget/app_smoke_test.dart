@@ -1,16 +1,14 @@
 import 'package:chongji/app/app.dart';
+import 'package:chongji/app/app_providers.dart';
+import 'package:chongji/core/database/app_database.dart';
+import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
-  setUp(() {
-    SharedPreferences.setMockInitialValues({});
-  });
-
   testWidgets('shows empty pet state', (tester) async {
-    await tester.pumpWidget(const ProviderScope(child: ChongjiApp()));
+    await tester.pumpChongjiApp();
     await tester.pumpAndSettle();
 
     expect(find.text('Chongji'), findsOneWidget);
@@ -18,7 +16,10 @@ void main() {
   });
 
   testWidgets('adds a pet from the add pet page', (tester) async {
-    await tester.pumpWidget(const ProviderScope(child: ChongjiApp()));
+    final database = AppDatabase.forTesting(NativeDatabase.memory());
+    addTearDown(database.close);
+
+    await tester.pumpChongjiApp(database: database);
     await tester.pumpAndSettle();
 
     await tester.tap(find.byTooltip('Add pet'));
@@ -45,7 +46,7 @@ void main() {
     expect(find.text('No notes yet'), findsOneWidget);
 
     await tester.pumpWidget(const SizedBox.shrink());
-    await tester.pumpWidget(const ProviderScope(child: ChongjiApp()));
+    await tester.pumpChongjiApp(database: database);
     await tester.pumpAndSettle();
 
     expect(find.text('小栗'), findsOneWidget);
@@ -53,7 +54,10 @@ void main() {
   });
 
   testWidgets('logs a care record for an existing pet', (tester) async {
-    await tester.pumpWidget(const ProviderScope(child: ChongjiApp()));
+    final database = AppDatabase.forTesting(NativeDatabase.memory());
+    addTearDown(database.close);
+
+    await tester.pumpChongjiApp(database: database);
     await tester.pumpAndSettle();
 
     await tester.tap(find.byTooltip('Add pet'));
@@ -91,7 +95,7 @@ void main() {
     expect(find.text('Dry food 45g'), findsOneWidget);
 
     await tester.pumpWidget(const SizedBox.shrink());
-    await tester.pumpWidget(const ProviderScope(child: ChongjiApp()));
+    await tester.pumpChongjiApp(database: database);
     await tester.pumpAndSettle();
 
     expect(find.text('Nugget · Feeding'), findsOneWidget);
@@ -100,6 +104,21 @@ void main() {
 }
 
 extension on WidgetTester {
+  Future<void> pumpChongjiApp({AppDatabase? database}) async {
+    final appDatabase =
+        database ?? AppDatabase.forTesting(NativeDatabase.memory());
+    if (database == null) {
+      addTearDown(appDatabase.close);
+    }
+
+    await pumpWidget(
+      ProviderScope(
+        overrides: [appDatabaseProvider.overrideWithValue(appDatabase)],
+        child: const ChongjiApp(),
+      ),
+    );
+  }
+
   Future<void> pumpFlowAnimation() async {
     await pump();
     await pump(const Duration(milliseconds: 500));
