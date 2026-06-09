@@ -13,6 +13,40 @@
     }
   },
   "quickRecord": "Log care",
+  "careRecordTitle": "Log care",
+  "careRecordPetLabel": "Choose pet",
+  "careRecordTypeTitle": "Care type",
+  "careRecordDetailLabel": "Record detail",
+  "careRecordDetailHint": "Example: 60g chicken breast",
+  "careRecordNoteLabel": "Note (optional)",
+  "careRecordNoteHint": "Example: Appetite normal, good energy",
+  "careRecordSaveSuccess": "Care record saved",
+  "careRecordPetRequired": "Please choose a pet first",
+  "careRecordDetailRequired": "Please enter the record detail",
+  "careRecordNoPetsTitle": "Add a pet first",
+  "careRecordNoPetsDescription": "Add a pet before tracking feeding, deworming, baths, vaccines, and weight changes.",
+  "careRecordAddPetAction": "Add pet",
+  "careTypeFeeding": "Feeding",
+  "careTypeDeworming": "Deworming",
+  "careTypeBath": "Bath",
+  "careTypeVaccine": "Vaccine",
+  "careTypeWeight": "Weight",
+  "careRecordHistoryTitle": "Recent records",
+  "emptyCareRecordsTitle": "No care records yet",
+  "emptyCareRecordsDescription": "Tap Log care to track feeding, deworming, baths, vaccines, and weight changes.",
+  "careRecordTimeToday": "Today {time}",
+  "@careRecordTimeToday": {
+    "placeholders": {
+      "time": {}
+    }
+  },
+  "careRecordTimeDate": "{date} {time}",
+  "@careRecordTimeDate": {
+    "placeholders": {
+      "date": {},
+      "time": {}
+    }
+  },
   "addPetTitle": "Add pet",
   "stepProgress": "Step {current} / {total}",
   "@stepProgress": {

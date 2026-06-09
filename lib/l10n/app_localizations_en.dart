@@ -37,6 +37,81 @@ class AppLocalizationsEn extends AppLocalizations {
   String get quickRecord => 'Log care';
 
   @override
+  String get careRecordTitle => 'Log care';
+
+  @override
+  String get careRecordPetLabel => 'Choose pet';
+
+  @override
+  String get careRecordTypeTitle => 'Care type';
+
+  @override
+  String get careRecordDetailLabel => 'Record detail';
+
+  @override
+  String get careRecordDetailHint => 'Example: 60g chicken breast';
+
+  @override
+  String get careRecordNoteLabel => 'Note (optional)';
+
+  @override
+  String get careRecordNoteHint => 'Example: Appetite normal, good energy';
+
+  @override
+  String get careRecordSaveSuccess => 'Care record saved';
+
+  @override
+  String get careRecordPetRequired => 'Please choose a pet first';
+
+  @override
+  String get careRecordDetailRequired => 'Please enter the record detail';
+
+  @override
+  String get careRecordNoPetsTitle => 'Add a pet first';
+
+  @override
+  String get careRecordNoPetsDescription =>
+      'Add a pet before tracking feeding, deworming, baths, vaccines, and weight changes.';
+
+  @override
+  String get careRecordAddPetAction => 'Add pet';
+
+  @override
+  String get careTypeFeeding => 'Feeding';
+
+  @override
+  String get careTypeDeworming => 'Deworming';
+
+  @override
+  String get careTypeBath => 'Bath';
+
+  @override
+  String get careTypeVaccine => 'Vaccine';
+
+  @override
+  String get careTypeWeight => 'Weight';
+
+  @override
+  String get careRecordHistoryTitle => 'Recent records';
+
+  @override
+  String get emptyCareRecordsTitle => 'No care records yet';
+
+  @override
+  String get emptyCareRecordsDescription =>
+      'Tap Log care to track feeding, deworming, baths, vaccines, and weight changes.';
+
+  @override
+  String careRecordTimeToday(Object time) {
+    return 'Today $time';
+  }
+
+  @override
+  String careRecordTimeDate(Object date, Object time) {
+    return '$date $time';
+  }
+
+  @override
   String get addPetTitle => 'Add pet';
 
   @override

@@ -146,6 +146,144 @@ abstract class AppLocalizations {
   /// **'记一笔'**
   String get quickRecord;
 
+  /// No description provided for @careRecordTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'记一笔照护'**
+  String get careRecordTitle;
+
+  /// No description provided for @careRecordPetLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'选择宠物'**
+  String get careRecordPetLabel;
+
+  /// No description provided for @careRecordTypeTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'照护类型'**
+  String get careRecordTypeTitle;
+
+  /// No description provided for @careRecordDetailLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'记录内容'**
+  String get careRecordDetailLabel;
+
+  /// No description provided for @careRecordDetailHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'例如：鸡胸肉 60g'**
+  String get careRecordDetailHint;
+
+  /// No description provided for @careRecordNoteLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'备注（选填）'**
+  String get careRecordNoteLabel;
+
+  /// No description provided for @careRecordNoteHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'例如：食欲正常，精神很好'**
+  String get careRecordNoteHint;
+
+  /// No description provided for @careRecordSaveSuccess.
+  ///
+  /// In zh, this message translates to:
+  /// **'照护记录已保存'**
+  String get careRecordSaveSuccess;
+
+  /// No description provided for @careRecordPetRequired.
+  ///
+  /// In zh, this message translates to:
+  /// **'请先选择宠物'**
+  String get careRecordPetRequired;
+
+  /// No description provided for @careRecordDetailRequired.
+  ///
+  /// In zh, this message translates to:
+  /// **'请填写记录内容'**
+  String get careRecordDetailRequired;
+
+  /// No description provided for @careRecordNoPetsTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'先添加宠物'**
+  String get careRecordNoPetsTitle;
+
+  /// No description provided for @careRecordNoPetsDescription.
+  ///
+  /// In zh, this message translates to:
+  /// **'添加宠物后才能记录喂食、驱虫、洗澡、疫苗和体重变化。'**
+  String get careRecordNoPetsDescription;
+
+  /// No description provided for @careRecordAddPetAction.
+  ///
+  /// In zh, this message translates to:
+  /// **'去添加'**
+  String get careRecordAddPetAction;
+
+  /// No description provided for @careTypeFeeding.
+  ///
+  /// In zh, this message translates to:
+  /// **'喂食'**
+  String get careTypeFeeding;
+
+  /// No description provided for @careTypeDeworming.
+  ///
+  /// In zh, this message translates to:
+  /// **'驱虫'**
+  String get careTypeDeworming;
+
+  /// No description provided for @careTypeBath.
+  ///
+  /// In zh, this message translates to:
+  /// **'洗澡'**
+  String get careTypeBath;
+
+  /// No description provided for @careTypeVaccine.
+  ///
+  /// In zh, this message translates to:
+  /// **'疫苗'**
+  String get careTypeVaccine;
+
+  /// No description provided for @careTypeWeight.
+  ///
+  /// In zh, this message translates to:
+  /// **'体重'**
+  String get careTypeWeight;
+
+  /// No description provided for @careRecordHistoryTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'最近记录'**
+  String get careRecordHistoryTitle;
+
+  /// No description provided for @emptyCareRecordsTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'还没有照护记录'**
+  String get emptyCareRecordsTitle;
+
+  /// No description provided for @emptyCareRecordsDescription.
+  ///
+  /// In zh, this message translates to:
+  /// **'点击右下角记一笔，开始记录喂食、驱虫、洗澡、疫苗和体重变化。'**
+  String get emptyCareRecordsDescription;
+
+  /// No description provided for @careRecordTimeToday.
+  ///
+  /// In zh, this message translates to:
+  /// **'今天 {time}'**
+  String careRecordTimeToday(Object time);
+
+  /// No description provided for @careRecordTimeDate.
+  ///
+  /// In zh, this message translates to:
+  /// **'{date} {time}'**
+  String careRecordTimeDate(Object date, Object time);
+
   /// No description provided for @addPetTitle.
   ///
   /// In zh, this message translates to:

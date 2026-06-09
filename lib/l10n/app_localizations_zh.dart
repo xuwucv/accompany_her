@@ -35,6 +35,79 @@ class AppLocalizationsZh extends AppLocalizations {
   String get quickRecord => '记一笔';
 
   @override
+  String get careRecordTitle => '记一笔照护';
+
+  @override
+  String get careRecordPetLabel => '选择宠物';
+
+  @override
+  String get careRecordTypeTitle => '照护类型';
+
+  @override
+  String get careRecordDetailLabel => '记录内容';
+
+  @override
+  String get careRecordDetailHint => '例如：鸡胸肉 60g';
+
+  @override
+  String get careRecordNoteLabel => '备注（选填）';
+
+  @override
+  String get careRecordNoteHint => '例如：食欲正常，精神很好';
+
+  @override
+  String get careRecordSaveSuccess => '照护记录已保存';
+
+  @override
+  String get careRecordPetRequired => '请先选择宠物';
+
+  @override
+  String get careRecordDetailRequired => '请填写记录内容';
+
+  @override
+  String get careRecordNoPetsTitle => '先添加宠物';
+
+  @override
+  String get careRecordNoPetsDescription => '添加宠物后才能记录喂食、驱虫、洗澡、疫苗和体重变化。';
+
+  @override
+  String get careRecordAddPetAction => '去添加';
+
+  @override
+  String get careTypeFeeding => '喂食';
+
+  @override
+  String get careTypeDeworming => '驱虫';
+
+  @override
+  String get careTypeBath => '洗澡';
+
+  @override
+  String get careTypeVaccine => '疫苗';
+
+  @override
+  String get careTypeWeight => '体重';
+
+  @override
+  String get careRecordHistoryTitle => '最近记录';
+
+  @override
+  String get emptyCareRecordsTitle => '还没有照护记录';
+
+  @override
+  String get emptyCareRecordsDescription => '点击右下角记一笔，开始记录喂食、驱虫、洗澡、疫苗和体重变化。';
+
+  @override
+  String careRecordTimeToday(Object time) {
+    return '今天 $time';
+  }
+
+  @override
+  String careRecordTimeDate(Object date, Object time) {
+    return '$date $time';
+  }
+
+  @override
   String get addPetTitle => '添加宠物';
 
   @override

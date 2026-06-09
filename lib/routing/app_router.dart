@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../features/care_records/presentation/pages/add_care_record_page.dart';
 import '../features/pets/presentation/pages/pets_home_page.dart';
 import '../features/pets/presentation/pages/add_pet_page.dart';
 import 'route_paths.dart';
@@ -16,6 +17,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: RoutePaths.addPet,
         builder: (context, state) => const AddPetPage(),
+      ),
+      GoRoute(
+        path: RoutePaths.addCareRecord,
+        builder: (context, state) => const AddCareRecordPage(),
       ),
     ],
   );

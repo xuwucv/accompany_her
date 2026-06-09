@@ -13,6 +13,40 @@
     }
   },
   "quickRecord": "记一笔",
+  "careRecordTitle": "记一笔照护",
+  "careRecordPetLabel": "选择宠物",
+  "careRecordTypeTitle": "照护类型",
+  "careRecordDetailLabel": "记录内容",
+  "careRecordDetailHint": "例如：鸡胸肉 60g",
+  "careRecordNoteLabel": "备注（选填）",
+  "careRecordNoteHint": "例如：食欲正常，精神很好",
+  "careRecordSaveSuccess": "照护记录已保存",
+  "careRecordPetRequired": "请先选择宠物",
+  "careRecordDetailRequired": "请填写记录内容",
+  "careRecordNoPetsTitle": "先添加宠物",
+  "careRecordNoPetsDescription": "添加宠物后才能记录喂食、驱虫、洗澡、疫苗和体重变化。",
+  "careRecordAddPetAction": "去添加",
+  "careTypeFeeding": "喂食",
+  "careTypeDeworming": "驱虫",
+  "careTypeBath": "洗澡",
+  "careTypeVaccine": "疫苗",
+  "careTypeWeight": "体重",
+  "careRecordHistoryTitle": "最近记录",
+  "emptyCareRecordsTitle": "还没有照护记录",
+  "emptyCareRecordsDescription": "点击右下角记一笔，开始记录喂食、驱虫、洗澡、疫苗和体重变化。",
+  "careRecordTimeToday": "今天 {time}",
+  "@careRecordTimeToday": {
+    "placeholders": {
+      "time": {}
+    }
+  },
+  "careRecordTimeDate": "{date} {time}",
+  "@careRecordTimeDate": {
+    "placeholders": {
+      "date": {},
+      "time": {}
+    }
+  },
   "addPetTitle": "添加宠物",
   "stepProgress": "第 {current} 步 / {total}",
   "@stepProgress": {

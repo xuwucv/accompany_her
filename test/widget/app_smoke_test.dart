@@ -51,6 +51,52 @@ void main() {
     expect(find.text('小栗'), findsOneWidget);
     expect(find.text('British Shorthair · 6 mo'), findsOneWidget);
   });
+
+  testWidgets('logs a care record for an existing pet', (tester) async {
+    await tester.pumpWidget(const ProviderScope(child: ChongjiApp()));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byTooltip('Add pet'));
+    await tester.pumpFlowAnimation();
+
+    await tester.tap(find.text('Next'));
+    await tester.pumpFlowAnimation();
+
+    await tester.enterText(find.byType(EditableText), 'Nugget');
+    await tester.tap(find.text('Next'));
+    await tester.pumpFlowAnimation();
+
+    await tester.tap(find.text('Next'));
+    await tester.pumpFlowAnimation();
+
+    await tester.tap(find.text('Next'));
+    await tester.pumpFlowAnimation();
+
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Log care'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Log care'), findsOneWidget);
+    expect(find.text('Nugget'), findsOneWidget);
+    expect(find.text('Feeding'), findsOneWidget);
+
+    await tester.enterText(find.byType(EditableText).first, 'Dry food 45g');
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Recent records'), findsOneWidget);
+    expect(find.text('Nugget · Feeding'), findsOneWidget);
+    expect(find.text('Dry food 45g'), findsOneWidget);
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pumpWidget(const ProviderScope(child: ChongjiApp()));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Nugget · Feeding'), findsOneWidget);
+    expect(find.text('Dry food 45g'), findsOneWidget);
+  });
 }
 
 extension on WidgetTester {
