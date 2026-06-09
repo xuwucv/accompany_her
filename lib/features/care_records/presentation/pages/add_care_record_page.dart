@@ -160,15 +160,25 @@ class _AddCareRecordPageState extends ConsumerState<AddCareRecordPage> {
                           : null,
                     ),
                     const SizedBox(height: AppSpacing.md),
-                    TextFormField(
-                      controller: _noteController,
-                      decoration: InputDecoration(
-                        labelText: l10n.careRecordNoteLabel,
-                        hintText: l10n.careRecordNoteHint,
+                    SizedBox(
+                      height: 132,
+                      child: TextFormField(
+                        controller: _noteController,
+                        expands: true,
+                        maxLines: null,
+                        minLines: null,
+                        textAlignVertical: TextAlignVertical.top,
+                        keyboardType: TextInputType.multiline,
+                        decoration: InputDecoration(
+                          alignLabelWithHint: true,
+                          labelText: l10n.careRecordNoteLabel,
+                          hintText: l10n.careRecordNoteHint,
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(AppRadius.md),
+                          ),
+                        ),
+                        textInputAction: TextInputAction.newline,
                       ),
-                      minLines: 3,
-                      maxLines: 5,
-                      textInputAction: TextInputAction.done,
                     ),
                     const SizedBox(height: AppSpacing.xl),
                     FilledButton.icon(
