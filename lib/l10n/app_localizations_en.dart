@@ -76,7 +76,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get careReminderContentRequired => 'Please enter the reminder content';
 
   @override
-  String get careReminderPendingTitle => 'Upcoming reminders';
+  String get careReminderPendingTitle => 'Latest reminders';
 
   @override
   String get emptyCareRemindersTitle => 'No reminders yet';

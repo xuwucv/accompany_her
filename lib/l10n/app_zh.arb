@@ -26,7 +26,7 @@
   "careReminderSaveSuccess": "提醒已保存",
   "careReminderPetRequired": "请先选择宠物",
   "careReminderContentRequired": "请填写提醒内容",
-  "careReminderPendingTitle": "待提醒",
+  "careReminderPendingTitle": "最新提醒",
   "emptyCareRemindersTitle": "还没有提醒",
   "emptyCareRemindersDescription": "添加喂药、喂食、疫苗等未来提醒，首页会展示最近要做的照护。",
   "careReminderNoPetsTitle": "先添加宠物",

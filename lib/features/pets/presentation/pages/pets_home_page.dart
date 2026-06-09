@@ -8,8 +8,6 @@ import '../../../../theme/app_radius.dart';
 import '../../../../theme/app_spacing.dart';
 import '../../../care_reminders/presentation/providers/care_reminders_providers.dart';
 import '../../../care_reminders/presentation/widgets/care_reminder_card.dart';
-import '../../../care_records/presentation/providers/care_records_providers.dart';
-import '../../../care_records/presentation/widgets/care_record_card.dart';
 import '../providers/pets_providers.dart';
 import '../widgets/pet_card.dart';
 
@@ -20,7 +18,6 @@ class PetsHomePage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final pets = ref.watch(petsProvider);
-    final careRecords = ref.watch(careRecordsProvider);
     final careReminders = ref.watch(careRemindersProvider);
 
     return Scaffold(
@@ -100,47 +97,6 @@ class PetsHomePage extends ConsumerWidget {
                   child: Center(child: CircularProgressIndicator()),
                 ),
               ),
-              const SizedBox(height: AppSpacing.lg),
-              Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      l10n.careRecordHistoryTitle,
-                      style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                  ),
-                  TextButton.icon(
-                    onPressed: () => context.push(RoutePaths.addCareRecord),
-                    icon: const Icon(Icons.edit_note),
-                    label: Text(l10n.quickRecord),
-                  ),
-                ],
-              ),
-              const SizedBox(height: AppSpacing.sm),
-              careRecords.when(
-                data: (records) {
-                  if (records.isEmpty) {
-                    return const _EmptyCareRecordsState();
-                  }
-
-                  return Column(
-                    children: [
-                      for (final record in records.take(5)) ...[
-                        CareRecordCard(record: record),
-                        const SizedBox(height: AppSpacing.sm),
-                      ],
-                    ],
-                  );
-                },
-                error: (error, stackTrace) =>
-                    Text(l10n.loadFailed(error.toString())),
-                loading: () => const Padding(
-                  padding: EdgeInsets.symmetric(vertical: AppSpacing.md),
-                  child: Center(child: CircularProgressIndicator()),
-                ),
-              ),
             ],
           ),
           error: (error, stackTrace) =>
@@ -202,53 +158,6 @@ class _EmptyCareRemindersState extends StatelessWidget {
                   onPressed: onAddReminder,
                   icon: const Icon(Icons.add_alert),
                   label: Text(l10n.addReminder),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _EmptyCareRecordsState extends StatelessWidget {
-  const _EmptyCareRecordsState();
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final colorScheme = Theme.of(context).colorScheme;
-
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(AppSpacing.md),
-      decoration: BoxDecoration(
-        color: colorScheme.surfaceContainerHighest,
-        borderRadius: BorderRadius.circular(AppRadius.md),
-        border: Border.all(color: colorScheme.outlineVariant),
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Icon(Icons.edit_note, color: colorScheme.primary),
-          const SizedBox(width: AppSpacing.sm),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  l10n.emptyCareRecordsTitle,
-                  style: Theme.of(
-                    context,
-                  ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
-                ),
-                const SizedBox(height: AppSpacing.xs),
-                Text(
-                  l10n.emptyCareRecordsDescription,
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    color: colorScheme.onSurfaceVariant,
-                  ),
                 ),
               ],
             ),

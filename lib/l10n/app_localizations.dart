@@ -227,7 +227,7 @@ abstract class AppLocalizations {
   /// No description provided for @careReminderPendingTitle.
   ///
   /// In zh, this message translates to:
-  /// **'待提醒'**
+  /// **'最新提醒'**
   String get careReminderPendingTitle;
 
   /// No description provided for @emptyCareRemindersTitle.

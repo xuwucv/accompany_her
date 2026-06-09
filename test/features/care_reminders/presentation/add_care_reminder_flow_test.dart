@@ -27,7 +27,7 @@ void main() {
     await tester.tap(find.widgetWithText(FilledButton, 'Save'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Upcoming reminders'), findsOneWidget);
+    expect(find.text('Latest reminders'), findsOneWidget);
     expect(find.text('Nugget · Medicine'), findsOneWidget);
     expect(find.text('Give 1 tablet'), findsOneWidget);
 

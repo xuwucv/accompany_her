@@ -74,7 +74,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get careReminderContentRequired => '请填写提醒内容';
 
   @override
-  String get careReminderPendingTitle => '待提醒';
+  String get careReminderPendingTitle => '最新提醒';
 
   @override
   String get emptyCareRemindersTitle => '还没有提醒';
