@@ -158,6 +158,11 @@ class PetCard extends StatelessWidget {
     return switch (speciesKey) {
       'cat' => l10n.catSpecies,
       'dog' => l10n.dogSpecies,
+      'rabbit' => l10n.rabbitSpecies,
+      'hamster' => l10n.hamsterSpecies,
+      'bird' => l10n.birdSpecies,
+      'reptile' => l10n.reptileSpecies,
+      'aquatic' => l10n.aquaticSpecies,
       _ => l10n.otherSpecies,
     };
   }

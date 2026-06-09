@@ -260,6 +260,36 @@ abstract class AppLocalizations {
   /// **'狗'**
   String get dogSpecies;
 
+  /// No description provided for @rabbitSpecies.
+  ///
+  /// In zh, this message translates to:
+  /// **'兔'**
+  String get rabbitSpecies;
+
+  /// No description provided for @hamsterSpecies.
+  ///
+  /// In zh, this message translates to:
+  /// **'仓鼠'**
+  String get hamsterSpecies;
+
+  /// No description provided for @birdSpecies.
+  ///
+  /// In zh, this message translates to:
+  /// **'鸟'**
+  String get birdSpecies;
+
+  /// No description provided for @reptileSpecies.
+  ///
+  /// In zh, this message translates to:
+  /// **'爬宠'**
+  String get reptileSpecies;
+
+  /// No description provided for @aquaticSpecies.
+  ///
+  /// In zh, this message translates to:
+  /// **'水族'**
+  String get aquaticSpecies;
+
   /// No description provided for @otherSpecies.
   ///
   /// In zh, this message translates to:
@@ -302,6 +332,42 @@ abstract class AppLocalizations {
   /// **'暹罗'**
   String get breedSiamese;
 
+  /// No description provided for @breedMaineCoon.
+  ///
+  /// In zh, this message translates to:
+  /// **'缅因'**
+  String get breedMaineCoon;
+
+  /// No description provided for @breedPersian.
+  ///
+  /// In zh, this message translates to:
+  /// **'波斯'**
+  String get breedPersian;
+
+  /// No description provided for @breedSphynx.
+  ///
+  /// In zh, this message translates to:
+  /// **'无毛猫'**
+  String get breedSphynx;
+
+  /// No description provided for @breedDevonRex.
+  ///
+  /// In zh, this message translates to:
+  /// **'德文卷毛'**
+  String get breedDevonRex;
+
+  /// No description provided for @breedNorwegianForest.
+  ///
+  /// In zh, this message translates to:
+  /// **'挪威森林'**
+  String get breedNorwegianForest;
+
+  /// No description provided for @breedMixedCat.
+  ///
+  /// In zh, this message translates to:
+  /// **'串串猫'**
+  String get breedMixedCat;
+
   /// No description provided for @breedOtherCat.
   ///
   /// In zh, this message translates to:
@@ -338,29 +404,161 @@ abstract class AppLocalizations {
   /// **'边牧'**
   String get breedBorderCollie;
 
+  /// No description provided for @breedLabrador.
+  ///
+  /// In zh, this message translates to:
+  /// **'拉布拉多'**
+  String get breedLabrador;
+
+  /// No description provided for @breedHusky.
+  ///
+  /// In zh, this message translates to:
+  /// **'哈士奇'**
+  String get breedHusky;
+
+  /// No description provided for @breedSamoyed.
+  ///
+  /// In zh, this message translates to:
+  /// **'萨摩耶'**
+  String get breedSamoyed;
+
+  /// No description provided for @breedPomeranian.
+  ///
+  /// In zh, this message translates to:
+  /// **'博美'**
+  String get breedPomeranian;
+
+  /// No description provided for @breedFrenchBulldog.
+  ///
+  /// In zh, this message translates to:
+  /// **'法斗'**
+  String get breedFrenchBulldog;
+
+  /// No description provided for @breedGermanShepherd.
+  ///
+  /// In zh, this message translates to:
+  /// **'德牧'**
+  String get breedGermanShepherd;
+
+  /// No description provided for @breedMixedDog.
+  ///
+  /// In zh, this message translates to:
+  /// **'串串'**
+  String get breedMixedDog;
+
   /// No description provided for @breedOtherDog.
   ///
   /// In zh, this message translates to:
   /// **'其他狗'**
   String get breedOtherDog;
 
-  /// No description provided for @breedHamster.
+  /// No description provided for @breedDwarfRabbit.
   ///
   /// In zh, this message translates to:
-  /// **'仓鼠'**
-  String get breedHamster;
+  /// **'侏儒兔'**
+  String get breedDwarfRabbit;
 
-  /// No description provided for @breedRabbit.
+  /// No description provided for @breedLopRabbit.
   ///
   /// In zh, this message translates to:
-  /// **'兔子'**
-  String get breedRabbit;
+  /// **'垂耳兔'**
+  String get breedLopRabbit;
 
-  /// No description provided for @breedBird.
+  /// No description provided for @breedAngoraRabbit.
   ///
   /// In zh, this message translates to:
-  /// **'鸟'**
-  String get breedBird;
+  /// **'安哥拉兔'**
+  String get breedAngoraRabbit;
+
+  /// No description provided for @breedLionheadRabbit.
+  ///
+  /// In zh, this message translates to:
+  /// **'狮子兔'**
+  String get breedLionheadRabbit;
+
+  /// No description provided for @breedDutchRabbit.
+  ///
+  /// In zh, this message translates to:
+  /// **'荷兰兔'**
+  String get breedDutchRabbit;
+
+  /// No description provided for @breedOtherRabbit.
+  ///
+  /// In zh, this message translates to:
+  /// **'其他兔'**
+  String get breedOtherRabbit;
+
+  /// No description provided for @breedSyrianHamster.
+  ///
+  /// In zh, this message translates to:
+  /// **'金丝熊'**
+  String get breedSyrianHamster;
+
+  /// No description provided for @breedDwarfHamster.
+  ///
+  /// In zh, this message translates to:
+  /// **'侏儒仓鼠'**
+  String get breedDwarfHamster;
+
+  /// No description provided for @breedRoborovskiHamster.
+  ///
+  /// In zh, this message translates to:
+  /// **'老公公'**
+  String get breedRoborovskiHamster;
+
+  /// No description provided for @breedChineseHamster.
+  ///
+  /// In zh, this message translates to:
+  /// **'中国仓鼠'**
+  String get breedChineseHamster;
+
+  /// No description provided for @breedOtherHamster.
+  ///
+  /// In zh, this message translates to:
+  /// **'其他仓鼠'**
+  String get breedOtherHamster;
+
+  /// No description provided for @breedBudgie.
+  ///
+  /// In zh, this message translates to:
+  /// **'虎皮鹦鹉'**
+  String get breedBudgie;
+
+  /// No description provided for @breedCockatiel.
+  ///
+  /// In zh, this message translates to:
+  /// **'玄凤'**
+  String get breedCockatiel;
+
+  /// No description provided for @breedLovebird.
+  ///
+  /// In zh, this message translates to:
+  /// **'牡丹鹦鹉'**
+  String get breedLovebird;
+
+  /// No description provided for @breedParrot.
+  ///
+  /// In zh, this message translates to:
+  /// **'鹦鹉'**
+  String get breedParrot;
+
+  /// No description provided for @breedCanary.
+  ///
+  /// In zh, this message translates to:
+  /// **'金丝雀'**
+  String get breedCanary;
+
+  /// No description provided for @breedFinch.
+  ///
+  /// In zh, this message translates to:
+  /// **'文鸟'**
+  String get breedFinch;
+
+  /// No description provided for @breedOtherBird.
+  ///
+  /// In zh, this message translates to:
+  /// **'其他鸟'**
+  String get breedOtherBird;
 
   /// No description provided for @breedTurtle.
   ///
@@ -368,11 +566,95 @@ abstract class AppLocalizations {
   /// **'龟'**
   String get breedTurtle;
 
-  /// No description provided for @breedFish.
+  /// No description provided for @breedLizard.
   ///
   /// In zh, this message translates to:
-  /// **'鱼'**
-  String get breedFish;
+  /// **'蜥蜴'**
+  String get breedLizard;
+
+  /// No description provided for @breedGecko.
+  ///
+  /// In zh, this message translates to:
+  /// **'守宫'**
+  String get breedGecko;
+
+  /// No description provided for @breedSnake.
+  ///
+  /// In zh, this message translates to:
+  /// **'蛇'**
+  String get breedSnake;
+
+  /// No description provided for @breedBeardedDragon.
+  ///
+  /// In zh, this message translates to:
+  /// **'鬃狮蜥'**
+  String get breedBeardedDragon;
+
+  /// No description provided for @breedOtherReptile.
+  ///
+  /// In zh, this message translates to:
+  /// **'其他爬宠'**
+  String get breedOtherReptile;
+
+  /// No description provided for @breedGoldfish.
+  ///
+  /// In zh, this message translates to:
+  /// **'金鱼'**
+  String get breedGoldfish;
+
+  /// No description provided for @breedBetta.
+  ///
+  /// In zh, this message translates to:
+  /// **'斗鱼'**
+  String get breedBetta;
+
+  /// No description provided for @breedGuppy.
+  ///
+  /// In zh, this message translates to:
+  /// **'孔雀鱼'**
+  String get breedGuppy;
+
+  /// No description provided for @breedKoi.
+  ///
+  /// In zh, this message translates to:
+  /// **'锦鲤'**
+  String get breedKoi;
+
+  /// No description provided for @breedShrimp.
+  ///
+  /// In zh, this message translates to:
+  /// **'观赏虾'**
+  String get breedShrimp;
+
+  /// No description provided for @breedOtherAquatic.
+  ///
+  /// In zh, this message translates to:
+  /// **'其他水族'**
+  String get breedOtherAquatic;
+
+  /// No description provided for @breedFerret.
+  ///
+  /// In zh, this message translates to:
+  /// **'雪貂'**
+  String get breedFerret;
+
+  /// No description provided for @breedHedgehog.
+  ///
+  /// In zh, this message translates to:
+  /// **'刺猬'**
+  String get breedHedgehog;
+
+  /// No description provided for @breedChinchilla.
+  ///
+  /// In zh, this message translates to:
+  /// **'龙猫'**
+  String get breedChinchilla;
+
+  /// No description provided for @breedGuineaPig.
+  ///
+  /// In zh, this message translates to:
+  /// **'豚鼠'**
+  String get breedGuineaPig;
 
   /// No description provided for @breedOtherPet.
   ///
@@ -481,6 +763,18 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'上传宠物头像'**
   String get uploadAvatar;
+
+  /// No description provided for @uploadPhoto.
+  ///
+  /// In zh, this message translates to:
+  /// **'上传照片'**
+  String get uploadPhoto;
+
+  /// No description provided for @useDefaultAvatar.
+  ///
+  /// In zh, this message translates to:
+  /// **'使用默认'**
+  String get useDefaultAvatar;
 
   /// No description provided for @avatarSelected.
   ///

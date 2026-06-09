@@ -27,7 +27,6 @@ void main() {
     await tester.tap(find.text('Next'));
     await tester.pumpFlowAnimation();
 
-    await tester.tap(find.text('Ragdoll'));
     await tester.tap(find.text('Next'));
     await tester.pumpFlowAnimation();
 
@@ -41,7 +40,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('小栗'), findsOneWidget);
-    expect(find.text('Ragdoll · 6 个月'), findsOneWidget);
+    expect(find.text('British Shorthair · 6 个月'), findsOneWidget);
     expect(find.text('明早 08:00 喂食'), findsOneWidget);
   });
 }

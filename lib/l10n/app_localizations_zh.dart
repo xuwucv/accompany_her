@@ -94,6 +94,21 @@ class AppLocalizationsZh extends AppLocalizations {
   String get dogSpecies => '狗';
 
   @override
+  String get rabbitSpecies => '兔';
+
+  @override
+  String get hamsterSpecies => '仓鼠';
+
+  @override
+  String get birdSpecies => '鸟';
+
+  @override
+  String get reptileSpecies => '爬宠';
+
+  @override
+  String get aquaticSpecies => '水族';
+
+  @override
   String get otherSpecies => '其他';
 
   @override
@@ -117,6 +132,24 @@ class AppLocalizationsZh extends AppLocalizations {
   String get breedSiamese => '暹罗';
 
   @override
+  String get breedMaineCoon => '缅因';
+
+  @override
+  String get breedPersian => '波斯';
+
+  @override
+  String get breedSphynx => '无毛猫';
+
+  @override
+  String get breedDevonRex => '德文卷毛';
+
+  @override
+  String get breedNorwegianForest => '挪威森林';
+
+  @override
+  String get breedMixedCat => '串串猫';
+
+  @override
   String get breedOtherCat => '其他猫';
 
   @override
@@ -135,22 +168,130 @@ class AppLocalizationsZh extends AppLocalizations {
   String get breedBorderCollie => '边牧';
 
   @override
+  String get breedLabrador => '拉布拉多';
+
+  @override
+  String get breedHusky => '哈士奇';
+
+  @override
+  String get breedSamoyed => '萨摩耶';
+
+  @override
+  String get breedPomeranian => '博美';
+
+  @override
+  String get breedFrenchBulldog => '法斗';
+
+  @override
+  String get breedGermanShepherd => '德牧';
+
+  @override
+  String get breedMixedDog => '串串';
+
+  @override
   String get breedOtherDog => '其他狗';
 
   @override
-  String get breedHamster => '仓鼠';
+  String get breedDwarfRabbit => '侏儒兔';
 
   @override
-  String get breedRabbit => '兔子';
+  String get breedLopRabbit => '垂耳兔';
 
   @override
-  String get breedBird => '鸟';
+  String get breedAngoraRabbit => '安哥拉兔';
+
+  @override
+  String get breedLionheadRabbit => '狮子兔';
+
+  @override
+  String get breedDutchRabbit => '荷兰兔';
+
+  @override
+  String get breedOtherRabbit => '其他兔';
+
+  @override
+  String get breedSyrianHamster => '金丝熊';
+
+  @override
+  String get breedDwarfHamster => '侏儒仓鼠';
+
+  @override
+  String get breedRoborovskiHamster => '老公公';
+
+  @override
+  String get breedChineseHamster => '中国仓鼠';
+
+  @override
+  String get breedOtherHamster => '其他仓鼠';
+
+  @override
+  String get breedBudgie => '虎皮鹦鹉';
+
+  @override
+  String get breedCockatiel => '玄凤';
+
+  @override
+  String get breedLovebird => '牡丹鹦鹉';
+
+  @override
+  String get breedParrot => '鹦鹉';
+
+  @override
+  String get breedCanary => '金丝雀';
+
+  @override
+  String get breedFinch => '文鸟';
+
+  @override
+  String get breedOtherBird => '其他鸟';
 
   @override
   String get breedTurtle => '龟';
 
   @override
-  String get breedFish => '鱼';
+  String get breedLizard => '蜥蜴';
+
+  @override
+  String get breedGecko => '守宫';
+
+  @override
+  String get breedSnake => '蛇';
+
+  @override
+  String get breedBeardedDragon => '鬃狮蜥';
+
+  @override
+  String get breedOtherReptile => '其他爬宠';
+
+  @override
+  String get breedGoldfish => '金鱼';
+
+  @override
+  String get breedBetta => '斗鱼';
+
+  @override
+  String get breedGuppy => '孔雀鱼';
+
+  @override
+  String get breedKoi => '锦鲤';
+
+  @override
+  String get breedShrimp => '观赏虾';
+
+  @override
+  String get breedOtherAquatic => '其他水族';
+
+  @override
+  String get breedFerret => '雪貂';
+
+  @override
+  String get breedHedgehog => '刺猬';
+
+  @override
+  String get breedChinchilla => '龙猫';
+
+  @override
+  String get breedGuineaPig => '豚鼠';
 
   @override
   String get breedOtherPet => '其他宠物';
@@ -205,6 +346,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get uploadAvatar => '上传宠物头像';
+
+  @override
+  String get uploadPhoto => '上传照片';
+
+  @override
+  String get useDefaultAvatar => '使用默认';
 
   @override
   String get avatarSelected => '已选择头像';

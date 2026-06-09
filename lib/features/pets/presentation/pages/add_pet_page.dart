@@ -2,6 +2,7 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../../../../l10n/app_localizations.dart';
@@ -105,6 +106,13 @@ class _AddPetPageState extends ConsumerState<AddPetPage> {
                     avatarBytes: _avatarBytes,
                     isPickingImage: _isPickingImage,
                     onPickImage: _pickAvatarImage,
+                    onUseDefault: () {
+                      setState(() {
+                        _avatarKey = 'pet';
+                        _avatarBytes = null;
+                        _errorText = null;
+                      });
+                    },
                   ),
                   _TextStep(
                     title: l10n.petNameStepTitle,
@@ -350,7 +358,12 @@ class _AddPetPageState extends ConsumerState<AddPetPage> {
   String _defaultBreedKey(String speciesKey) {
     return switch (speciesKey) {
       'dog' => 'corgi',
-      'other' => 'hamster',
+      'rabbit' => 'dwarfRabbit',
+      'hamster' => 'syrianHamster',
+      'bird' => 'budgie',
+      'reptile' => 'turtle',
+      'aquatic' => 'goldfish',
+      'other' => 'otherPet',
       _ => 'britishShorthair',
     };
   }
@@ -362,18 +375,60 @@ class _AddPetPageState extends ConsumerState<AddPetPage> {
       'ragdoll' => l10n.breedRagdoll,
       'orangeCat' => l10n.breedOrangeCat,
       'siamese' => l10n.breedSiamese,
+      'maineCoon' => l10n.breedMaineCoon,
+      'persian' => l10n.breedPersian,
+      'sphynx' => l10n.breedSphynx,
+      'devonRex' => l10n.breedDevonRex,
+      'norwegianForest' => l10n.breedNorwegianForest,
+      'mixedCat' => l10n.breedMixedCat,
       'otherCat' => l10n.breedOtherCat,
       'corgi' => l10n.breedCorgi,
       'goldenRetriever' => l10n.breedGoldenRetriever,
       'poodle' => l10n.breedPoodle,
       'shibaInu' => l10n.breedShibaInu,
       'borderCollie' => l10n.breedBorderCollie,
+      'labrador' => l10n.breedLabrador,
+      'husky' => l10n.breedHusky,
+      'samoyed' => l10n.breedSamoyed,
+      'pomeranian' => l10n.breedPomeranian,
+      'frenchBulldog' => l10n.breedFrenchBulldog,
+      'germanShepherd' => l10n.breedGermanShepherd,
+      'mixedDog' => l10n.breedMixedDog,
       'otherDog' => l10n.breedOtherDog,
-      'hamster' => l10n.breedHamster,
-      'rabbit' => l10n.breedRabbit,
-      'bird' => l10n.breedBird,
+      'dwarfRabbit' => l10n.breedDwarfRabbit,
+      'lopRabbit' => l10n.breedLopRabbit,
+      'angoraRabbit' => l10n.breedAngoraRabbit,
+      'lionheadRabbit' => l10n.breedLionheadRabbit,
+      'dutchRabbit' => l10n.breedDutchRabbit,
+      'otherRabbit' => l10n.breedOtherRabbit,
+      'syrianHamster' => l10n.breedSyrianHamster,
+      'dwarfHamster' => l10n.breedDwarfHamster,
+      'roborovskiHamster' => l10n.breedRoborovskiHamster,
+      'chineseHamster' => l10n.breedChineseHamster,
+      'otherHamster' => l10n.breedOtherHamster,
+      'budgie' => l10n.breedBudgie,
+      'cockatiel' => l10n.breedCockatiel,
+      'lovebird' => l10n.breedLovebird,
+      'parrot' => l10n.breedParrot,
+      'canary' => l10n.breedCanary,
+      'finch' => l10n.breedFinch,
+      'otherBird' => l10n.breedOtherBird,
       'turtle' => l10n.breedTurtle,
-      'fish' => l10n.breedFish,
+      'lizard' => l10n.breedLizard,
+      'gecko' => l10n.breedGecko,
+      'snake' => l10n.breedSnake,
+      'beardedDragon' => l10n.breedBeardedDragon,
+      'otherReptile' => l10n.breedOtherReptile,
+      'goldfish' => l10n.breedGoldfish,
+      'betta' => l10n.breedBetta,
+      'guppy' => l10n.breedGuppy,
+      'koi' => l10n.breedKoi,
+      'shrimp' => l10n.breedShrimp,
+      'otherAquatic' => l10n.breedOtherAquatic,
+      'ferret' => l10n.breedFerret,
+      'hedgehog' => l10n.breedHedgehog,
+      'chinchilla' => l10n.breedChinchilla,
+      'guineaPig' => l10n.breedGuineaPig,
       _ => l10n.breedOtherPet,
     };
   }
@@ -384,11 +439,13 @@ class _AvatarStep extends StatelessWidget {
     required this.avatarBytes,
     required this.isPickingImage,
     required this.onPickImage,
+    required this.onUseDefault,
   });
 
   final Uint8List? avatarBytes;
   final bool isPickingImage;
   final VoidCallback onPickImage;
+  final VoidCallback onUseDefault;
 
   @override
   Widget build(BuildContext context) {
@@ -411,6 +468,7 @@ class _AvatarStep extends StatelessWidget {
           avatarBytes: avatarBytes,
           isPickingImage: isPickingImage,
           onPickImage: onPickImage,
+          onUseDefault: onUseDefault,
         ),
       ],
     );
@@ -422,87 +480,133 @@ class _AvatarUploadPreview extends StatelessWidget {
     required this.avatarBytes,
     required this.isPickingImage,
     required this.onPickImage,
+    required this.onUseDefault,
   });
 
   final Uint8List? avatarBytes;
   final bool isPickingImage;
   final VoidCallback onPickImage;
+  final VoidCallback onUseDefault;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final colorScheme = Theme.of(context).colorScheme;
-    return AnimatedContainer(
-      duration: AppDuration.normal,
-      padding: const EdgeInsets.all(AppSpacing.md),
-      decoration: BoxDecoration(
-        color: avatarBytes == null
-            ? colorScheme.surfaceContainerHighest
-            : colorScheme.primaryContainer,
-        borderRadius: BorderRadius.circular(AppRadius.md),
-        border: Border.all(
-          color: avatarBytes == null
-              ? colorScheme.outlineVariant
-              : colorScheme.primary,
-        ),
-      ),
-      child: Row(
-        children: [
-          Container(
-            width: 72,
-            height: 72,
-            decoration: BoxDecoration(
-              color: colorScheme.surface,
-              borderRadius: BorderRadius.circular(AppRadius.md),
-            ),
-            clipBehavior: Clip.antiAlias,
-            child: AnimatedSwitcher(
-              duration: AppDuration.normal,
-              child: avatarBytes == null
-                  ? Icon(
-                      Icons.add_photo_alternate,
-                      key: const ValueKey('placeholder'),
-                      color: colorScheme.onSurfaceVariant,
-                      size: 32,
-                    )
-                  : Image.memory(
-                      avatarBytes!,
-                      key: const ValueKey('uploaded'),
-                      fit: BoxFit.cover,
-                    ),
+
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Expanded(
+          child: _AvatarChoiceCard(
+            selected: avatarBytes != null,
+            onTap: isPickingImage ? null : onPickImage,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Container(
+                  width: 64,
+                  height: 64,
+                  decoration: BoxDecoration(
+                    color: colorScheme.primary.withValues(alpha: 0.10),
+                    shape: BoxShape.circle,
+                  ),
+                  clipBehavior: Clip.antiAlias,
+                  child: AnimatedSwitcher(
+                    duration: AppDuration.normal,
+                    child: avatarBytes == null
+                        ? Icon(
+                            Icons.photo_camera_outlined,
+                            key: const ValueKey('camera'),
+                            color: colorScheme.primary,
+                            size: 32,
+                          )
+                        : Image.memory(
+                            avatarBytes!,
+                            key: const ValueKey('uploaded'),
+                            fit: BoxFit.cover,
+                          ),
+                  ),
+                ),
+                const SizedBox(height: AppSpacing.md),
+                Text(
+                  avatarBytes == null ? l10n.uploadPhoto : l10n.change,
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                    color: colorScheme.primary,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                if (isPickingImage) ...[
+                  const SizedBox(height: AppSpacing.sm),
+                  const SizedBox.square(
+                    dimension: 18,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  ),
+                ],
+              ],
             ),
           ),
-          const SizedBox(width: AppSpacing.md),
-          Expanded(
+        ),
+        const SizedBox(width: AppSpacing.md),
+        Expanded(
+          child: _AvatarChoiceCard(
+            selected: avatarBytes == null,
+            onTap: onUseDefault,
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.center,
               children: [
+                Icon(Icons.cruelty_free, size: 78, color: colorScheme.primary),
+                const SizedBox(height: AppSpacing.md),
                 Text(
-                  avatarBytes == null ? l10n.uploadAvatar : l10n.avatarSelected,
-                  style: Theme.of(context).textTheme.titleMedium,
-                ),
-                const SizedBox(height: AppSpacing.xs),
-                Text(
-                  avatarBytes == null
-                      ? l10n.defaultAvatarDescription
-                      : l10n.avatarSelectedDescription,
-                  style: Theme.of(context).textTheme.bodySmall,
+                  l10n.useDefaultAvatar,
+                  textAlign: TextAlign.center,
+                  style: Theme.of(
+                    context,
+                  ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
                 ),
               ],
             ),
           ),
-          const SizedBox(width: AppSpacing.md),
-          FilledButton.tonalIcon(
-            onPressed: isPickingImage ? null : onPickImage,
-            icon: isPickingImage
-                ? const SizedBox.square(
-                    dimension: 16,
-                    child: CircularProgressIndicator(strokeWidth: 2),
-                  )
-                : const Icon(Icons.photo_library),
-            label: Text(avatarBytes == null ? l10n.upload : l10n.change),
+        ),
+      ],
+    );
+  }
+}
+
+class _AvatarChoiceCard extends StatelessWidget {
+  const _AvatarChoiceCard({
+    required this.selected,
+    required this.onTap,
+    required this.child,
+  });
+
+  final bool selected;
+  final VoidCallback? onTap;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+
+    return InkWell(
+      borderRadius: BorderRadius.circular(AppRadius.lg),
+      onTap: onTap,
+      child: AnimatedContainer(
+        duration: AppDuration.normal,
+        curve: Curves.easeOutCubic,
+        height: 188,
+        padding: const EdgeInsets.all(AppSpacing.md),
+        decoration: BoxDecoration(
+          color: selected
+              ? colorScheme.primary.withValues(alpha: 0.06)
+              : colorScheme.surfaceContainerHighest,
+          borderRadius: BorderRadius.circular(AppRadius.lg),
+          border: Border.all(
+            color: selected ? colorScheme.primary : colorScheme.outlineVariant,
+            width: selected ? 1.6 : 1,
           ),
-        ],
+        ),
+        child: child,
       ),
     );
   }
@@ -525,9 +629,14 @@ class _KindStep extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final options = [
-      _SpeciesOption('cat', Icons.pets, l10n.catSpecies),
-      _SpeciesOption('dog', Icons.cruelty_free, l10n.dogSpecies),
-      _SpeciesOption('other', Icons.eco, l10n.otherSpecies),
+      _SpeciesOption('cat', FontAwesomeIcons.cat, l10n.catSpecies),
+      _SpeciesOption('dog', FontAwesomeIcons.dog, l10n.dogSpecies),
+      _SpeciesOption('rabbit', FontAwesomeIcons.paw, l10n.rabbitSpecies),
+      _SpeciesOption('hamster', FontAwesomeIcons.otter, l10n.hamsterSpecies),
+      _SpeciesOption('bird', FontAwesomeIcons.dove, l10n.birdSpecies),
+      _SpeciesOption('reptile', FontAwesomeIcons.dragon, l10n.reptileSpecies),
+      _SpeciesOption('aquatic', FontAwesomeIcons.fish, l10n.aquaticSpecies),
+      _SpeciesOption('other', FontAwesomeIcons.paw, l10n.otherSpecies),
     ];
 
     return ListView(
@@ -548,17 +657,25 @@ class _KindStep extends StatelessWidget {
           style: Theme.of(context).textTheme.titleMedium,
         ),
         const SizedBox(height: AppSpacing.md),
-        Wrap(
-          spacing: AppSpacing.md,
-          runSpacing: AppSpacing.md,
-          children: [
-            for (final option in options)
-              _SpeciesOptionButton(
-                option: option,
-                selected: option.key == selectedSpeciesKey,
-                onTap: () => onSpeciesSelected(option.key),
-              ),
-          ],
+        GridView.builder(
+          itemCount: options.length,
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: 3,
+            crossAxisSpacing: AppSpacing.sm,
+            mainAxisSpacing: AppSpacing.sm,
+            mainAxisExtent: 96,
+          ),
+          itemBuilder: (context, index) {
+            final option = options[index];
+
+            return _SpeciesOptionButton(
+              option: option,
+              selected: option.key == selectedSpeciesKey,
+              onTap: () => onSpeciesSelected(option.key),
+            );
+          },
         ),
         const SizedBox(height: AppSpacing.xl),
         Text(
@@ -593,14 +710,60 @@ class _KindStep extends StatelessWidget {
         _BreedOption('poodle', l10n.breedPoodle),
         _BreedOption('shibaInu', l10n.breedShibaInu),
         _BreedOption('borderCollie', l10n.breedBorderCollie),
+        _BreedOption('labrador', l10n.breedLabrador),
+        _BreedOption('husky', l10n.breedHusky),
+        _BreedOption('samoyed', l10n.breedSamoyed),
+        _BreedOption('pomeranian', l10n.breedPomeranian),
+        _BreedOption('frenchBulldog', l10n.breedFrenchBulldog),
+        _BreedOption('germanShepherd', l10n.breedGermanShepherd),
+        _BreedOption('mixedDog', l10n.breedMixedDog),
         _BreedOption('otherDog', l10n.breedOtherDog),
       ],
-      'other' => [
-        _BreedOption('hamster', l10n.breedHamster),
-        _BreedOption('rabbit', l10n.breedRabbit),
-        _BreedOption('bird', l10n.breedBird),
+      'rabbit' => [
+        _BreedOption('dwarfRabbit', l10n.breedDwarfRabbit),
+        _BreedOption('lopRabbit', l10n.breedLopRabbit),
+        _BreedOption('angoraRabbit', l10n.breedAngoraRabbit),
+        _BreedOption('lionheadRabbit', l10n.breedLionheadRabbit),
+        _BreedOption('dutchRabbit', l10n.breedDutchRabbit),
+        _BreedOption('otherRabbit', l10n.breedOtherRabbit),
+      ],
+      'hamster' => [
+        _BreedOption('syrianHamster', l10n.breedSyrianHamster),
+        _BreedOption('dwarfHamster', l10n.breedDwarfHamster),
+        _BreedOption('roborovskiHamster', l10n.breedRoborovskiHamster),
+        _BreedOption('chineseHamster', l10n.breedChineseHamster),
+        _BreedOption('otherHamster', l10n.breedOtherHamster),
+      ],
+      'bird' => [
+        _BreedOption('budgie', l10n.breedBudgie),
+        _BreedOption('cockatiel', l10n.breedCockatiel),
+        _BreedOption('lovebird', l10n.breedLovebird),
+        _BreedOption('parrot', l10n.breedParrot),
+        _BreedOption('canary', l10n.breedCanary),
+        _BreedOption('finch', l10n.breedFinch),
+        _BreedOption('otherBird', l10n.breedOtherBird),
+      ],
+      'reptile' => [
         _BreedOption('turtle', l10n.breedTurtle),
-        _BreedOption('fish', l10n.breedFish),
+        _BreedOption('lizard', l10n.breedLizard),
+        _BreedOption('gecko', l10n.breedGecko),
+        _BreedOption('snake', l10n.breedSnake),
+        _BreedOption('beardedDragon', l10n.breedBeardedDragon),
+        _BreedOption('otherReptile', l10n.breedOtherReptile),
+      ],
+      'aquatic' => [
+        _BreedOption('goldfish', l10n.breedGoldfish),
+        _BreedOption('betta', l10n.breedBetta),
+        _BreedOption('guppy', l10n.breedGuppy),
+        _BreedOption('koi', l10n.breedKoi),
+        _BreedOption('shrimp', l10n.breedShrimp),
+        _BreedOption('otherAquatic', l10n.breedOtherAquatic),
+      ],
+      'other' => [
+        _BreedOption('ferret', l10n.breedFerret),
+        _BreedOption('hedgehog', l10n.breedHedgehog),
+        _BreedOption('chinchilla', l10n.breedChinchilla),
+        _BreedOption('guineaPig', l10n.breedGuineaPig),
         _BreedOption('otherPet', l10n.breedOtherPet),
       ],
       _ => [
@@ -609,6 +772,12 @@ class _KindStep extends StatelessWidget {
         _BreedOption('ragdoll', l10n.breedRagdoll),
         _BreedOption('orangeCat', l10n.breedOrangeCat),
         _BreedOption('siamese', l10n.breedSiamese),
+        _BreedOption('maineCoon', l10n.breedMaineCoon),
+        _BreedOption('persian', l10n.breedPersian),
+        _BreedOption('sphynx', l10n.breedSphynx),
+        _BreedOption('devonRex', l10n.breedDevonRex),
+        _BreedOption('norwegianForest', l10n.breedNorwegianForest),
+        _BreedOption('mixedCat', l10n.breedMixedCat),
         _BreedOption('otherCat', l10n.breedOtherCat),
       ],
     };
@@ -640,8 +809,10 @@ class _SpeciesOptionButton extends StatelessWidget {
         onTap: onTap,
         child: AnimatedContainer(
           duration: AppDuration.normal,
-          width: 104,
-          padding: const EdgeInsets.all(AppSpacing.md),
+          padding: const EdgeInsets.symmetric(
+            horizontal: AppSpacing.sm,
+            vertical: AppSpacing.sm,
+          ),
           decoration: BoxDecoration(
             color: selected
                 ? colorScheme.primaryContainer
@@ -655,21 +826,27 @@ class _SpeciesOptionButton extends StatelessWidget {
             ),
           ),
           child: Column(
-            mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               AnimatedScale(
                 duration: AppDuration.normal,
                 scale: selected ? 1.12 : 1,
-                child: Icon(
+                child: FaIcon(
                   option.icon,
-                  size: 34,
+                  size: 30,
                   color: selected
                       ? colorScheme.onPrimaryContainer
                       : colorScheme.onSurfaceVariant,
                 ),
               ),
-              const SizedBox(height: AppSpacing.sm),
-              Text(option.label),
+              const SizedBox(height: AppSpacing.xs),
+              Text(
+                option.label,
+                textAlign: TextAlign.center,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
             ],
           ),
         ),
@@ -724,7 +901,7 @@ class _SpeciesOption {
   const _SpeciesOption(this.key, this.icon, this.label);
 
   final String key;
-  final IconData icon;
+  final FaIconData icon;
   final String label;
 }
 

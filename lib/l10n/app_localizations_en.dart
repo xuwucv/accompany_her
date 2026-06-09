@@ -97,6 +97,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dogSpecies => 'Dog';
 
   @override
+  String get rabbitSpecies => 'Rabbit';
+
+  @override
+  String get hamsterSpecies => 'Hamster';
+
+  @override
+  String get birdSpecies => 'Bird';
+
+  @override
+  String get reptileSpecies => 'Reptile';
+
+  @override
+  String get aquaticSpecies => 'Aquatic';
+
+  @override
   String get otherSpecies => 'Other';
 
   @override
@@ -120,6 +135,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get breedSiamese => 'Siamese';
 
   @override
+  String get breedMaineCoon => 'Maine Coon';
+
+  @override
+  String get breedPersian => 'Persian';
+
+  @override
+  String get breedSphynx => 'Sphynx';
+
+  @override
+  String get breedDevonRex => 'Devon Rex';
+
+  @override
+  String get breedNorwegianForest => 'Norwegian Forest';
+
+  @override
+  String get breedMixedCat => 'Mixed Breed Cat';
+
+  @override
   String get breedOtherCat => 'Other Cat';
 
   @override
@@ -138,22 +171,130 @@ class AppLocalizationsEn extends AppLocalizations {
   String get breedBorderCollie => 'Border Collie';
 
   @override
+  String get breedLabrador => 'Labrador';
+
+  @override
+  String get breedHusky => 'Husky';
+
+  @override
+  String get breedSamoyed => 'Samoyed';
+
+  @override
+  String get breedPomeranian => 'Pomeranian';
+
+  @override
+  String get breedFrenchBulldog => 'French Bulldog';
+
+  @override
+  String get breedGermanShepherd => 'German Shepherd';
+
+  @override
+  String get breedMixedDog => 'Mixed Breed';
+
+  @override
   String get breedOtherDog => 'Other Dog';
 
   @override
-  String get breedHamster => 'Hamster';
+  String get breedDwarfRabbit => 'Dwarf Rabbit';
 
   @override
-  String get breedRabbit => 'Rabbit';
+  String get breedLopRabbit => 'Lop Rabbit';
 
   @override
-  String get breedBird => 'Bird';
+  String get breedAngoraRabbit => 'Angora Rabbit';
+
+  @override
+  String get breedLionheadRabbit => 'Lionhead Rabbit';
+
+  @override
+  String get breedDutchRabbit => 'Dutch Rabbit';
+
+  @override
+  String get breedOtherRabbit => 'Other Rabbit';
+
+  @override
+  String get breedSyrianHamster => 'Syrian Hamster';
+
+  @override
+  String get breedDwarfHamster => 'Dwarf Hamster';
+
+  @override
+  String get breedRoborovskiHamster => 'Roborovski Hamster';
+
+  @override
+  String get breedChineseHamster => 'Chinese Hamster';
+
+  @override
+  String get breedOtherHamster => 'Other Hamster';
+
+  @override
+  String get breedBudgie => 'Budgie';
+
+  @override
+  String get breedCockatiel => 'Cockatiel';
+
+  @override
+  String get breedLovebird => 'Lovebird';
+
+  @override
+  String get breedParrot => 'Parrot';
+
+  @override
+  String get breedCanary => 'Canary';
+
+  @override
+  String get breedFinch => 'Finch';
+
+  @override
+  String get breedOtherBird => 'Other Bird';
 
   @override
   String get breedTurtle => 'Turtle';
 
   @override
-  String get breedFish => 'Fish';
+  String get breedLizard => 'Lizard';
+
+  @override
+  String get breedGecko => 'Gecko';
+
+  @override
+  String get breedSnake => 'Snake';
+
+  @override
+  String get breedBeardedDragon => 'Bearded Dragon';
+
+  @override
+  String get breedOtherReptile => 'Other Reptile';
+
+  @override
+  String get breedGoldfish => 'Goldfish';
+
+  @override
+  String get breedBetta => 'Betta';
+
+  @override
+  String get breedGuppy => 'Guppy';
+
+  @override
+  String get breedKoi => 'Koi';
+
+  @override
+  String get breedShrimp => 'Ornamental Shrimp';
+
+  @override
+  String get breedOtherAquatic => 'Other Aquatic';
+
+  @override
+  String get breedFerret => 'Ferret';
+
+  @override
+  String get breedHedgehog => 'Hedgehog';
+
+  @override
+  String get breedChinchilla => 'Chinchilla';
+
+  @override
+  String get breedGuineaPig => 'Guinea Pig';
 
   @override
   String get breedOtherPet => 'Other Pet';
@@ -212,6 +353,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get uploadAvatar => 'Upload pet avatar';
+
+  @override
+  String get uploadPhoto => 'Upload photo';
+
+  @override
+  String get useDefaultAvatar => 'Use default';
 
   @override
   String get avatarSelected => 'Avatar selected';
