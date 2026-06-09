@@ -6,6 +6,7 @@ import '../core/notifications/local_notification_service.dart';
 import '../core/storage/app_preferences.dart';
 import '../features/care_reminders/data/datasources/local_care_reminder_datasource.dart';
 import '../features/care_reminders/data/repositories/care_reminder_repository_impl.dart';
+import '../features/care_reminders/data/services/local_care_reminder_notification_scheduler.dart';
 import '../features/care_reminders/domain/repositories/care_reminder_repository.dart';
 import '../features/care_reminders/domain/services/care_reminder_notification_scheduler.dart';
 import '../features/care_records/data/datasources/local_care_record_datasource.dart';
@@ -28,6 +29,12 @@ final appPreferencesProvider = Provider<AppPreferences>((ref) {
 
 final appImagePickerProvider = Provider<AppImagePicker>((ref) {
   return AppImagePicker();
+});
+
+final localNotificationServiceProvider = Provider<LocalNotificationService>((
+  ref,
+) {
+  return LocalNotificationService(ref.watch(appPreferencesProvider));
 });
 
 final petDaoProvider = Provider<PetDao>((ref) {
@@ -70,5 +77,7 @@ final careReminderRepositoryProvider = Provider<CareReminderRepository>((ref) {
 
 final careReminderNotificationSchedulerProvider =
     Provider<CareReminderNotificationScheduler>((ref) {
-      return LocalNotificationService(ref.watch(appPreferencesProvider));
+      return LocalCareReminderNotificationScheduler(
+        ref.watch(localNotificationServiceProvider),
+      );
     });

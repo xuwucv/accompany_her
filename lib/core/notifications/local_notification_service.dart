@@ -1,16 +1,15 @@
 import 'package:app_settings/app_settings.dart';
 import 'package:auto_start_flutter/auto_start_flutter.dart' as auto_start;
-import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:timezone/data/latest_all.dart' as tz;
 import 'package:timezone/timezone.dart' as tz;
 
-import '../../features/care_reminders/domain/entities/care_reminder.dart';
-import '../../features/care_reminders/domain/services/care_reminder_notification_scheduler.dart';
+import '../logger/app_logger.dart';
 import '../storage/app_preferences.dart';
+import 'local_notification_permission.dart';
 
-class LocalNotificationService implements CareReminderNotificationScheduler {
+class LocalNotificationService {
   LocalNotificationService(this._preferences);
 
   static const _autoStartConfirmedKey = 'reminder_auto_start_confirmed';
@@ -48,25 +47,27 @@ class LocalNotificationService implements CareReminderNotificationScheduler {
 
       _isInitialized = true;
     } catch (error, stackTrace) {
-      debugPrint('Failed to initialize notifications: $error');
-      debugPrintStack(stackTrace: stackTrace);
+      AppLogger.error(
+        'Failed to initialize notifications.',
+        error: error,
+        stackTrace: stackTrace,
+      );
     }
   }
 
-  @override
-  Future<List<ReminderPermissionStatus>> checkWeakReminderPermissions() async {
+  Future<List<LocalNotificationPermissionStatus>> checkPermissions() async {
     await initialize();
 
     if (!_isInitialized) {
       return const [
-        ReminderPermissionStatus(
-          type: ReminderPermissionType.notification,
+        LocalNotificationPermissionStatus(
+          type: LocalNotificationPermissionType.notification,
           isGranted: false,
         ),
       ];
     }
 
-    final statuses = <ReminderPermissionStatus>[];
+    final statuses = <LocalNotificationPermissionStatus>[];
 
     final androidPlugin = _notifications
         .resolvePlatformSpecificImplementation<
@@ -75,8 +76,8 @@ class LocalNotificationService implements CareReminderNotificationScheduler {
     if (androidPlugin != null) {
       final notificationStatus = await androidPlugin.areNotificationsEnabled();
       statuses.add(
-        ReminderPermissionStatus(
-          type: ReminderPermissionType.notification,
+        LocalNotificationPermissionStatus(
+          type: LocalNotificationPermissionType.notification,
           isGranted: notificationStatus ?? false,
         ),
       );
@@ -84,8 +85,8 @@ class LocalNotificationService implements CareReminderNotificationScheduler {
       final canScheduleExact =
           await androidPlugin.canScheduleExactNotifications() ?? false;
       statuses.add(
-        ReminderPermissionStatus(
-          type: ReminderPermissionType.exactAlarm,
+        LocalNotificationPermissionStatus(
+          type: LocalNotificationPermissionType.exactAlarm,
           isGranted: canScheduleExact,
         ),
       );
@@ -94,8 +95,8 @@ class LocalNotificationService implements CareReminderNotificationScheduler {
           await auto_start.isBatteryOptimizationDisabled;
       if (batteryOptimizationDisabled != null) {
         statuses.add(
-          ReminderPermissionStatus(
-            type: ReminderPermissionType.batteryOptimization,
+          LocalNotificationPermissionStatus(
+            type: LocalNotificationPermissionType.batteryOptimization,
             isGranted: batteryOptimizationDisabled,
           ),
         );
@@ -105,8 +106,8 @@ class LocalNotificationService implements CareReminderNotificationScheduler {
       if (autoStartAvailable == true) {
         final isConfirmed = await _preferences.getBool(_autoStartConfirmedKey);
         statuses.add(
-          ReminderPermissionStatus(
-            type: ReminderPermissionType.autoStart,
+          LocalNotificationPermissionStatus(
+            type: LocalNotificationPermissionType.autoStart,
             isGranted: isConfirmed,
           ),
         );
@@ -122,8 +123,8 @@ class LocalNotificationService implements CareReminderNotificationScheduler {
     if (iosPlugin != null) {
       final permission = await iosPlugin.checkPermissions();
       return [
-        ReminderPermissionStatus(
-          type: ReminderPermissionType.notification,
+        LocalNotificationPermissionStatus(
+          type: LocalNotificationPermissionType.notification,
           isGranted: permission?.isEnabled ?? false,
         ),
       ];
@@ -136,8 +137,8 @@ class LocalNotificationService implements CareReminderNotificationScheduler {
     if (macOSPlugin != null) {
       final permission = await macOSPlugin.checkPermissions();
       return [
-        ReminderPermissionStatus(
-          type: ReminderPermissionType.notification,
+        LocalNotificationPermissionStatus(
+          type: LocalNotificationPermissionType.notification,
           isGranted: permission?.isEnabled ?? false,
         ),
       ];
@@ -146,13 +147,11 @@ class LocalNotificationService implements CareReminderNotificationScheduler {
     return const [];
   }
 
-  @override
-  Future<List<ReminderPermissionStatus>>
-  requestWeakReminderPermissions() async {
+  Future<List<LocalNotificationPermissionStatus>> requestPermissions() async {
     await initialize();
 
     if (!_isInitialized) {
-      return checkWeakReminderPermissions();
+      return checkPermissions();
     }
 
     final androidPlugin = _notifications
@@ -165,7 +164,7 @@ class LocalNotificationService implements CareReminderNotificationScheduler {
       if (androidPermission) {
         await androidPlugin?.requestExactAlarmsPermission();
       }
-      return checkWeakReminderPermissions();
+      return checkPermissions();
     }
 
     final iosPermission = await _notifications
@@ -174,7 +173,7 @@ class LocalNotificationService implements CareReminderNotificationScheduler {
         >()
         ?.requestPermissions(alert: true, badge: true);
     if (iosPermission != null) {
-      return checkWeakReminderPermissions();
+      return checkPermissions();
     }
 
     final macOSPermission = await _notifications
@@ -183,33 +182,32 @@ class LocalNotificationService implements CareReminderNotificationScheduler {
         >()
         ?.requestPermissions(alert: true, badge: true);
     if (macOSPermission != null) {
-      return checkWeakReminderPermissions();
+      return checkPermissions();
     }
 
-    return checkWeakReminderPermissions();
+    return checkPermissions();
   }
 
-  @override
-  Future<void> openReminderPermissionSettings(ReminderPermissionType type) {
+  Future<void> openPermissionSettings(LocalNotificationPermissionType type) {
     return switch (type) {
-      ReminderPermissionType.notification => _requestNotificationPermission(),
-      ReminderPermissionType.exactAlarm =>
+      LocalNotificationPermissionType.notification =>
+        _requestNotificationPermission(),
+      LocalNotificationPermissionType.exactAlarm =>
         _notifications
                 .resolvePlatformSpecificImplementation<
                   AndroidFlutterLocalNotificationsPlugin
                 >()
                 ?.requestExactAlarmsPermission() ??
             AppSettings.openAppSettings(),
-      ReminderPermissionType.batteryOptimization =>
+      LocalNotificationPermissionType.batteryOptimization =>
         auto_start.disableBatteryOptimization(),
-      ReminderPermissionType.autoStart =>
-        openBackgroundReminderPermissionSettings(),
+      LocalNotificationPermissionType.autoStart =>
+        openBackgroundPermissionSettings(),
     };
   }
 
-  @override
-  Future<void> confirmReminderPermission(ReminderPermissionType type) async {
-    if (type != ReminderPermissionType.autoStart) {
+  Future<void> confirmPermission(LocalNotificationPermissionType type) async {
+    if (type != LocalNotificationPermissionType.autoStart) {
       return;
     }
 
@@ -247,22 +245,23 @@ class LocalNotificationService implements CareReminderNotificationScheduler {
     await AppSettings.openAppSettings(type: AppSettingsType.notification);
   }
 
-  @override
-  Future<bool> shouldRequestBackgroundReminderPermission() async {
+  Future<bool> shouldRequestBackgroundPermission() async {
     try {
       final autoStartAvailable = await auto_start.isAutoStartAvailable;
       final batteryOptimizationDisabled =
           await auto_start.isBatteryOptimizationDisabled;
       return autoStartAvailable == true || batteryOptimizationDisabled == false;
     } catch (error, stackTrace) {
-      debugPrint('Failed to check background reminder settings: $error');
-      debugPrintStack(stackTrace: stackTrace);
+      AppLogger.error(
+        'Failed to check background notification settings.',
+        error: error,
+        stackTrace: stackTrace,
+      );
       return false;
     }
   }
 
-  @override
-  Future<void> openBackgroundReminderPermissionSettings() async {
+  Future<void> openBackgroundPermissionSettings() async {
     try {
       final autoStartAvailable = await auto_start.isAutoStartAvailable;
       if (autoStartAvailable == true) {
@@ -281,13 +280,21 @@ class LocalNotificationService implements CareReminderNotificationScheduler {
 
       await auto_start.openAppInfo();
     } catch (error, stackTrace) {
-      debugPrint('Failed to open background reminder settings: $error');
-      debugPrintStack(stackTrace: stackTrace);
+      AppLogger.error(
+        'Failed to open background notification settings.',
+        error: error,
+        stackTrace: stackTrace,
+      );
     }
   }
 
-  @override
-  Future<void> scheduleWeakReminder(CareReminder reminder) async {
+  Future<void> schedule({
+    required String id,
+    required String title,
+    required String body,
+    required DateTime scheduledAt,
+    required String recurrenceRule,
+  }) async {
     await initialize();
 
     if (!_isInitialized) {
@@ -295,21 +302,17 @@ class LocalNotificationService implements CareReminderNotificationScheduler {
     }
 
     final now = DateTime.now();
-    final matchDateTimeComponents = _matchDateTimeComponents(
-      reminder.recurrenceRule,
-    );
-    final scheduledAt =
-        matchDateTimeComponents == null && reminder.scheduledAt.isBefore(now)
+    final matchDateTimeComponents = _matchDateTimeComponents(recurrenceRule);
+    final nextScheduledAt =
+        matchDateTimeComponents == null && scheduledAt.isBefore(now)
         ? now.add(const Duration(seconds: 1))
-        : reminder.scheduledAt;
+        : scheduledAt;
 
     await _notifications.zonedSchedule(
-      id: _notificationId(reminder.id),
-      title: '${reminder.petName} · ${reminder.typeLabel}',
-      body: reminder.note.isEmpty
-          ? reminder.title
-          : '${reminder.title}\n${reminder.note}',
-      scheduledDate: tz.TZDateTime.from(scheduledAt, tz.local),
+      id: _notificationId(id),
+      title: title,
+      body: body,
+      scheduledDate: tz.TZDateTime.from(nextScheduledAt, tz.local),
       notificationDetails: const NotificationDetails(
         android: AndroidNotificationDetails(
           'care_reminder_weak',
@@ -322,15 +325,14 @@ class LocalNotificationService implements CareReminderNotificationScheduler {
         macOS: DarwinNotificationDetails(),
       ),
       androidScheduleMode: await _androidScheduleMode(),
-      payload: reminder.id,
+      payload: id,
       matchDateTimeComponents: matchDateTimeComponents,
     );
   }
 
-  @override
-  Future<void> cancelReminder(String reminderId) async {
+  Future<void> cancel(String id) async {
     await initialize();
-    await _notifications.cancel(id: _notificationId(reminderId));
+    await _notifications.cancel(id: _notificationId(id));
   }
 
   Future<AndroidScheduleMode> _androidScheduleMode() async {
@@ -364,8 +366,11 @@ class LocalNotificationService implements CareReminderNotificationScheduler {
       final localTimezone = await FlutterTimezone.getLocalTimezone();
       tz.setLocalLocation(tz.getLocation(localTimezone.identifier));
     } catch (error, stackTrace) {
-      debugPrint('Failed to resolve local timezone: $error');
-      debugPrintStack(stackTrace: stackTrace);
+      AppLogger.error(
+        'Failed to resolve local timezone.',
+        error: error,
+        stackTrace: stackTrace,
+      );
     }
   }
 
