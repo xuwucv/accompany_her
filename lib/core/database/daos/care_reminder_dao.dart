@@ -19,18 +19,25 @@ class CareReminderDao extends DatabaseAccessor<AppDatabase>
         .get();
   }
 
-  Future<List<CareReminderRow>> fetchRemindedReminders() {
+  Future<List<CareReminderRow>> fetchRemindedReminders({
+    int? limit,
+    int? offset,
+  }) {
     final cutoff = _currentMinute();
+    final query = select(careReminders)
+      ..where(
+        (reminder) =>
+            reminder.isDone.equals(true) |
+            (reminder.recurrenceRule.equals('once') &
+                reminder.scheduledAt.isSmallerThanValue(cutoff)),
+      )
+      ..orderBy([(reminder) => OrderingTerm.desc(reminder.scheduledAt)]);
 
-    return (select(careReminders)
-          ..where(
-            (reminder) =>
-                reminder.isDone.equals(true) |
-                (reminder.recurrenceRule.equals('once') &
-                    reminder.scheduledAt.isSmallerThanValue(cutoff)),
-          )
-          ..orderBy([(reminder) => OrderingTerm.desc(reminder.scheduledAt)]))
-        .get();
+    if (limit != null) {
+      query.limit(limit, offset: offset);
+    }
+
+    return query.get();
   }
 
   Future<void> addCareReminder(CareRemindersCompanion reminder) {
@@ -50,6 +57,18 @@ class CareReminderDao extends DatabaseAccessor<AppDatabase>
     return (delete(
       careReminders,
     )..where((reminder) => reminder.id.equals(reminderId))).go();
+  }
+
+  Future<void> deleteRemindedReminders() {
+    final cutoff = _currentMinute();
+
+    return (delete(careReminders)..where(
+          (reminder) =>
+              reminder.isDone.equals(true) |
+              (reminder.recurrenceRule.equals('once') &
+                  reminder.scheduledAt.isSmallerThanValue(cutoff)),
+        ))
+        .go();
   }
 
   DateTime _currentMinute() {

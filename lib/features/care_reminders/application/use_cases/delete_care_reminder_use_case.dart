@@ -14,4 +14,13 @@ class DeleteCareReminderUseCase {
     await _repository.deleteReminder(reminderId);
     await _notificationScheduler.cancelReminder(reminderId);
   }
+
+  Future<void> reminded() async {
+    final reminders = await _repository.fetchRemindedReminders();
+    await _repository.deleteRemindedReminders();
+
+    for (final reminder in reminders) {
+      await _notificationScheduler.cancelReminder(reminder.id);
+    }
+  }
 }

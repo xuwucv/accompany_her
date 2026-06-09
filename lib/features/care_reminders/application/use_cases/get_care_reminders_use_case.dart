@@ -10,7 +10,7 @@ class GetCareRemindersUseCase {
     return _repository.fetchPendingReminders();
   }
 
-  Future<List<CareReminder>> reminded() {
-    return _repository.fetchRemindedReminders();
+  Future<List<CareReminder>> reminded({int? limit, int? offset}) {
+    return _repository.fetchRemindedReminders(limit: limit, offset: offset);
   }
 }

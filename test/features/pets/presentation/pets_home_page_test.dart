@@ -8,7 +8,7 @@ void main() {
     await tester.pumpChongjiApp();
     await tester.pumpAndSettle();
 
-    expect(find.text('Chongji'), findsOneWidget);
+    expect(find.text('陪它呀'), findsOneWidget);
     expect(find.text('No pets yet'), findsOneWidget);
   });
 

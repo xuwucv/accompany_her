@@ -501,6 +501,7 @@ class _AddCareReminderPageState extends ConsumerState<AddCareReminderPage> {
       }
       ref.invalidate(careRemindersProvider);
       ref.invalidate(remindedCareRemindersProvider);
+      ref.invalidate(recentRemindedCareRemindersProvider);
 
       if (mounted) {
         AppToast.success(context, l10n.careReminderSaveSuccess);

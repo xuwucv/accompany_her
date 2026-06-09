@@ -372,6 +372,27 @@ class AppLocalizationsZh extends AppLocalizations {
   String get delete => '删除';
 
   @override
+  String get clear => '清除';
+
+  @override
+  String get loadMore => '加载更多';
+
+  @override
+  String get toTop => '到顶';
+
+  @override
+  String get clearRemindedCareReminders => '清除已提醒';
+
+  @override
+  String get clearRemindedCareRemindersTitle => '清除已提醒？';
+
+  @override
+  String get clearRemindedCareRemindersDescription => '会删除所有已提醒记录，此操作无法撤销。';
+
+  @override
+  String get noMoreRemindedCareReminders => '没有更多已提醒';
+
+  @override
   String get next => '下一步';
 
   @override

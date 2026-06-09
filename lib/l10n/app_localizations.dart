@@ -788,6 +788,48 @@ abstract class AppLocalizations {
   /// **'删除'**
   String get delete;
 
+  /// No description provided for @clear.
+  ///
+  /// In zh, this message translates to:
+  /// **'清除'**
+  String get clear;
+
+  /// No description provided for @loadMore.
+  ///
+  /// In zh, this message translates to:
+  /// **'加载更多'**
+  String get loadMore;
+
+  /// No description provided for @toTop.
+  ///
+  /// In zh, this message translates to:
+  /// **'到顶'**
+  String get toTop;
+
+  /// No description provided for @clearRemindedCareReminders.
+  ///
+  /// In zh, this message translates to:
+  /// **'清除已提醒'**
+  String get clearRemindedCareReminders;
+
+  /// No description provided for @clearRemindedCareRemindersTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'清除已提醒？'**
+  String get clearRemindedCareRemindersTitle;
+
+  /// No description provided for @clearRemindedCareRemindersDescription.
+  ///
+  /// In zh, this message translates to:
+  /// **'会删除所有已提醒记录，此操作无法撤销。'**
+  String get clearRemindedCareRemindersDescription;
+
+  /// No description provided for @noMoreRemindedCareReminders.
+  ///
+  /// In zh, this message translates to:
+  /// **'没有更多已提醒'**
+  String get noMoreRemindedCareReminders;
+
   /// No description provided for @next.
   ///
   /// In zh, this message translates to:

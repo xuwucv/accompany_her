@@ -45,3 +45,9 @@ final careRemindersProvider = FutureProvider<List<CareReminder>>((ref) {
 final remindedCareRemindersProvider = FutureProvider<List<CareReminder>>((ref) {
   return ref.watch(getCareRemindersUseCaseProvider).reminded();
 });
+
+final recentRemindedCareRemindersProvider = FutureProvider<List<CareReminder>>((
+  ref,
+) {
+  return ref.watch(getCareRemindersUseCaseProvider).reminded(limit: 5);
+});

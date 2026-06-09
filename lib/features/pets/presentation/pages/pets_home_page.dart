@@ -8,18 +8,49 @@ import '../../../../theme/app_radius.dart';
 import '../../../../theme/app_spacing.dart';
 import '../../../care_reminders/presentation/providers/care_reminders_providers.dart';
 import '../../../care_reminders/presentation/widgets/care_reminder_card.dart';
+import '../../../care_reminders/domain/entities/care_reminder.dart';
 import '../providers/pets_providers.dart';
 import '../widgets/pet_card.dart';
 
-class PetsHomePage extends ConsumerWidget {
+class PetsHomePage extends ConsumerStatefulWidget {
   const PetsHomePage({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<PetsHomePage> createState() => _PetsHomePageState();
+}
+
+class _PetsHomePageState extends ConsumerState<PetsHomePage> {
+  static const _remindedPageSize = 5;
+
+  final _scrollController = ScrollController();
+  final _remindedReminders = <CareReminder>[];
+  Object? _remindedError;
+  var _isLoadingReminded = true;
+  var _isLoadingMoreReminded = false;
+  var _isClearingReminded = false;
+  var _hasMoreReminded = true;
+  var _showToTop = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _scrollController.addListener(_handleScroll);
+    Future.microtask(_loadInitialReminded);
+  }
+
+  @override
+  void dispose() {
+    _scrollController
+      ..removeListener(_handleScroll)
+      ..dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final pets = ref.watch(petsProvider);
     final careReminders = ref.watch(careRemindersProvider);
-    final remindedCareReminders = ref.watch(remindedCareRemindersProvider);
 
     return Scaffold(
       appBar: AppBar(
@@ -35,6 +66,7 @@ class PetsHomePage extends ConsumerWidget {
       body: SafeArea(
         child: pets.when(
           data: (items) => ListView(
+            controller: _scrollController,
             padding: const EdgeInsets.all(AppSpacing.md),
             children: [
               Text(
@@ -107,35 +139,32 @@ class PetsHomePage extends ConsumerWidget {
                 ),
               ),
               const SizedBox(height: AppSpacing.lg),
-              Text(
-                l10n.careReminderRemindedTitle,
-                style: Theme.of(
-                  context,
-                ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700),
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      l10n.careReminderRemindedTitle,
+                      style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                  IconButton(
+                    tooltip: l10n.clearRemindedCareReminders,
+                    onPressed: _remindedReminders.isEmpty || _isClearingReminded
+                        ? null
+                        : _confirmClearReminded,
+                    icon: _isClearingReminded
+                        ? const SizedBox.square(
+                            dimension: 20,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
+                        : const Icon(Icons.delete_sweep_outlined),
+                  ),
+                ],
               ),
               const SizedBox(height: AppSpacing.sm),
-              remindedCareReminders.when(
-                data: (reminders) {
-                  if (reminders.isEmpty) {
-                    return const _EmptyRemindedRemindersState();
-                  }
-
-                  return Column(
-                    children: [
-                      for (final reminder in reminders.take(5)) ...[
-                        CareReminderCard(reminder: reminder),
-                        const SizedBox(height: AppSpacing.sm),
-                      ],
-                    ],
-                  );
-                },
-                error: (error, stackTrace) =>
-                    Text(l10n.loadFailed(error.toString())),
-                loading: () => const Padding(
-                  padding: EdgeInsets.symmetric(vertical: AppSpacing.md),
-                  child: Center(child: CircularProgressIndicator()),
-                ),
-              ),
+              _buildRemindedSection(context, l10n),
             ],
           ),
           error: (error, stackTrace) =>
@@ -143,11 +172,194 @@ class PetsHomePage extends ConsumerWidget {
           loading: () => const Center(child: CircularProgressIndicator()),
         ),
       ),
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: () => context.push(RoutePaths.addCareReminder),
-        icon: const Icon(Icons.add_alert),
-        label: Text(l10n.addReminder),
+      floatingActionButton: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.end,
+        children: [
+          if (_showToTop) ...[
+            FloatingActionButton.small(
+              heroTag: 'toTop',
+              tooltip: l10n.toTop,
+              onPressed: _scrollToTop,
+              child: const Icon(Icons.keyboard_arrow_up),
+            ),
+            const SizedBox(height: AppSpacing.sm),
+          ],
+          FloatingActionButton.extended(
+            heroTag: 'addReminder',
+            onPressed: () => context.push(RoutePaths.addCareReminder),
+            icon: const Icon(Icons.add_alert),
+            label: Text(l10n.addReminder),
+          ),
+        ],
       ),
+    );
+  }
+
+  Widget _buildRemindedSection(BuildContext context, AppLocalizations l10n) {
+    if (_isLoadingReminded) {
+      return const Padding(
+        padding: EdgeInsets.symmetric(vertical: AppSpacing.md),
+        child: Center(child: CircularProgressIndicator()),
+      );
+    }
+
+    if (_remindedError != null && _remindedReminders.isEmpty) {
+      return Text(l10n.loadFailed(_remindedError.toString()));
+    }
+
+    if (_remindedReminders.isEmpty) {
+      return const _EmptyRemindedRemindersState();
+    }
+
+    return Column(
+      children: [
+        for (final reminder in _remindedReminders) ...[
+          CareReminderCard(reminder: reminder),
+          const SizedBox(height: AppSpacing.sm),
+        ],
+        _RemindedListFooter(
+          hasMore: _hasMoreReminded,
+          isLoadingMore: _isLoadingMoreReminded,
+          onLoadMore: _loadMoreReminded,
+        ),
+      ],
+    );
+  }
+
+  Future<void> _loadInitialReminded() async {
+    setState(() {
+      _isLoadingReminded = true;
+      _remindedError = null;
+    });
+
+    try {
+      final reminders = await ref
+          .read(getCareRemindersUseCaseProvider)
+          .reminded(limit: _remindedPageSize);
+
+      if (!mounted) {
+        return;
+      }
+
+      setState(() {
+        _remindedReminders
+          ..clear()
+          ..addAll(reminders);
+        _hasMoreReminded = reminders.length == _remindedPageSize;
+      });
+    } catch (error) {
+      if (!mounted) {
+        return;
+      }
+
+      setState(() => _remindedError = error);
+    } finally {
+      if (mounted) {
+        setState(() => _isLoadingReminded = false);
+      }
+    }
+  }
+
+  Future<void> _loadMoreReminded() async {
+    if (_isLoadingMoreReminded || !_hasMoreReminded || _isLoadingReminded) {
+      return;
+    }
+
+    setState(() => _isLoadingMoreReminded = true);
+
+    try {
+      final reminders = await ref
+          .read(getCareRemindersUseCaseProvider)
+          .reminded(
+            limit: _remindedPageSize,
+            offset: _remindedReminders.length,
+          );
+
+      if (!mounted) {
+        return;
+      }
+
+      setState(() {
+        _remindedReminders.addAll(reminders);
+        _hasMoreReminded = reminders.length == _remindedPageSize;
+      });
+    } finally {
+      if (mounted) {
+        setState(() => _isLoadingMoreReminded = false);
+      }
+    }
+  }
+
+  Future<void> _confirmClearReminded() async {
+    final l10n = AppLocalizations.of(context);
+    final shouldClear = await showDialog<bool>(
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          title: Text(l10n.clearRemindedCareRemindersTitle),
+          content: Text(l10n.clearRemindedCareRemindersDescription),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(context).pop(false),
+              child: Text(l10n.cancel),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.of(context).pop(true),
+              child: Text(l10n.clear),
+            ),
+          ],
+        );
+      },
+    );
+
+    if (shouldClear != true) {
+      return;
+    }
+
+    setState(() => _isClearingReminded = true);
+
+    try {
+      await ref.read(deleteCareReminderUseCaseProvider).reminded();
+      ref.invalidate(remindedCareRemindersProvider);
+      ref.invalidate(recentRemindedCareRemindersProvider);
+
+      if (!mounted) {
+        return;
+      }
+
+      setState(() {
+        _remindedReminders.clear();
+        _hasMoreReminded = false;
+      });
+    } finally {
+      if (mounted) {
+        setState(() => _isClearingReminded = false);
+      }
+    }
+  }
+
+  void _handleScroll() {
+    if (!_scrollController.hasClients) {
+      return;
+    }
+
+    final position = _scrollController.position;
+    if (position.extentAfter < 240) {
+      _loadMoreReminded();
+    }
+
+    final shouldShowToTop = position.pixels > 480;
+    if (shouldShowToTop != _showToTop) {
+      setState(() => _showToTop = shouldShowToTop);
+    }
+  }
+
+  void _scrollToTop() {
+    _scrollController.animateTo(
+      0,
+      duration: const Duration(milliseconds: 300),
+      curve: Curves.easeOutCubic,
     );
   }
 
@@ -184,6 +396,53 @@ class PetsHomePage extends ConsumerWidget {
     await ref.read(deleteCareReminderUseCaseProvider).call(reminderId);
     ref.invalidate(careRemindersProvider);
     ref.invalidate(remindedCareRemindersProvider);
+    ref.invalidate(recentRemindedCareRemindersProvider);
+    await _loadInitialReminded();
+  }
+}
+
+class _RemindedListFooter extends StatelessWidget {
+  const _RemindedListFooter({
+    required this.hasMore,
+    required this.isLoadingMore,
+    required this.onLoadMore,
+  });
+
+  final bool hasMore;
+  final bool isLoadingMore;
+  final VoidCallback onLoadMore;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+
+    if (isLoadingMore) {
+      return const Padding(
+        padding: EdgeInsets.symmetric(vertical: AppSpacing.md),
+        child: Center(child: CircularProgressIndicator()),
+      );
+    }
+
+    if (!hasMore) {
+      return Padding(
+        padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
+        child: Center(
+          child: Text(
+            l10n.noMoreRemindedCareReminders,
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
+            ),
+          ),
+        ),
+      );
+    }
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
+      child: Center(
+        child: TextButton(onPressed: onLoadMore, child: Text(l10n.loadMore)),
+      ),
+    );
   }
 }
 

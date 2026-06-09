@@ -383,6 +383,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get delete => 'Delete';
 
   @override
+  String get clear => 'Clear';
+
+  @override
+  String get loadMore => 'Load more';
+
+  @override
+  String get toTop => 'Back to top';
+
+  @override
+  String get clearRemindedCareReminders => 'Clear reminded';
+
+  @override
+  String get clearRemindedCareRemindersTitle => 'Clear reminded items?';
+
+  @override
+  String get clearRemindedCareRemindersDescription =>
+      'This deletes all reminded items and cannot be undone.';
+
+  @override
+  String get noMoreRemindedCareReminders => 'No more reminded items';
+
+  @override
   String get next => 'Next';
 
   @override

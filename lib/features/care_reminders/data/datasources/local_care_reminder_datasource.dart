@@ -13,8 +13,14 @@ class LocalCareReminderDatasource {
     return _toDtos(reminders);
   }
 
-  Future<List<CareReminderDto>> fetchRemindedReminders() async {
-    final reminders = await _careReminderDao.fetchRemindedReminders();
+  Future<List<CareReminderDto>> fetchRemindedReminders({
+    int? limit,
+    int? offset,
+  }) async {
+    final reminders = await _careReminderDao.fetchRemindedReminders(
+      limit: limit,
+      offset: offset,
+    );
     return _toDtos(reminders);
   }
 
@@ -55,6 +61,10 @@ class LocalCareReminderDatasource {
 
   Future<void> deleteReminder(String reminderId) {
     return _careReminderDao.deleteCareReminder(reminderId);
+  }
+
+  Future<void> deleteRemindedReminders() {
+    return _careReminderDao.deleteRemindedReminders();
   }
 
   CareRemindersCompanion _toCompanion(
