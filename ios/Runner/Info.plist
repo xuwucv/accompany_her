@@ -28,6 +28,8 @@
 	<true/>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>用于选择宠物头像照片。</string>
+	<key>NSAlarmKitUsageDescription</key>
+	<string>用于为宠物照护事项设置强提醒闹钟。</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

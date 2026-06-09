@@ -76,6 +76,18 @@ class NoopCareReminderNotificationScheduler
   }
 
   @override
+  Future<List<ReminderPermissionStatus>>
+  checkStrongReminderPermissions() async {
+    return const [];
+  }
+
+  @override
+  Future<List<ReminderPermissionStatus>>
+  requestStrongReminderPermissions() async {
+    return const [];
+  }
+
+  @override
   Future<void> openReminderPermissionSettings(
     ReminderPermissionType type,
   ) async {}
@@ -91,6 +103,9 @@ class NoopCareReminderNotificationScheduler
 
   @override
   Future<void> scheduleWeakReminder(CareReminder reminder) async {}
+
+  @override
+  Future<void> scheduleStrongReminder(CareReminder reminder) async {}
 
   @override
   Future<void> cancelReminder(String reminderId) async {}
@@ -125,6 +140,20 @@ class RecordingCareReminderNotificationScheduler
   }
 
   @override
+  Future<List<ReminderPermissionStatus>>
+  checkStrongReminderPermissions() async {
+    permissionCheckCount += 1;
+    return permissionStatuses;
+  }
+
+  @override
+  Future<List<ReminderPermissionStatus>>
+  requestStrongReminderPermissions() async {
+    permissionRequestCount += 1;
+    return permissionStatuses;
+  }
+
+  @override
   Future<void> openReminderPermissionSettings(
     ReminderPermissionType type,
   ) async {
@@ -146,6 +175,11 @@ class RecordingCareReminderNotificationScheduler
 
   @override
   Future<void> scheduleWeakReminder(CareReminder reminder) async {
+    scheduledReminders.add(reminder);
+  }
+
+  @override
+  Future<void> scheduleStrongReminder(CareReminder reminder) async {
     scheduledReminders.add(reminder);
   }
 

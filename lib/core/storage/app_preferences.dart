@@ -16,4 +16,16 @@ class AppPreferences {
   Future<void> setBool(String key, bool value) {
     return _preferences.setBool(key, value);
   }
+
+  Future<String?> getString(String key) {
+    return _preferences.getString(key);
+  }
+
+  Future<void> setString(String key, String value) {
+    return _preferences.setString(key, value);
+  }
+
+  Future<void> remove(String key) {
+    return _preferences.remove(key);
+  }
 }

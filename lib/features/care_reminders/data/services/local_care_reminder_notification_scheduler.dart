@@ -23,6 +23,20 @@ class LocalCareReminderNotificationScheduler
   }
 
   @override
+  Future<List<ReminderPermissionStatus>>
+  checkStrongReminderPermissions() async {
+    final permissions = await _notifications.checkStrongPermissions();
+    return permissions.map(_toReminderPermission).toList(growable: false);
+  }
+
+  @override
+  Future<List<ReminderPermissionStatus>>
+  requestStrongReminderPermissions() async {
+    final permissions = await _notifications.requestStrongPermissions();
+    return permissions.map(_toReminderPermission).toList(growable: false);
+  }
+
+  @override
   Future<void> openReminderPermissionSettings(ReminderPermissionType type) {
     return _notifications.openPermissionSettings(_toLocalPermissionType(type));
   }
@@ -45,6 +59,19 @@ class LocalCareReminderNotificationScheduler
   @override
   Future<void> scheduleWeakReminder(CareReminder reminder) {
     return _notifications.schedule(
+      id: reminder.id,
+      title: '${reminder.petName} · ${reminder.typeLabel}',
+      body: reminder.note.isEmpty
+          ? reminder.title
+          : '${reminder.title}\n${reminder.note}',
+      scheduledAt: reminder.scheduledAt,
+      recurrenceRule: reminder.recurrenceRule,
+    );
+  }
+
+  @override
+  Future<void> scheduleStrongReminder(CareReminder reminder) {
+    return _notifications.scheduleStrong(
       id: reminder.id,
       title: '${reminder.petName} · ${reminder.typeLabel}',
       body: reminder.note.isEmpty

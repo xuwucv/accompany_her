@@ -54,10 +54,14 @@ dependencies:
   intl: ^0.20.2
   auto_start_flutter: ^1.4.0
   shared_preferences: ^2.5.5
+  alarm: ^5.4.1
+  flutter_alarmkit: ^0.0.10
 
 dependency_overrides:
   auto_start_flutter:
     path: plugins/auto_start_flutter
+  alarm:
+    path: plugins/alarm
 
 dev_dependencies:
   flutter_test:

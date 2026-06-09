@@ -1,6 +1,10 @@
 import 'package:app_settings/app_settings.dart';
+import 'package:alarm/alarm.dart';
 import 'package:auto_start_flutter/auto_start_flutter.dart' as auto_start;
+import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_alarmkit/flutter_alarmkit.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:timezone/data/latest_all.dart' as tz;
 import 'package:timezone/timezone.dart' as tz;
@@ -13,9 +17,11 @@ class LocalNotificationService {
   LocalNotificationService(this._preferences);
 
   static const _autoStartConfirmedKey = 'reminder_auto_start_confirmed';
+  static const _alarmKitIdPrefix = 'alarmkit_id_';
 
   final FlutterLocalNotificationsPlugin _notifications =
       FlutterLocalNotificationsPlugin();
+  final FlutterAlarmkit _alarmKit = FlutterAlarmkit();
   final AppPreferences _preferences;
 
   bool _isInitialized = false;
@@ -28,6 +34,7 @@ class LocalNotificationService {
     try {
       tz.initializeTimeZones();
       await _configureLocalTimezone();
+      await Alarm.init();
 
       const initializationSettings = InitializationSettings(
         android: AndroidInitializationSettings('ic_notification'),
@@ -147,6 +154,50 @@ class LocalNotificationService {
     return const [];
   }
 
+  Future<List<LocalNotificationPermissionStatus>>
+  checkStrongPermissions() async {
+    if (!kIsWeb && defaultTargetPlatform == TargetPlatform.iOS) {
+      try {
+        final authorizationState = await _alarmKit.getAuthorizationState();
+        return [
+          LocalNotificationPermissionStatus(
+            type: LocalNotificationPermissionType.exactAlarm,
+            isGranted: authorizationState == 3,
+          ),
+        ];
+      } on PlatformException catch (error) {
+        if (error.code == 'UNSUPPORTED_VERSION') {
+          return checkPermissions();
+        }
+        rethrow;
+      }
+    }
+
+    return checkPermissions();
+  }
+
+  Future<List<LocalNotificationPermissionStatus>>
+  requestStrongPermissions() async {
+    if (!kIsWeb && defaultTargetPlatform == TargetPlatform.iOS) {
+      try {
+        final isAuthorized = await _alarmKit.requestAuthorization();
+        return [
+          LocalNotificationPermissionStatus(
+            type: LocalNotificationPermissionType.exactAlarm,
+            isGranted: isAuthorized,
+          ),
+        ];
+      } on PlatformException catch (error) {
+        if (error.code == 'UNSUPPORTED_VERSION') {
+          return requestPermissions();
+        }
+        rethrow;
+      }
+    }
+
+    return requestPermissions();
+  }
+
   Future<List<LocalNotificationPermissionStatus>> requestPermissions() async {
     await initialize();
 
@@ -189,6 +240,12 @@ class LocalNotificationService {
   }
 
   Future<void> openPermissionSettings(LocalNotificationPermissionType type) {
+    if (!kIsWeb &&
+        defaultTargetPlatform == TargetPlatform.iOS &&
+        type == LocalNotificationPermissionType.exactAlarm) {
+      return requestStrongPermissions();
+    }
+
     return switch (type) {
       LocalNotificationPermissionType.notification =>
         _requestNotificationPermission(),
@@ -330,9 +387,167 @@ class LocalNotificationService {
     );
   }
 
+  Future<void> scheduleStrong({
+    required String id,
+    required String title,
+    required String body,
+    required DateTime scheduledAt,
+    required String recurrenceRule,
+  }) async {
+    final now = DateTime.now();
+    final matchDateTimeComponents = _matchDateTimeComponents(recurrenceRule);
+    final nextScheduledAt = scheduledAt.isBefore(now)
+        ? now.add(const Duration(seconds: 1))
+        : scheduledAt;
+
+    if (!kIsWeb && defaultTargetPlatform == TargetPlatform.iOS) {
+      final alarmKitId = await _scheduleAlarmKit(
+        id: id,
+        title: title,
+        scheduledAt: nextScheduledAt,
+        recurrenceRule: recurrenceRule,
+      );
+      if (alarmKitId != null) {
+        await _preferences.setString('$_alarmKitIdPrefix$id', alarmKitId);
+        return;
+      }
+    }
+
+    if (matchDateTimeComponents != null) {
+      await _scheduleStrongNotificationFallback(
+        id: id,
+        title: title,
+        body: body,
+        scheduledAt: nextScheduledAt,
+        recurrenceRule: recurrenceRule,
+      );
+      return;
+    }
+
+    await Alarm.set(
+      alarmSettings: AlarmSettings(
+        id: _alarmId(id),
+        dateTime: nextScheduledAt,
+        volumeSettings: const VolumeSettings.fixed(),
+        notificationSettings: NotificationSettings(
+          title: title,
+          body: body,
+          stopButton: '停止',
+          icon: 'ic_notification',
+        ),
+        loopAudio: true,
+        vibrate: true,
+        warningNotificationOnKill: false,
+        androidFullScreenIntent: true,
+        payload: id,
+      ),
+    );
+  }
+
   Future<void> cancel(String id) async {
     await initialize();
+    final alarmKitId = await _preferences.getString('$_alarmKitIdPrefix$id');
+    if (alarmKitId != null) {
+      try {
+        await _alarmKit.cancelAlarm(alarmId: alarmKitId);
+      } on PlatformException catch (error, stackTrace) {
+        AppLogger.error(
+          'Failed to cancel AlarmKit alarm.',
+          error: error,
+          stackTrace: stackTrace,
+        );
+      }
+      await _preferences.remove('$_alarmKitIdPrefix$id');
+    }
+    await Alarm.stop(_alarmId(id));
     await _notifications.cancel(id: _notificationId(id));
+  }
+
+  Future<String?> _scheduleAlarmKit({
+    required String id,
+    required String title,
+    required DateTime scheduledAt,
+    required String recurrenceRule,
+  }) async {
+    try {
+      await _alarmKit.requestAuthorization();
+
+      if (recurrenceRule == 'daily') {
+        return _alarmKit.scheduleRecurrentAlarm(
+          weekdays: Weekday.values.toSet(),
+          hour: scheduledAt.hour,
+          minute: scheduledAt.minute,
+          label: title,
+          tintColor: '3F6F4F',
+        );
+      }
+
+      if (recurrenceRule == 'weekly') {
+        return _alarmKit.scheduleRecurrentAlarm(
+          weekdays: {_weekdayFromDateTime(scheduledAt)},
+          hour: scheduledAt.hour,
+          minute: scheduledAt.minute,
+          label: title,
+          tintColor: '3F6F4F',
+        );
+      }
+
+      if (recurrenceRule == 'once') {
+        return _alarmKit.scheduleOneShotAlarm(
+          timestamp: scheduledAt.millisecondsSinceEpoch.toDouble(),
+          label: title,
+          tintColor: '3F6F4F',
+        );
+      }
+    } on PlatformException catch (error) {
+      if (error.code == 'UNSUPPORTED_VERSION') {
+        return null;
+      }
+      rethrow;
+    }
+
+    return null;
+  }
+
+  Future<void> _scheduleStrongNotificationFallback({
+    required String id,
+    required String title,
+    required String body,
+    required DateTime scheduledAt,
+    required String recurrenceRule,
+  }) async {
+    await initialize();
+
+    if (!_isInitialized) {
+      return;
+    }
+
+    await _notifications.zonedSchedule(
+      id: _notificationId(id),
+      title: title,
+      body: body,
+      scheduledDate: tz.TZDateTime.from(scheduledAt, tz.local),
+      notificationDetails: const NotificationDetails(
+        android: AndroidNotificationDetails(
+          'care_reminder_strong',
+          'Strong care reminders',
+          channelDescription: 'Alarm-style pet care reminder notifications',
+          importance: Importance.max,
+          priority: Priority.max,
+          category: AndroidNotificationCategory.alarm,
+          fullScreenIntent: true,
+        ),
+        iOS: DarwinNotificationDetails(
+          interruptionLevel: InterruptionLevel.timeSensitive,
+        ),
+        macOS: DarwinNotificationDetails(
+          interruptionLevel: InterruptionLevel.timeSensitive,
+        ),
+      ),
+      androidScheduleMode: await _androidScheduleMode(),
+      payload: id,
+      matchDateTimeComponents: _matchDateTimeComponents(recurrenceRule),
+    );
   }
 
   Future<AndroidScheduleMode> _androidScheduleMode() async {
@@ -380,5 +595,26 @@ class LocalNotificationService {
       hash = (hash * 31 + codeUnit) & 0x7fffffff;
     }
     return hash;
+  }
+
+  int _alarmId(String value) {
+    final id = _notificationId(value);
+    if (id == 0 || id == 1) {
+      return id + 2;
+    }
+
+    return id;
+  }
+
+  Weekday _weekdayFromDateTime(DateTime value) {
+    return switch (value.weekday) {
+      DateTime.monday => Weekday.monday,
+      DateTime.tuesday => Weekday.tuesday,
+      DateTime.wednesday => Weekday.wednesday,
+      DateTime.thursday => Weekday.thursday,
+      DateTime.friday => Weekday.friday,
+      DateTime.saturday => Weekday.saturday,
+      _ => Weekday.sunday,
+    };
   }
 }

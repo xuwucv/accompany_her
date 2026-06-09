@@ -53,23 +53,23 @@ class AddCareReminderUseCase {
       isDone: false,
     );
 
-    if (reminder.reminderStrength == 'weak') {
-      final permissions = await _notificationScheduler
-          .checkWeakReminderPermissions();
-      final blockingMissingPermissions = permissions
-          .where((permission) {
-            return permission.blocksSaving && !permission.isGranted;
-          })
-          .toList(growable: false);
-      if (blockingMissingPermissions.isNotEmpty) {
-        throw CareReminderPermissionDeniedException(permissions);
-      }
-
-      await _repository.addReminder(reminder);
-      await _notificationScheduler.scheduleWeakReminder(reminder);
-      return;
+    final permissions = reminder.reminderStrength == 'strong'
+        ? await _notificationScheduler.checkStrongReminderPermissions()
+        : await _notificationScheduler.checkWeakReminderPermissions();
+    final blockingMissingPermissions = permissions
+        .where((permission) {
+          return permission.blocksSaving && !permission.isGranted;
+        })
+        .toList(growable: false);
+    if (blockingMissingPermissions.isNotEmpty) {
+      throw CareReminderPermissionDeniedException(permissions);
     }
 
     await _repository.addReminder(reminder);
+    if (reminder.reminderStrength == 'strong') {
+      await _notificationScheduler.scheduleStrongReminder(reminder);
+    } else {
+      await _notificationScheduler.scheduleWeakReminder(reminder);
+    }
   }
 }

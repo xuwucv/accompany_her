@@ -24,6 +24,10 @@ abstract class CareReminderNotificationScheduler {
 
   Future<List<ReminderPermissionStatus>> requestWeakReminderPermissions();
 
+  Future<List<ReminderPermissionStatus>> checkStrongReminderPermissions();
+
+  Future<List<ReminderPermissionStatus>> requestStrongReminderPermissions();
+
   Future<void> openReminderPermissionSettings(ReminderPermissionType type);
 
   Future<void> confirmReminderPermission(ReminderPermissionType type);
@@ -33,6 +37,8 @@ abstract class CareReminderNotificationScheduler {
   Future<void> openBackgroundReminderPermissionSettings();
 
   Future<void> scheduleWeakReminder(CareReminder reminder);
+
+  Future<void> scheduleStrongReminder(CareReminder reminder);
 
   Future<void> cancelReminder(String reminderId);
 }
