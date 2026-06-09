@@ -13,6 +13,45 @@
     }
   },
   "quickRecord": "Log care",
+  "addReminder": "Add reminder",
+  "careReminderTitle": "Add reminder",
+  "careReminderPetLabel": "Choose pet",
+  "careReminderTypeTitle": "Reminder type",
+  "careReminderContentLabel": "Reminder content",
+  "careReminderContentHint": "Example: Give 1 tablet",
+  "careReminderNoteLabel": "Note (optional)",
+  "careReminderNoteHint": "Example: 30 minutes after food",
+  "careReminderDateLabel": "Reminder date",
+  "careReminderTimeLabel": "Reminder time",
+  "careReminderSaveSuccess": "Reminder saved",
+  "careReminderPetRequired": "Please choose a pet first",
+  "careReminderContentRequired": "Please enter the reminder content",
+  "careReminderPendingTitle": "Upcoming reminders",
+  "emptyCareRemindersTitle": "No reminders yet",
+  "emptyCareRemindersDescription": "Add medicine, feeding, vaccine, or other future care reminders. The home page will show what is due next.",
+  "careReminderNoPetsTitle": "Add a pet first",
+  "careReminderNoPetsDescription": "Add a pet before setting medicine, feeding, vaccine, or other reminders.",
+  "careReminderAddPetAction": "Add pet",
+  "careReminderDueToday": "Today {time}",
+  "@careReminderDueToday": {
+    "placeholders": {
+      "time": {}
+    }
+  },
+  "careReminderDueTomorrow": "Tomorrow {time}",
+  "@careReminderDueTomorrow": {
+    "placeholders": {
+      "time": {}
+    }
+  },
+  "careReminderDueDate": "{date} {time}",
+  "@careReminderDueDate": {
+    "placeholders": {
+      "date": {},
+      "time": {}
+    }
+  },
+  "careTypeMedicine": "Medicine",
   "careRecordTitle": "Log care",
   "careRecordPetLabel": "Choose pet",
   "careRecordTypeTitle": "Care type",
@@ -33,7 +72,7 @@
   "careTypeWeight": "Weight",
   "careRecordHistoryTitle": "Recent records",
   "emptyCareRecordsTitle": "No care records yet",
-  "emptyCareRecordsDescription": "Tap Log care to track feeding, deworming, baths, vaccines, and weight changes.",
+  "emptyCareRecordsDescription": "Log care is for completed care. Use Add reminder for future tasks.",
   "careRecordTimeToday": "Today {time}",
   "@careRecordTimeToday": {
     "placeholders": {

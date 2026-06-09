@@ -35,6 +35,81 @@ class AppLocalizationsZh extends AppLocalizations {
   String get quickRecord => '记一笔';
 
   @override
+  String get addReminder => '加提醒';
+
+  @override
+  String get careReminderTitle => '添加提醒';
+
+  @override
+  String get careReminderPetLabel => '选择宠物';
+
+  @override
+  String get careReminderTypeTitle => '提醒类型';
+
+  @override
+  String get careReminderContentLabel => '提醒内容';
+
+  @override
+  String get careReminderContentHint => '例如：喂药 1 片';
+
+  @override
+  String get careReminderNoteLabel => '备注（选填）';
+
+  @override
+  String get careReminderNoteHint => '例如：饭后 30 分钟';
+
+  @override
+  String get careReminderDateLabel => '提醒日期';
+
+  @override
+  String get careReminderTimeLabel => '提醒时间';
+
+  @override
+  String get careReminderSaveSuccess => '提醒已保存';
+
+  @override
+  String get careReminderPetRequired => '请先选择宠物';
+
+  @override
+  String get careReminderContentRequired => '请填写提醒内容';
+
+  @override
+  String get careReminderPendingTitle => '待提醒';
+
+  @override
+  String get emptyCareRemindersTitle => '还没有提醒';
+
+  @override
+  String get emptyCareRemindersDescription => '添加喂药、喂食、疫苗等未来提醒，首页会展示最近要做的照护。';
+
+  @override
+  String get careReminderNoPetsTitle => '先添加宠物';
+
+  @override
+  String get careReminderNoPetsDescription => '添加宠物后才能设置喂药、喂食、疫苗等提醒。';
+
+  @override
+  String get careReminderAddPetAction => '去添加';
+
+  @override
+  String careReminderDueToday(Object time) {
+    return '今天 $time';
+  }
+
+  @override
+  String careReminderDueTomorrow(Object time) {
+    return '明天 $time';
+  }
+
+  @override
+  String careReminderDueDate(Object date, Object time) {
+    return '$date $time';
+  }
+
+  @override
+  String get careTypeMedicine => '喂药';
+
+  @override
   String get careRecordTitle => '记一笔照护';
 
   @override
@@ -95,7 +170,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get emptyCareRecordsTitle => '还没有照护记录';
 
   @override
-  String get emptyCareRecordsDescription => '点击右下角记一笔，开始记录喂食、驱虫、洗澡、疫苗和体重变化。';
+  String get emptyCareRecordsDescription => '记一笔用于记录已经完成的照护；要安排未来事项，请使用加提醒。';
 
   @override
   String careRecordTimeToday(Object time) {

@@ -37,6 +37,83 @@ class AppLocalizationsEn extends AppLocalizations {
   String get quickRecord => 'Log care';
 
   @override
+  String get addReminder => 'Add reminder';
+
+  @override
+  String get careReminderTitle => 'Add reminder';
+
+  @override
+  String get careReminderPetLabel => 'Choose pet';
+
+  @override
+  String get careReminderTypeTitle => 'Reminder type';
+
+  @override
+  String get careReminderContentLabel => 'Reminder content';
+
+  @override
+  String get careReminderContentHint => 'Example: Give 1 tablet';
+
+  @override
+  String get careReminderNoteLabel => 'Note (optional)';
+
+  @override
+  String get careReminderNoteHint => 'Example: 30 minutes after food';
+
+  @override
+  String get careReminderDateLabel => 'Reminder date';
+
+  @override
+  String get careReminderTimeLabel => 'Reminder time';
+
+  @override
+  String get careReminderSaveSuccess => 'Reminder saved';
+
+  @override
+  String get careReminderPetRequired => 'Please choose a pet first';
+
+  @override
+  String get careReminderContentRequired => 'Please enter the reminder content';
+
+  @override
+  String get careReminderPendingTitle => 'Upcoming reminders';
+
+  @override
+  String get emptyCareRemindersTitle => 'No reminders yet';
+
+  @override
+  String get emptyCareRemindersDescription =>
+      'Add medicine, feeding, vaccine, or other future care reminders. The home page will show what is due next.';
+
+  @override
+  String get careReminderNoPetsTitle => 'Add a pet first';
+
+  @override
+  String get careReminderNoPetsDescription =>
+      'Add a pet before setting medicine, feeding, vaccine, or other reminders.';
+
+  @override
+  String get careReminderAddPetAction => 'Add pet';
+
+  @override
+  String careReminderDueToday(Object time) {
+    return 'Today $time';
+  }
+
+  @override
+  String careReminderDueTomorrow(Object time) {
+    return 'Tomorrow $time';
+  }
+
+  @override
+  String careReminderDueDate(Object date, Object time) {
+    return '$date $time';
+  }
+
+  @override
+  String get careTypeMedicine => 'Medicine';
+
+  @override
   String get careRecordTitle => 'Log care';
 
   @override
@@ -99,7 +176,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get emptyCareRecordsDescription =>
-      'Tap Log care to track feeding, deworming, baths, vaccines, and weight changes.';
+      'Log care is for completed care. Use Add reminder for future tasks.';
 
   @override
   String careRecordTimeToday(Object time) {

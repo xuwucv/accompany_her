@@ -146,6 +146,144 @@ abstract class AppLocalizations {
   /// **'记一笔'**
   String get quickRecord;
 
+  /// No description provided for @addReminder.
+  ///
+  /// In zh, this message translates to:
+  /// **'加提醒'**
+  String get addReminder;
+
+  /// No description provided for @careReminderTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'添加提醒'**
+  String get careReminderTitle;
+
+  /// No description provided for @careReminderPetLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'选择宠物'**
+  String get careReminderPetLabel;
+
+  /// No description provided for @careReminderTypeTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'提醒类型'**
+  String get careReminderTypeTitle;
+
+  /// No description provided for @careReminderContentLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'提醒内容'**
+  String get careReminderContentLabel;
+
+  /// No description provided for @careReminderContentHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'例如：喂药 1 片'**
+  String get careReminderContentHint;
+
+  /// No description provided for @careReminderNoteLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'备注（选填）'**
+  String get careReminderNoteLabel;
+
+  /// No description provided for @careReminderNoteHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'例如：饭后 30 分钟'**
+  String get careReminderNoteHint;
+
+  /// No description provided for @careReminderDateLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'提醒日期'**
+  String get careReminderDateLabel;
+
+  /// No description provided for @careReminderTimeLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'提醒时间'**
+  String get careReminderTimeLabel;
+
+  /// No description provided for @careReminderSaveSuccess.
+  ///
+  /// In zh, this message translates to:
+  /// **'提醒已保存'**
+  String get careReminderSaveSuccess;
+
+  /// No description provided for @careReminderPetRequired.
+  ///
+  /// In zh, this message translates to:
+  /// **'请先选择宠物'**
+  String get careReminderPetRequired;
+
+  /// No description provided for @careReminderContentRequired.
+  ///
+  /// In zh, this message translates to:
+  /// **'请填写提醒内容'**
+  String get careReminderContentRequired;
+
+  /// No description provided for @careReminderPendingTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'待提醒'**
+  String get careReminderPendingTitle;
+
+  /// No description provided for @emptyCareRemindersTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'还没有提醒'**
+  String get emptyCareRemindersTitle;
+
+  /// No description provided for @emptyCareRemindersDescription.
+  ///
+  /// In zh, this message translates to:
+  /// **'添加喂药、喂食、疫苗等未来提醒，首页会展示最近要做的照护。'**
+  String get emptyCareRemindersDescription;
+
+  /// No description provided for @careReminderNoPetsTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'先添加宠物'**
+  String get careReminderNoPetsTitle;
+
+  /// No description provided for @careReminderNoPetsDescription.
+  ///
+  /// In zh, this message translates to:
+  /// **'添加宠物后才能设置喂药、喂食、疫苗等提醒。'**
+  String get careReminderNoPetsDescription;
+
+  /// No description provided for @careReminderAddPetAction.
+  ///
+  /// In zh, this message translates to:
+  /// **'去添加'**
+  String get careReminderAddPetAction;
+
+  /// No description provided for @careReminderDueToday.
+  ///
+  /// In zh, this message translates to:
+  /// **'今天 {time}'**
+  String careReminderDueToday(Object time);
+
+  /// No description provided for @careReminderDueTomorrow.
+  ///
+  /// In zh, this message translates to:
+  /// **'明天 {time}'**
+  String careReminderDueTomorrow(Object time);
+
+  /// No description provided for @careReminderDueDate.
+  ///
+  /// In zh, this message translates to:
+  /// **'{date} {time}'**
+  String careReminderDueDate(Object date, Object time);
+
+  /// No description provided for @careTypeMedicine.
+  ///
+  /// In zh, this message translates to:
+  /// **'喂药'**
+  String get careTypeMedicine;
+
   /// No description provided for @careRecordTitle.
   ///
   /// In zh, this message translates to:
@@ -269,7 +407,7 @@ abstract class AppLocalizations {
   /// No description provided for @emptyCareRecordsDescription.
   ///
   /// In zh, this message translates to:
-  /// **'点击右下角记一笔，开始记录喂食、驱虫、洗澡、疫苗和体重变化。'**
+  /// **'记一笔用于记录已经完成的照护；要安排未来事项，请使用加提醒。'**
   String get emptyCareRecordsDescription;
 
   /// No description provided for @careRecordTimeToday.

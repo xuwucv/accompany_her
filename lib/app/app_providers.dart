@@ -1,6 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/database/app_database.dart';
+import '../features/care_reminders/data/datasources/local_care_reminder_datasource.dart';
+import '../features/care_reminders/data/repositories/care_reminder_repository_impl.dart';
+import '../features/care_reminders/domain/repositories/care_reminder_repository.dart';
 import '../features/care_records/data/datasources/local_care_record_datasource.dart';
 import '../features/care_records/data/repositories/care_record_repository_impl.dart';
 import '../features/care_records/domain/repositories/care_record_repository.dart';
@@ -23,6 +26,10 @@ final careRecordDaoProvider = Provider<CareRecordDao>((ref) {
   return ref.watch(appDatabaseProvider).careRecordDao;
 });
 
+final careReminderDaoProvider = Provider<CareReminderDao>((ref) {
+  return ref.watch(appDatabaseProvider).careReminderDao;
+});
+
 final petDatasourceProvider = Provider<LocalPetDatasource>((ref) {
   return LocalPetDatasource(ref.watch(petDaoProvider));
 });
@@ -37,4 +44,14 @@ final careRecordDatasourceProvider = Provider<LocalCareRecordDatasource>((ref) {
 
 final careRecordRepositoryProvider = Provider<CareRecordRepository>((ref) {
   return CareRecordRepositoryImpl(ref.watch(careRecordDatasourceProvider));
+});
+
+final careReminderDatasourceProvider = Provider<LocalCareReminderDatasource>((
+  ref,
+) {
+  return LocalCareReminderDatasource(ref.watch(careReminderDaoProvider));
+});
+
+final careReminderRepositoryProvider = Provider<CareReminderRepository>((ref) {
+  return CareReminderRepositoryImpl(ref.watch(careReminderDatasourceProvider));
 });
