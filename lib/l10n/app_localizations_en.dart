@@ -22,6 +22,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'Track feeding, deworming, baths, vaccines, and weight changes.';
 
   @override
+  String get emptyPetsTitle => 'No pets yet';
+
+  @override
+  String get emptyPetsDescription =>
+      'Add your first pet to start tracking care here.';
+
+  @override
   String loadFailed(Object error) {
     return 'Failed to load: $error';
   }

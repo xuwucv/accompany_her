@@ -4,13 +4,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  testWidgets('shows seeded pet records', (tester) async {
+  testWidgets('shows empty pet state', (tester) async {
     await tester.pumpWidget(const ProviderScope(child: ChongjiApp()));
     await tester.pumpAndSettle();
 
     expect(find.text('Chongji'), findsOneWidget);
-    expect(find.text('奶盖'), findsOneWidget);
-    expect(find.text('豆包'), findsOneWidget);
+    expect(find.text('No pets yet'), findsOneWidget);
   });
 
   testWidgets('adds a pet from the add pet page', (tester) async {

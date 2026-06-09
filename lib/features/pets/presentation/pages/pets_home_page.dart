@@ -42,10 +42,13 @@ class PetsHomePage extends ConsumerWidget {
                 style: Theme.of(context).textTheme.bodyMedium,
               ),
               const SizedBox(height: AppSpacing.lg),
-              for (final pet in items) ...[
-                PetCard(pet: pet),
-                const SizedBox(height: AppSpacing.sm),
-              ],
+              if (items.isEmpty)
+                _EmptyPetsState(onAddPet: () => context.push(RoutePaths.addPet))
+              else
+                for (final pet in items) ...[
+                  PetCard(pet: pet),
+                  const SizedBox(height: AppSpacing.sm),
+                ],
             ],
           ),
           error: (error, stackTrace) =>
@@ -57,6 +60,54 @@ class PetsHomePage extends ConsumerWidget {
         onPressed: () {},
         icon: const Icon(Icons.edit_note),
         label: Text(l10n.quickRecord),
+      ),
+    );
+  }
+}
+
+class _EmptyPetsState extends StatelessWidget {
+  const _EmptyPetsState({required this.onAddPet});
+
+  final VoidCallback onAddPet;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final colorScheme = Theme.of(context).colorScheme;
+
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(AppSpacing.lg),
+      decoration: BoxDecoration(
+        color: colorScheme.surfaceContainerHighest,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: colorScheme.outlineVariant),
+      ),
+      child: Column(
+        children: [
+          Icon(Icons.pets, size: 40, color: colorScheme.primary),
+          const SizedBox(height: AppSpacing.md),
+          Text(
+            l10n.emptyPetsTitle,
+            style: Theme.of(
+              context,
+            ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+          ),
+          const SizedBox(height: AppSpacing.xs),
+          Text(
+            l10n.emptyPetsDescription,
+            textAlign: TextAlign.center,
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+              color: colorScheme.onSurfaceVariant,
+            ),
+          ),
+          const SizedBox(height: AppSpacing.md),
+          FilledButton.icon(
+            onPressed: onAddPet,
+            icon: const Icon(Icons.add),
+            label: Text(l10n.addPetTooltip),
+          ),
+        ],
       ),
     );
   }

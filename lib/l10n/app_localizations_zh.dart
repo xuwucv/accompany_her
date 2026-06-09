@@ -21,6 +21,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get todayCareDescription => '记录喂食、驱虫、洗澡、疫苗和体重变化。';
 
   @override
+  String get emptyPetsTitle => '还没有宠物';
+
+  @override
+  String get emptyPetsDescription => '先添加一只宠物，之后就能在这里查看照护信息。';
+
+  @override
   String loadFailed(Object error) {
     return '加载失败：$error';
   }

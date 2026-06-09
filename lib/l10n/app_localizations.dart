@@ -122,6 +122,18 @@ abstract class AppLocalizations {
   /// **'记录喂食、驱虫、洗澡、疫苗和体重变化。'**
   String get todayCareDescription;
 
+  /// No description provided for @emptyPetsTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'还没有宠物'**
+  String get emptyPetsTitle;
+
+  /// No description provided for @emptyPetsDescription.
+  ///
+  /// In zh, this message translates to:
+  /// **'先添加一只宠物，之后就能在这里查看照护信息。'**
+  String get emptyPetsDescription;
+
   /// No description provided for @loadFailed.
   ///
   /// In zh, this message translates to:

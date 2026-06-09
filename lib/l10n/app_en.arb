@@ -4,6 +4,8 @@
   "addPetTooltip": "Add pet",
   "todayCareTitle": "Today's care",
   "todayCareDescription": "Track feeding, deworming, baths, vaccines, and weight changes.",
+  "emptyPetsTitle": "No pets yet",
+  "emptyPetsDescription": "Add your first pet to start tracking care here.",
   "loadFailed": "Failed to load: {error}",
   "@loadFailed": {
     "placeholders": {
