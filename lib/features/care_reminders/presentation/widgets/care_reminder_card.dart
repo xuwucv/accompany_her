@@ -52,21 +52,7 @@ class CareReminderCard extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(width: AppSpacing.sm),
-                    Icon(
-                      _statusIcon(reminder),
-                      size: 16,
-                      color: colorScheme.onSurfaceVariant,
-                    ),
-                    const SizedBox(width: AppSpacing.xs),
-                    Text(
-                      _timeLabel(
-                        AppLocalizations.of(context),
-                        reminder.scheduledAt,
-                      ),
-                      style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                        color: colorScheme.onSurfaceVariant,
-                      ),
-                    ),
+                    Icon(_statusIcon(reminder), size: 18, color: color),
                   ],
                 ),
                 const SizedBox(height: AppSpacing.xs),
@@ -76,6 +62,8 @@ class CareReminderCard extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   style: Theme.of(context).textTheme.bodyMedium,
                 ),
+                const SizedBox(height: AppSpacing.xs),
+                _ReminderScheduleLabel(reminder: reminder),
                 if (reminder.note.isNotEmpty) ...[
                   const SizedBox(height: AppSpacing.xs),
                   Text(
@@ -125,6 +113,37 @@ class CareReminderCard extends StatelessWidget {
       _ => const Color(0xFF8A5A12),
     };
   }
+}
+
+class _ReminderScheduleLabel extends StatelessWidget {
+  const _ReminderScheduleLabel({required this.reminder});
+
+  final CareReminder reminder;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final colorScheme = Theme.of(context).colorScheme;
+    final scheduleLabel = _timeLabel(l10n, reminder.scheduledAt);
+    final frequencyLabel = _frequencyLabel(l10n, reminder.recurrenceRule);
+
+    return Row(
+      children: [
+        Icon(Icons.schedule, size: 16, color: colorScheme.onSurfaceVariant),
+        const SizedBox(width: AppSpacing.xs),
+        Expanded(
+          child: Text(
+            '$scheduleLabel · $frequencyLabel',
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+              color: colorScheme.onSurfaceVariant,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
 
   String _timeLabel(AppLocalizations l10n, DateTime scheduledAt) {
     final now = DateTime.now();
@@ -148,5 +167,15 @@ class CareReminderCard extends StatelessWidget {
     final date =
         '${scheduledAt.month.toString().padLeft(2, '0')}/${scheduledAt.day.toString().padLeft(2, '0')}';
     return l10n.careReminderDueDate(date, time);
+  }
+
+  String _frequencyLabel(AppLocalizations l10n, String recurrenceRule) {
+    return switch (recurrenceRule) {
+      'daily' => l10n.careReminderRepeatDaily,
+      'weekly' => l10n.careReminderRepeatWeekly,
+      'monthly' => l10n.careReminderRepeatMonthly,
+      'yearly' => l10n.careReminderRepeatYearly,
+      _ => l10n.careReminderRepeatOnce,
+    };
   }
 }

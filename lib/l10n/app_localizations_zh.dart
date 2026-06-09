@@ -212,7 +212,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get careReminderContentRequired => '请填写提醒内容';
 
   @override
-  String get careReminderPendingTitle => '最新提醒';
+  String get careReminderPendingTitle => '待提醒';
+
+  @override
+  String get careReminderRemindedTitle => '已提醒';
+
+  @override
+  String get emptyRemindedCareRemindersDescription => '到点后的一次性提醒会显示在这里。';
 
   @override
   String get emptyCareRemindersTitle => '还没有提醒';

@@ -10,6 +10,15 @@ class LocalCareReminderDatasource {
 
   Future<List<CareReminderDto>> fetchPendingReminders() async {
     final reminders = await _careReminderDao.fetchPendingReminders();
+    return _toDtos(reminders);
+  }
+
+  Future<List<CareReminderDto>> fetchRemindedReminders() async {
+    final reminders = await _careReminderDao.fetchRemindedReminders();
+    return _toDtos(reminders);
+  }
+
+  List<CareReminderDto> _toDtos(List<CareReminderRow> reminders) {
     return reminders
         .map((reminder) {
           return CareReminderDto(

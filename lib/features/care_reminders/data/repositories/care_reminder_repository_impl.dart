@@ -17,6 +17,14 @@ class CareReminderRepositoryImpl implements CareReminderRepository {
   }
 
   @override
+  Future<List<CareReminder>> watchRemindedReminders() async {
+    final reminders = await _datasource.fetchRemindedReminders();
+    return reminders
+        .map((reminder) => reminder.toEntity())
+        .toList(growable: false);
+  }
+
+  @override
   Future<void> addReminder(CareReminder reminder) {
     return _datasource.addReminder(reminder.toDto(id: reminder.id));
   }

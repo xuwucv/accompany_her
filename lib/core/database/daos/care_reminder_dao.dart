@@ -6,13 +6,39 @@ class CareReminderDao extends DatabaseAccessor<AppDatabase>
   CareReminderDao(super.db);
 
   Future<List<CareReminderRow>> fetchPendingReminders() {
+    final cutoff = _currentMinute();
+
     return (select(careReminders)
-          ..where((reminder) => reminder.isDone.equals(false))
+          ..where(
+            (reminder) =>
+                reminder.isDone.equals(false) &
+                (reminder.recurrenceRule.equals('once').not() |
+                    reminder.scheduledAt.isBiggerOrEqualValue(cutoff)),
+          )
           ..orderBy([(reminder) => OrderingTerm.asc(reminder.scheduledAt)]))
+        .get();
+  }
+
+  Future<List<CareReminderRow>> fetchRemindedReminders() {
+    final cutoff = _currentMinute();
+
+    return (select(careReminders)
+          ..where(
+            (reminder) =>
+                reminder.isDone.equals(true) |
+                (reminder.recurrenceRule.equals('once') &
+                    reminder.scheduledAt.isSmallerThanValue(cutoff)),
+          )
+          ..orderBy([(reminder) => OrderingTerm.desc(reminder.scheduledAt)]))
         .get();
   }
 
   Future<void> addCareReminder(CareRemindersCompanion reminder) {
     return into(careReminders).insert(reminder);
+  }
+
+  DateTime _currentMinute() {
+    final now = DateTime.now();
+    return DateTime(now.year, now.month, now.day, now.hour, now.minute);
   }
 }

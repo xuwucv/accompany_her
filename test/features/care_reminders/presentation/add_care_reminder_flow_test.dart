@@ -43,7 +43,8 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
 
-    expect(find.text('Latest reminders'), findsOneWidget);
+    expect(find.text('Upcoming reminders'), findsOneWidget);
+    expect(find.text('Reminded'), findsOneWidget);
     expect(find.text('Nugget · Medicine'), findsOneWidget);
     expect(find.text('Give 1 tablet'), findsAtLeastNWidgets(1));
     expect(notificationScheduler.permissionCheckCount, 1);

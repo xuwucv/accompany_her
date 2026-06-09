@@ -497,8 +497,20 @@ abstract class AppLocalizations {
   /// No description provided for @careReminderPendingTitle.
   ///
   /// In zh, this message translates to:
-  /// **'最新提醒'**
+  /// **'待提醒'**
   String get careReminderPendingTitle;
+
+  /// No description provided for @careReminderRemindedTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'已提醒'**
+  String get careReminderRemindedTitle;
+
+  /// No description provided for @emptyRemindedCareRemindersDescription.
+  ///
+  /// In zh, this message translates to:
+  /// **'到点后的一次性提醒会显示在这里。'**
+  String get emptyRemindedCareRemindersDescription;
 
   /// No description provided for @emptyCareRemindersTitle.
   ///

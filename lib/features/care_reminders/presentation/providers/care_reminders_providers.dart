@@ -21,3 +21,7 @@ final getCareRemindersUseCaseProvider = Provider<GetCareRemindersUseCase>((
 final careRemindersProvider = FutureProvider<List<CareReminder>>((ref) {
   return ref.watch(getCareRemindersUseCaseProvider).call();
 });
+
+final remindedCareRemindersProvider = FutureProvider<List<CareReminder>>((ref) {
+  return ref.watch(getCareRemindersUseCaseProvider).reminded();
+});
