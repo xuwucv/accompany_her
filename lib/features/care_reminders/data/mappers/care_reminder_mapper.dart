@@ -12,6 +12,7 @@ extension CareReminderDtoMapper on CareReminderDto {
       title: title,
       note: note,
       scheduledAt: scheduledAt,
+      reminderStrength: reminderStrength,
       isDone: isDone,
     );
   }
@@ -28,6 +29,7 @@ extension CareReminderEntityMapper on CareReminder {
       title: title,
       note: note,
       scheduledAt: scheduledAt,
+      reminderStrength: reminderStrength,
       isDone: isDone,
     );
   }

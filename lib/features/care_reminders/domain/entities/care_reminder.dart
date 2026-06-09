@@ -8,6 +8,7 @@ class CareReminder {
     required this.title,
     required this.note,
     required this.scheduledAt,
+    required this.reminderStrength,
     required this.isDone,
   });
 
@@ -19,5 +20,6 @@ class CareReminder {
   final String title;
   final String note;
   final DateTime scheduledAt;
+  final String reminderStrength;
   final bool isDone;
 }

@@ -67,6 +67,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get careReminderTimeLabel => 'Reminder time';
 
   @override
+  String get careReminderStrengthTitle => 'Reminder strength';
+
+  @override
+  String get careReminderStrengthWeak => 'Weak';
+
+  @override
+  String get careReminderStrengthStrong => 'Strong';
+
+  @override
   String get careReminderSaveSuccess => 'Reminder saved';
 
   @override

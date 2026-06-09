@@ -10,6 +10,8 @@ class CareReminders extends Table {
   TextColumn get title => text()();
   TextColumn get note => text()();
   DateTimeColumn get scheduledAt => dateTime()();
+  TextColumn get reminderStrength =>
+      text().withDefault(const Constant('weak'))();
   BoolColumn get isDone => boolean().withDefault(const Constant(false))();
 
   @override

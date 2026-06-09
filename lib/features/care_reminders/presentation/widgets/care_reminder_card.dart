@@ -52,6 +52,14 @@ class CareReminderCard extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(width: AppSpacing.sm),
+                    Icon(
+                      reminder.reminderStrength == 'strong'
+                          ? Icons.alarm
+                          : Icons.notifications_outlined,
+                      size: 16,
+                      color: colorScheme.onSurfaceVariant,
+                    ),
+                    const SizedBox(width: AppSpacing.xs),
                     Text(
                       _timeLabel(
                         AppLocalizations.of(context),

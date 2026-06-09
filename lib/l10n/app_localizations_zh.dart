@@ -65,6 +65,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get careReminderTimeLabel => '提醒时间';
 
   @override
+  String get careReminderStrengthTitle => '提醒方式';
+
+  @override
+  String get careReminderStrengthWeak => '弱提醒';
+
+  @override
+  String get careReminderStrengthStrong => '强提醒';
+
+  @override
   String get careReminderSaveSuccess => '提醒已保存';
 
   @override

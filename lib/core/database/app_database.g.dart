@@ -1125,6 +1125,18 @@ class $CareRemindersTable extends CareReminders
     type: DriftSqlType.dateTime,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _reminderStrengthMeta = const VerificationMeta(
+    'reminderStrength',
+  );
+  @override
+  late final GeneratedColumn<String> reminderStrength = GeneratedColumn<String>(
+    'reminder_strength',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('weak'),
+  );
   static const VerificationMeta _isDoneMeta = const VerificationMeta('isDone');
   @override
   late final GeneratedColumn<bool> isDone = GeneratedColumn<bool>(
@@ -1148,6 +1160,7 @@ class $CareRemindersTable extends CareReminders
     title,
     note,
     scheduledAt,
+    reminderStrength,
     isDone,
   ];
   @override
@@ -1226,6 +1239,15 @@ class $CareRemindersTable extends CareReminders
     } else if (isInserting) {
       context.missing(_scheduledAtMeta);
     }
+    if (data.containsKey('reminder_strength')) {
+      context.handle(
+        _reminderStrengthMeta,
+        reminderStrength.isAcceptableOrUnknown(
+          data['reminder_strength']!,
+          _reminderStrengthMeta,
+        ),
+      );
+    }
     if (data.containsKey('is_done')) {
       context.handle(
         _isDoneMeta,
@@ -1273,6 +1295,10 @@ class $CareRemindersTable extends CareReminders
         DriftSqlType.dateTime,
         data['${effectivePrefix}scheduled_at'],
       )!,
+      reminderStrength: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}reminder_strength'],
+      )!,
       isDone: attachedDatabase.typeMapping.read(
         DriftSqlType.bool,
         data['${effectivePrefix}is_done'],
@@ -1295,6 +1321,7 @@ class CareReminderRow extends DataClass implements Insertable<CareReminderRow> {
   final String title;
   final String note;
   final DateTime scheduledAt;
+  final String reminderStrength;
   final bool isDone;
   const CareReminderRow({
     required this.id,
@@ -1305,6 +1332,7 @@ class CareReminderRow extends DataClass implements Insertable<CareReminderRow> {
     required this.title,
     required this.note,
     required this.scheduledAt,
+    required this.reminderStrength,
     required this.isDone,
   });
   @override
@@ -1318,6 +1346,7 @@ class CareReminderRow extends DataClass implements Insertable<CareReminderRow> {
     map['title'] = Variable<String>(title);
     map['note'] = Variable<String>(note);
     map['scheduled_at'] = Variable<DateTime>(scheduledAt);
+    map['reminder_strength'] = Variable<String>(reminderStrength);
     map['is_done'] = Variable<bool>(isDone);
     return map;
   }
@@ -1332,6 +1361,7 @@ class CareReminderRow extends DataClass implements Insertable<CareReminderRow> {
       title: Value(title),
       note: Value(note),
       scheduledAt: Value(scheduledAt),
+      reminderStrength: Value(reminderStrength),
       isDone: Value(isDone),
     );
   }
@@ -1350,6 +1380,7 @@ class CareReminderRow extends DataClass implements Insertable<CareReminderRow> {
       title: serializer.fromJson<String>(json['title']),
       note: serializer.fromJson<String>(json['note']),
       scheduledAt: serializer.fromJson<DateTime>(json['scheduledAt']),
+      reminderStrength: serializer.fromJson<String>(json['reminderStrength']),
       isDone: serializer.fromJson<bool>(json['isDone']),
     );
   }
@@ -1365,6 +1396,7 @@ class CareReminderRow extends DataClass implements Insertable<CareReminderRow> {
       'title': serializer.toJson<String>(title),
       'note': serializer.toJson<String>(note),
       'scheduledAt': serializer.toJson<DateTime>(scheduledAt),
+      'reminderStrength': serializer.toJson<String>(reminderStrength),
       'isDone': serializer.toJson<bool>(isDone),
     };
   }
@@ -1378,6 +1410,7 @@ class CareReminderRow extends DataClass implements Insertable<CareReminderRow> {
     String? title,
     String? note,
     DateTime? scheduledAt,
+    String? reminderStrength,
     bool? isDone,
   }) => CareReminderRow(
     id: id ?? this.id,
@@ -1388,6 +1421,7 @@ class CareReminderRow extends DataClass implements Insertable<CareReminderRow> {
     title: title ?? this.title,
     note: note ?? this.note,
     scheduledAt: scheduledAt ?? this.scheduledAt,
+    reminderStrength: reminderStrength ?? this.reminderStrength,
     isDone: isDone ?? this.isDone,
   );
   CareReminderRow copyWithCompanion(CareRemindersCompanion data) {
@@ -1402,6 +1436,9 @@ class CareReminderRow extends DataClass implements Insertable<CareReminderRow> {
       scheduledAt: data.scheduledAt.present
           ? data.scheduledAt.value
           : this.scheduledAt,
+      reminderStrength: data.reminderStrength.present
+          ? data.reminderStrength.value
+          : this.reminderStrength,
       isDone: data.isDone.present ? data.isDone.value : this.isDone,
     );
   }
@@ -1417,6 +1454,7 @@ class CareReminderRow extends DataClass implements Insertable<CareReminderRow> {
           ..write('title: $title, ')
           ..write('note: $note, ')
           ..write('scheduledAt: $scheduledAt, ')
+          ..write('reminderStrength: $reminderStrength, ')
           ..write('isDone: $isDone')
           ..write(')'))
         .toString();
@@ -1432,6 +1470,7 @@ class CareReminderRow extends DataClass implements Insertable<CareReminderRow> {
     title,
     note,
     scheduledAt,
+    reminderStrength,
     isDone,
   );
   @override
@@ -1446,6 +1485,7 @@ class CareReminderRow extends DataClass implements Insertable<CareReminderRow> {
           other.title == this.title &&
           other.note == this.note &&
           other.scheduledAt == this.scheduledAt &&
+          other.reminderStrength == this.reminderStrength &&
           other.isDone == this.isDone);
 }
 
@@ -1458,6 +1498,7 @@ class CareRemindersCompanion extends UpdateCompanion<CareReminderRow> {
   final Value<String> title;
   final Value<String> note;
   final Value<DateTime> scheduledAt;
+  final Value<String> reminderStrength;
   final Value<bool> isDone;
   final Value<int> rowid;
   const CareRemindersCompanion({
@@ -1469,6 +1510,7 @@ class CareRemindersCompanion extends UpdateCompanion<CareReminderRow> {
     this.title = const Value.absent(),
     this.note = const Value.absent(),
     this.scheduledAt = const Value.absent(),
+    this.reminderStrength = const Value.absent(),
     this.isDone = const Value.absent(),
     this.rowid = const Value.absent(),
   });
@@ -1481,6 +1523,7 @@ class CareRemindersCompanion extends UpdateCompanion<CareReminderRow> {
     required String title,
     required String note,
     required DateTime scheduledAt,
+    this.reminderStrength = const Value.absent(),
     this.isDone = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
@@ -1500,6 +1543,7 @@ class CareRemindersCompanion extends UpdateCompanion<CareReminderRow> {
     Expression<String>? title,
     Expression<String>? note,
     Expression<DateTime>? scheduledAt,
+    Expression<String>? reminderStrength,
     Expression<bool>? isDone,
     Expression<int>? rowid,
   }) {
@@ -1512,6 +1556,7 @@ class CareRemindersCompanion extends UpdateCompanion<CareReminderRow> {
       if (title != null) 'title': title,
       if (note != null) 'note': note,
       if (scheduledAt != null) 'scheduled_at': scheduledAt,
+      if (reminderStrength != null) 'reminder_strength': reminderStrength,
       if (isDone != null) 'is_done': isDone,
       if (rowid != null) 'rowid': rowid,
     });
@@ -1526,6 +1571,7 @@ class CareRemindersCompanion extends UpdateCompanion<CareReminderRow> {
     Value<String>? title,
     Value<String>? note,
     Value<DateTime>? scheduledAt,
+    Value<String>? reminderStrength,
     Value<bool>? isDone,
     Value<int>? rowid,
   }) {
@@ -1538,6 +1584,7 @@ class CareRemindersCompanion extends UpdateCompanion<CareReminderRow> {
       title: title ?? this.title,
       note: note ?? this.note,
       scheduledAt: scheduledAt ?? this.scheduledAt,
+      reminderStrength: reminderStrength ?? this.reminderStrength,
       isDone: isDone ?? this.isDone,
       rowid: rowid ?? this.rowid,
     );
@@ -1570,6 +1617,9 @@ class CareRemindersCompanion extends UpdateCompanion<CareReminderRow> {
     if (scheduledAt.present) {
       map['scheduled_at'] = Variable<DateTime>(scheduledAt.value);
     }
+    if (reminderStrength.present) {
+      map['reminder_strength'] = Variable<String>(reminderStrength.value);
+    }
     if (isDone.present) {
       map['is_done'] = Variable<bool>(isDone.value);
     }
@@ -1590,6 +1640,7 @@ class CareRemindersCompanion extends UpdateCompanion<CareReminderRow> {
           ..write('title: $title, ')
           ..write('note: $note, ')
           ..write('scheduledAt: $scheduledAt, ')
+          ..write('reminderStrength: $reminderStrength, ')
           ..write('isDone: $isDone, ')
           ..write('rowid: $rowid')
           ..write(')'))
@@ -2145,6 +2196,7 @@ typedef $$CareRemindersTableCreateCompanionBuilder =
       required String title,
       required String note,
       required DateTime scheduledAt,
+      Value<String> reminderStrength,
       Value<bool> isDone,
       Value<int> rowid,
     });
@@ -2158,6 +2210,7 @@ typedef $$CareRemindersTableUpdateCompanionBuilder =
       Value<String> title,
       Value<String> note,
       Value<DateTime> scheduledAt,
+      Value<String> reminderStrength,
       Value<bool> isDone,
       Value<int> rowid,
     });
@@ -2208,6 +2261,11 @@ class $$CareRemindersTableFilterComposer
 
   ColumnFilters<DateTime> get scheduledAt => $composableBuilder(
     column: $table.scheduledAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get reminderStrength => $composableBuilder(
+    column: $table.reminderStrength,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -2266,6 +2324,11 @@ class $$CareRemindersTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get reminderStrength => $composableBuilder(
+    column: $table.reminderStrength,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<bool> get isDone => $composableBuilder(
     column: $table.isDone,
     builder: (column) => ColumnOrderings(column),
@@ -2304,6 +2367,11 @@ class $$CareRemindersTableAnnotationComposer
 
   GeneratedColumn<DateTime> get scheduledAt => $composableBuilder(
     column: $table.scheduledAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get reminderStrength => $composableBuilder(
+    column: $table.reminderStrength,
     builder: (column) => column,
   );
 
@@ -2350,6 +2418,7 @@ class $$CareRemindersTableTableManager
                 Value<String> title = const Value.absent(),
                 Value<String> note = const Value.absent(),
                 Value<DateTime> scheduledAt = const Value.absent(),
+                Value<String> reminderStrength = const Value.absent(),
                 Value<bool> isDone = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => CareRemindersCompanion(
@@ -2361,6 +2430,7 @@ class $$CareRemindersTableTableManager
                 title: title,
                 note: note,
                 scheduledAt: scheduledAt,
+                reminderStrength: reminderStrength,
                 isDone: isDone,
                 rowid: rowid,
               ),
@@ -2374,6 +2444,7 @@ class $$CareRemindersTableTableManager
                 required String title,
                 required String note,
                 required DateTime scheduledAt,
+                Value<String> reminderStrength = const Value.absent(),
                 Value<bool> isDone = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => CareRemindersCompanion.insert(
@@ -2385,6 +2456,7 @@ class $$CareRemindersTableTableManager
                 title: title,
                 note: note,
                 scheduledAt: scheduledAt,
+                reminderStrength: reminderStrength,
                 isDone: isDone,
                 rowid: rowid,
               ),

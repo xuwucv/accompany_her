@@ -206,6 +206,24 @@ abstract class AppLocalizations {
   /// **'提醒时间'**
   String get careReminderTimeLabel;
 
+  /// No description provided for @careReminderStrengthTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'提醒方式'**
+  String get careReminderStrengthTitle;
+
+  /// No description provided for @careReminderStrengthWeak.
+  ///
+  /// In zh, this message translates to:
+  /// **'弱提醒'**
+  String get careReminderStrengthWeak;
+
+  /// No description provided for @careReminderStrengthStrong.
+  ///
+  /// In zh, this message translates to:
+  /// **'强提醒'**
+  String get careReminderStrengthStrong;
+
   /// No description provided for @careReminderSaveSuccess.
   ///
   /// In zh, this message translates to:

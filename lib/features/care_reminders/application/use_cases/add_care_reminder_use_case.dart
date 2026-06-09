@@ -10,6 +10,7 @@ class AddCareReminderInput {
     required this.title,
     required this.note,
     required this.scheduledAt,
+    required this.reminderStrength,
   });
 
   final String petId;
@@ -19,6 +20,7 @@ class AddCareReminderInput {
   final String title;
   final String note;
   final DateTime scheduledAt;
+  final String reminderStrength;
 }
 
 class AddCareReminderUseCase {
@@ -36,6 +38,7 @@ class AddCareReminderUseCase {
       title: input.title,
       note: input.note,
       scheduledAt: input.scheduledAt,
+      reminderStrength: input.reminderStrength,
       isDone: false,
     );
 

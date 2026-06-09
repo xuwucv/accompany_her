@@ -28,6 +28,7 @@ class _AddCareReminderPageState extends ConsumerState<AddCareReminderPage> {
 
   String? _petId;
   var _typeKey = 'medicine';
+  var _reminderStrength = 'weak';
   late DateTime _scheduledDate;
   late TimeOfDay _scheduledTime;
   bool _isSaving = false;
@@ -190,6 +191,34 @@ class _AddCareReminderPageState extends ConsumerState<AddCareReminderPage> {
                       ],
                     ),
                     const SizedBox(height: AppSpacing.md),
+                    Text(
+                      l10n.careReminderStrengthTitle,
+                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    const SizedBox(height: AppSpacing.sm),
+                    SegmentedButton<String>(
+                      segments: [
+                        ButtonSegment(
+                          value: 'weak',
+                          icon: const Icon(Icons.notifications_outlined),
+                          label: Text(l10n.careReminderStrengthWeak),
+                        ),
+                        ButtonSegment(
+                          value: 'strong',
+                          icon: const Icon(Icons.alarm),
+                          label: Text(l10n.careReminderStrengthStrong),
+                        ),
+                      ],
+                      selected: {_reminderStrength},
+                      onSelectionChanged: (selection) {
+                        setState(() {
+                          _reminderStrength = selection.first;
+                        });
+                      },
+                    ),
+                    const SizedBox(height: AppSpacing.md),
                     SizedBox(
                       height: 120,
                       child: TextFormField(
@@ -289,6 +318,7 @@ class _AddCareReminderPageState extends ConsumerState<AddCareReminderPage> {
               title: _contentController.text.trim(),
               note: _noteController.text.trim(),
               scheduledAt: scheduledAt,
+              reminderStrength: _reminderStrength,
             ),
           );
       ref.invalidate(careRemindersProvider);
