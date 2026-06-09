@@ -1,5 +1,6 @@
 import '../../domain/entities/care_reminder.dart';
 import '../../domain/repositories/care_reminder_repository.dart';
+import '../../domain/services/care_reminder_notification_scheduler.dart';
 
 class AddCareReminderInput {
   const AddCareReminderInput({
@@ -24,13 +25,14 @@ class AddCareReminderInput {
 }
 
 class AddCareReminderUseCase {
-  const AddCareReminderUseCase(this._repository);
+  const AddCareReminderUseCase(this._repository, this._notificationScheduler);
 
   final CareReminderRepository _repository;
+  final CareReminderNotificationScheduler _notificationScheduler;
 
-  Future<void> call(AddCareReminderInput input) {
+  Future<void> call(AddCareReminderInput input) async {
     final reminder = CareReminder(
-      id: '',
+      id: 'care-reminder-${DateTime.now().microsecondsSinceEpoch}',
       petId: input.petId,
       petName: input.petName,
       typeKey: input.typeKey,
@@ -42,6 +44,10 @@ class AddCareReminderUseCase {
       isDone: false,
     );
 
-    return _repository.addReminder(reminder);
+    await _repository.addReminder(reminder);
+
+    if (reminder.reminderStrength == 'weak') {
+      await _notificationScheduler.scheduleWeakReminder(reminder);
+    }
   }
 }

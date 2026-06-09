@@ -29,7 +29,9 @@ class LocalCareReminderDatasource {
   }
 
   Future<void> addReminder(CareReminderDto reminder) {
-    final nextId = 'care-reminder-${DateTime.now().microsecondsSinceEpoch}';
+    final nextId = reminder.id.isEmpty
+        ? 'care-reminder-${DateTime.now().microsecondsSinceEpoch}'
+        : reminder.id;
 
     return _careReminderDao.addCareReminder(
       CareRemindersCompanion.insert(

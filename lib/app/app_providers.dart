@@ -1,9 +1,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/database/app_database.dart';
+import '../core/notifications/local_notification_service.dart';
 import '../features/care_reminders/data/datasources/local_care_reminder_datasource.dart';
 import '../features/care_reminders/data/repositories/care_reminder_repository_impl.dart';
 import '../features/care_reminders/domain/repositories/care_reminder_repository.dart';
+import '../features/care_reminders/domain/services/care_reminder_notification_scheduler.dart';
 import '../features/care_records/data/datasources/local_care_record_datasource.dart';
 import '../features/care_records/data/repositories/care_record_repository_impl.dart';
 import '../features/care_records/domain/repositories/care_record_repository.dart';
@@ -55,3 +57,8 @@ final careReminderDatasourceProvider = Provider<LocalCareReminderDatasource>((
 final careReminderRepositoryProvider = Provider<CareReminderRepository>((ref) {
   return CareReminderRepositoryImpl(ref.watch(careReminderDatasourceProvider));
 });
+
+final careReminderNotificationSchedulerProvider =
+    Provider<CareReminderNotificationScheduler>((ref) {
+      return LocalNotificationService.instance;
+    });

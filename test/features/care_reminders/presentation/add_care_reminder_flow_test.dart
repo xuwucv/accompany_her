@@ -6,8 +6,12 @@ import '../../../helpers/app_test_harness.dart';
 void main() {
   testWidgets('adds a medicine reminder for an existing pet', (tester) async {
     final database = createTestDatabase();
+    final notificationScheduler = RecordingCareReminderNotificationScheduler();
 
-    await tester.pumpChongjiApp(database: database);
+    await tester.pumpChongjiApp(
+      database: database,
+      notificationScheduler: notificationScheduler,
+    );
     await tester.pumpAndSettle();
     await tester.addPet();
 
@@ -21,7 +25,6 @@ void main() {
     expect(find.text('Strong'), findsOneWidget);
 
     await tester.enterText(find.byType(EditableText).first, 'Give 1 tablet');
-    await tester.tap(find.text('Strong'));
     final saveButton = find.widgetWithText(FilledButton, 'Save');
     await tester.scrollUntilVisible(
       saveButton,
@@ -36,9 +39,21 @@ void main() {
     expect(find.text('Latest reminders'), findsOneWidget);
     expect(find.text('Nugget · Medicine'), findsOneWidget);
     expect(find.text('Give 1 tablet'), findsOneWidget);
+    expect(notificationScheduler.scheduledReminders, hasLength(1));
+    expect(
+      notificationScheduler.scheduledReminders.single.title,
+      'Give 1 tablet',
+    );
+    expect(
+      notificationScheduler.scheduledReminders.single.reminderStrength,
+      'weak',
+    );
 
     await tester.pumpWidget(const SizedBox.shrink());
-    await tester.pumpChongjiApp(database: database);
+    await tester.pumpChongjiApp(
+      database: database,
+      notificationScheduler: notificationScheduler,
+    );
     await tester.pumpAndSettle();
 
     await tester.scrollUntilVisible(find.text('Nugget · Medicine'), 120);

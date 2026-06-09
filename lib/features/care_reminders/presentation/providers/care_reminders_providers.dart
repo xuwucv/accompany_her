@@ -6,7 +6,10 @@ import '../../application/use_cases/get_care_reminders_use_case.dart';
 import '../../domain/entities/care_reminder.dart';
 
 final addCareReminderUseCaseProvider = Provider<AddCareReminderUseCase>((ref) {
-  return AddCareReminderUseCase(ref.watch(careReminderRepositoryProvider));
+  return AddCareReminderUseCase(
+    ref.watch(careReminderRepositoryProvider),
+    ref.watch(careReminderNotificationSchedulerProvider),
+  );
 });
 
 final getCareRemindersUseCaseProvider = Provider<GetCareRemindersUseCase>((

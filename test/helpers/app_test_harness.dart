@@ -1,6 +1,8 @@
 import 'package:chongji/app/app.dart';
 import 'package:chongji/app/app_providers.dart';
 import 'package:chongji/core/database/app_database.dart';
+import 'package:chongji/features/care_reminders/domain/entities/care_reminder.dart';
+import 'package:chongji/features/care_reminders/domain/services/care_reminder_notification_scheduler.dart';
 import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -14,12 +16,20 @@ AppDatabase createTestDatabase() {
 }
 
 extension ChongjiWidgetTester on WidgetTester {
-  Future<void> pumpChongjiApp({AppDatabase? database}) async {
+  Future<void> pumpChongjiApp({
+    AppDatabase? database,
+    CareReminderNotificationScheduler? notificationScheduler,
+  }) async {
     final appDatabase = database ?? createTestDatabase();
 
     await pumpWidget(
       ProviderScope(
-        overrides: [appDatabaseProvider.overrideWithValue(appDatabase)],
+        overrides: [
+          appDatabaseProvider.overrideWithValue(appDatabase),
+          careReminderNotificationSchedulerProvider.overrideWithValue(
+            notificationScheduler ?? NoopCareReminderNotificationScheduler(),
+          ),
+        ],
         child: const ChongjiApp(),
       ),
     );
@@ -49,5 +59,21 @@ extension ChongjiWidgetTester on WidgetTester {
   Future<void> pumpFlowAnimation() async {
     await pump();
     await pump(const Duration(milliseconds: 500));
+  }
+}
+
+class NoopCareReminderNotificationScheduler
+    implements CareReminderNotificationScheduler {
+  @override
+  Future<void> scheduleWeakReminder(CareReminder reminder) async {}
+}
+
+class RecordingCareReminderNotificationScheduler
+    implements CareReminderNotificationScheduler {
+  final scheduledReminders = <CareReminder>[];
+
+  @override
+  Future<void> scheduleWeakReminder(CareReminder reminder) async {
+    scheduledReminders.add(reminder);
   }
 }
