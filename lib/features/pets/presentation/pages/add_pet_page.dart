@@ -24,13 +24,14 @@ class _AddPetPageState extends ConsumerState<AddPetPage> {
 
   final _pageController = PageController();
   final _nameController = TextEditingController();
-  final _ageController = TextEditingController();
   final _nextCareController = TextEditingController();
 
   var _stepIndex = 0;
   var _avatarKey = 'pet';
   var _speciesKey = 'cat';
   var _breedKey = 'britishShorthair';
+  var _ageYears = 0;
+  var _ageMonths = 6;
   Uint8List? _avatarBytes;
   bool _isPickingImage = false;
   bool _isSaving = false;
@@ -40,7 +41,6 @@ class _AddPetPageState extends ConsumerState<AddPetPage> {
   void dispose() {
     _pageController.dispose();
     _nameController.dispose();
-    _ageController.dispose();
     _nextCareController.dispose();
     super.dispose();
   }
@@ -140,13 +140,23 @@ class _AddPetPageState extends ConsumerState<AddPetPage> {
                       });
                     },
                   ),
-                  _TextStep(
+                  _AgeStep(
                     title: l10n.petAgeStepTitle,
                     subtitle: l10n.petAgeStepSubtitle,
-                    controller: _ageController,
-                    labelText: l10n.petAgeLabel,
-                    hintText: l10n.petAgeHint,
-                    onSubmitted: (_) => _next(),
+                    selectedYears: _ageYears,
+                    selectedMonths: _ageMonths,
+                    onYearsChanged: (value) {
+                      setState(() {
+                        _ageYears = value;
+                        _errorText = null;
+                      });
+                    },
+                    onMonthsChanged: (value) {
+                      setState(() {
+                        _ageMonths = value;
+                        _errorText = null;
+                      });
+                    },
                   ),
                   _TextStep(
                     title: l10n.nextCareStepTitle,
@@ -260,8 +270,6 @@ class _AddPetPageState extends ConsumerState<AddPetPage> {
     final error = switch (stepIndex) {
       1 => _requiredError(_nameController.text, l10n.petNameRequired),
       2 => _breedKey.isEmpty ? l10n.petKindRequired : null,
-      3 => _requiredError(_ageController.text, l10n.petAgeRequired),
-      4 => _requiredError(_nextCareController.text, l10n.nextCareRequired),
       _ => null,
     };
 
@@ -296,8 +304,8 @@ class _AddPetPageState extends ConsumerState<AddPetPage> {
       name: _nameController.text.trim(),
       speciesKey: _speciesKey,
       kind: _breedLabel(AppLocalizations.of(context), _breedKey),
-      ageLabel: _ageController.text.trim(),
-      nextCareLabel: _nextCareController.text.trim(),
+      ageLabel: _ageLabel(AppLocalizations.of(context)),
+      nextCareLabel: _noteLabel(AppLocalizations.of(context)),
       avatarKey: _avatarKey,
       avatarBytes: _avatarBytes,
     );
@@ -431,6 +439,27 @@ class _AddPetPageState extends ConsumerState<AddPetPage> {
       'guineaPig' => l10n.breedGuineaPig,
       _ => l10n.breedOtherPet,
     };
+  }
+
+  String _ageLabel(AppLocalizations l10n) {
+    if (_ageYears == 0 && _ageMonths == 0) {
+      return l10n.ageLessThanOneMonth;
+    }
+
+    if (_ageYears == 0) {
+      return l10n.ageMonthsOnly(_ageMonths);
+    }
+
+    if (_ageMonths == 0) {
+      return l10n.ageYearsOnly(_ageYears);
+    }
+
+    return l10n.ageYearsMonths(_ageYears, _ageMonths);
+  }
+
+  String _noteLabel(AppLocalizations l10n) {
+    final note = _nextCareController.text.trim();
+    return note.isEmpty ? l10n.noPetNote : note;
   }
 }
 
@@ -781,6 +810,128 @@ class _KindStep extends StatelessWidget {
         _BreedOption('otherCat', l10n.breedOtherCat),
       ],
     };
+  }
+}
+
+class _AgeStep extends StatelessWidget {
+  const _AgeStep({
+    required this.title,
+    required this.subtitle,
+    required this.selectedYears,
+    required this.selectedMonths,
+    required this.onYearsChanged,
+    required this.onMonthsChanged,
+  });
+
+  final String title;
+  final String subtitle;
+  final int selectedYears;
+  final int selectedMonths;
+  final ValueChanged<int> onYearsChanged;
+  final ValueChanged<int> onMonthsChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+
+    return ListView(
+      padding: const EdgeInsets.all(AppSpacing.md),
+      children: [
+        Text(title, style: Theme.of(context).textTheme.headlineSmall),
+        const SizedBox(height: AppSpacing.sm),
+        Text(subtitle, style: Theme.of(context).textTheme.bodyMedium),
+        const SizedBox(height: AppSpacing.xl),
+        Row(
+          children: [
+            Expanded(
+              child: _AgeWheel(
+                selectedValue: selectedYears,
+                maxValue: 30,
+                unitLabel: l10n.ageYearsUnit,
+                onSelectedItemChanged: onYearsChanged,
+              ),
+            ),
+            const SizedBox(width: AppSpacing.md),
+            Expanded(
+              child: _AgeWheel(
+                selectedValue: selectedMonths,
+                maxValue: 11,
+                unitLabel: l10n.ageMonthsUnit,
+                onSelectedItemChanged: onMonthsChanged,
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+class _AgeWheel extends StatelessWidget {
+  const _AgeWheel({
+    required this.selectedValue,
+    required this.maxValue,
+    required this.unitLabel,
+    required this.onSelectedItemChanged,
+  });
+
+  final int selectedValue;
+  final int maxValue;
+  final String unitLabel;
+  final ValueChanged<int> onSelectedItemChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+
+    return Container(
+      height: 184,
+      decoration: BoxDecoration(
+        color: colorScheme.surfaceContainerHighest,
+        borderRadius: BorderRadius.circular(AppRadius.lg),
+        border: Border.all(color: colorScheme.outlineVariant),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          Container(
+            height: 48,
+            margin: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
+            decoration: BoxDecoration(
+              color: colorScheme.primaryContainer,
+              borderRadius: BorderRadius.circular(AppRadius.md),
+            ),
+          ),
+          ListWheelScrollView.useDelegate(
+            controller: FixedExtentScrollController(initialItem: selectedValue),
+            itemExtent: 48,
+            physics: const FixedExtentScrollPhysics(),
+            perspective: 0.004,
+            overAndUnderCenterOpacity: 0.45,
+            onSelectedItemChanged: onSelectedItemChanged,
+            childDelegate: ListWheelChildBuilderDelegate(
+              childCount: maxValue + 1,
+              builder: (context, index) {
+                final selected = index == selectedValue;
+
+                return Center(
+                  child: Text(
+                    '$index $unitLabel',
+                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                      color: selected
+                          ? colorScheme.onPrimaryContainer
+                          : colorScheme.onSurfaceVariant,
+                      fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+                    ),
+                  ),
+                );
+              },
+            ),
+          ),
+        ],
+      ),
+    );
   }
 }
 

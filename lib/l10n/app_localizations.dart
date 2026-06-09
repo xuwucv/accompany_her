@@ -173,7 +173,7 @@ abstract class AppLocalizations {
   /// No description provided for @reminderStepLabel.
   ///
   /// In zh, this message translates to:
-  /// **'提醒'**
+  /// **'备注'**
   String get reminderStepLabel;
 
   /// No description provided for @back.
@@ -671,7 +671,7 @@ abstract class AppLocalizations {
   /// No description provided for @petAgeStepSubtitle.
   ///
   /// In zh, this message translates to:
-  /// **'用自然语言记录即可，后续可以再精细化。'**
+  /// **'上下滑动选择年龄。'**
   String get petAgeStepSubtitle;
 
   /// No description provided for @petAgeLabel.
@@ -689,25 +689,25 @@ abstract class AppLocalizations {
   /// No description provided for @nextCareStepTitle.
   ///
   /// In zh, this message translates to:
-  /// **'下一次要照护什么？'**
+  /// **'还有什么想备注？'**
   String get nextCareStepTitle;
 
   /// No description provided for @nextCareStepSubtitle.
   ///
   /// In zh, this message translates to:
-  /// **'先记录最近一项，之后可以继续补充。'**
+  /// **'可以写习惯、性格、注意事项，也可以直接跳过。'**
   String get nextCareStepSubtitle;
 
   /// No description provided for @nextCareLabel.
   ///
   /// In zh, this message translates to:
-  /// **'下一项照护提醒'**
+  /// **'备注（选填）'**
   String get nextCareLabel;
 
   /// No description provided for @nextCareHint.
   ///
   /// In zh, this message translates to:
-  /// **'例如：今晚 20:00 驱虫提醒'**
+  /// **'例如：怕洗澡，喜欢鸡肉冻干'**
   String get nextCareHint;
 
   /// No description provided for @petNameRequired.
@@ -728,11 +728,53 @@ abstract class AppLocalizations {
   /// **'请填写宠物年龄'**
   String get petAgeRequired;
 
+  /// No description provided for @ageYearsUnit.
+  ///
+  /// In zh, this message translates to:
+  /// **'岁'**
+  String get ageYearsUnit;
+
+  /// No description provided for @ageMonthsUnit.
+  ///
+  /// In zh, this message translates to:
+  /// **'个月'**
+  String get ageMonthsUnit;
+
+  /// No description provided for @ageLessThanOneMonth.
+  ///
+  /// In zh, this message translates to:
+  /// **'未满 1 个月'**
+  String get ageLessThanOneMonth;
+
+  /// No description provided for @ageMonthsOnly.
+  ///
+  /// In zh, this message translates to:
+  /// **'{months} 个月'**
+  String ageMonthsOnly(int months);
+
+  /// No description provided for @ageYearsOnly.
+  ///
+  /// In zh, this message translates to:
+  /// **'{years} 岁'**
+  String ageYearsOnly(int years);
+
+  /// No description provided for @ageYearsMonths.
+  ///
+  /// In zh, this message translates to:
+  /// **'{years} 岁 {months} 个月'**
+  String ageYearsMonths(int years, int months);
+
   /// No description provided for @nextCareRequired.
   ///
   /// In zh, this message translates to:
-  /// **'请填写下一项照护提醒'**
+  /// **'请填写备注'**
   String get nextCareRequired;
+
+  /// No description provided for @noPetNote.
+  ///
+  /// In zh, this message translates to:
+  /// **'暂无备注'**
+  String get noPetNote;
 
   /// No description provided for @avatarPickFailed.
   ///

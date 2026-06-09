@@ -27,7 +27,7 @@
   "nameStepLabel": "名称",
   "kindStepLabel": "种类",
   "ageStepLabel": "年龄",
-  "reminderStepLabel": "提醒",
+  "reminderStepLabel": "备注",
   "back": "上一步",
   "next": "下一步",
   "save": "保存",
@@ -115,17 +115,48 @@
   "breedGuineaPig": "豚鼠",
   "breedOtherPet": "其他宠物",
   "petAgeStepTitle": "它多大了？",
-  "petAgeStepSubtitle": "用自然语言记录即可，后续可以再精细化。",
+  "petAgeStepSubtitle": "上下滑动选择年龄。",
   "petAgeLabel": "年龄",
   "petAgeHint": "例如：2 岁 4 个月",
-  "nextCareStepTitle": "下一次要照护什么？",
-  "nextCareStepSubtitle": "先记录最近一项，之后可以继续补充。",
-  "nextCareLabel": "下一项照护提醒",
-  "nextCareHint": "例如：今晚 20:00 驱虫提醒",
+  "nextCareStepTitle": "还有什么想备注？",
+  "nextCareStepSubtitle": "可以写习惯、性格、注意事项，也可以直接跳过。",
+  "nextCareLabel": "备注（选填）",
+  "nextCareHint": "例如：怕洗澡，喜欢鸡肉冻干",
   "petNameRequired": "请填写宠物名称",
   "petKindRequired": "请填写宠物种类",
   "petAgeRequired": "请填写宠物年龄",
-  "nextCareRequired": "请填写下一项照护提醒",
+  "ageYearsUnit": "岁",
+  "ageMonthsUnit": "个月",
+  "ageLessThanOneMonth": "未满 1 个月",
+  "ageMonthsOnly": "{months} 个月",
+  "@ageMonthsOnly": {
+    "placeholders": {
+      "months": {
+        "type": "int"
+      }
+    }
+  },
+  "ageYearsOnly": "{years} 岁",
+  "@ageYearsOnly": {
+    "placeholders": {
+      "years": {
+        "type": "int"
+      }
+    }
+  },
+  "ageYearsMonths": "{years} 岁 {months} 个月",
+  "@ageYearsMonths": {
+    "placeholders": {
+      "years": {
+        "type": "int"
+      },
+      "months": {
+        "type": "int"
+      }
+    }
+  },
+  "nextCareRequired": "请填写备注",
+  "noPetNote": "暂无备注",
   "avatarPickFailed": "头像上传失败，请稍后再试",
   "avatarStepTitle": "先选一个头像",
   "avatarStepSubtitle": "可以从相册上传，也可以先用默认头像继续。",

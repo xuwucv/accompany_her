@@ -27,7 +27,7 @@
   "nameStepLabel": "Name",
   "kindStepLabel": "Type",
   "ageStepLabel": "Age",
-  "reminderStepLabel": "Reminder",
+  "reminderStepLabel": "Note",
   "back": "Back",
   "next": "Next",
   "save": "Save",
@@ -115,17 +115,48 @@
   "breedGuineaPig": "Guinea Pig",
   "breedOtherPet": "Other Pet",
   "petAgeStepTitle": "How old are they?",
-  "petAgeStepSubtitle": "Natural language is fine. You can refine it later.",
+  "petAgeStepSubtitle": "Scroll to choose the age.",
   "petAgeLabel": "Age",
   "petAgeHint": "Example: 2 years 4 months",
-  "nextCareStepTitle": "What care is next?",
-  "nextCareStepSubtitle": "Start with the nearest item. You can add more later.",
-  "nextCareLabel": "Next care reminder",
-  "nextCareHint": "Example: Deworming at 8:00 PM",
+  "nextCareStepTitle": "Anything to note?",
+  "nextCareStepSubtitle": "Add habits, personality, or care notes, or skip this step.",
+  "nextCareLabel": "Note (optional)",
+  "nextCareHint": "Example: Afraid of baths, loves chicken treats",
   "petNameRequired": "Please enter the pet name",
   "petKindRequired": "Please enter the pet type",
   "petAgeRequired": "Please enter the pet age",
-  "nextCareRequired": "Please enter the next care reminder",
+  "ageYearsUnit": "yr",
+  "ageMonthsUnit": "mo",
+  "ageLessThanOneMonth": "Less than 1 month",
+  "ageMonthsOnly": "{months} mo",
+  "@ageMonthsOnly": {
+    "placeholders": {
+      "months": {
+        "type": "int"
+      }
+    }
+  },
+  "ageYearsOnly": "{years} yr",
+  "@ageYearsOnly": {
+    "placeholders": {
+      "years": {
+        "type": "int"
+      }
+    }
+  },
+  "ageYearsMonths": "{years} yr {months} mo",
+  "@ageYearsMonths": {
+    "placeholders": {
+      "years": {
+        "type": "int"
+      },
+      "months": {
+        "type": "int"
+      }
+    }
+  },
+  "nextCareRequired": "Please enter a note",
+  "noPetNote": "No notes yet",
   "avatarPickFailed": "Avatar upload failed. Please try again later.",
   "avatarStepTitle": "Choose an avatar first",
   "avatarStepSubtitle": "Upload from your gallery or continue with the default avatar.",

@@ -30,18 +30,15 @@ void main() {
     await tester.tap(find.text('Next'));
     await tester.pumpFlowAnimation();
 
-    await tester.enterText(find.byType(EditableText), '6 个月');
     await tester.tap(find.text('Next'));
     await tester.pumpFlowAnimation();
-
-    await tester.enterText(find.byType(EditableText), '明早 08:00 喂食');
 
     await tester.tap(find.text('Save'));
     await tester.pumpAndSettle();
 
     expect(find.text('小栗'), findsOneWidget);
-    expect(find.text('British Shorthair · 6 个月'), findsOneWidget);
-    expect(find.text('明早 08:00 喂食'), findsOneWidget);
+    expect(find.text('British Shorthair · 6 mo'), findsOneWidget);
+    expect(find.text('No notes yet'), findsOneWidget);
   });
 }
 

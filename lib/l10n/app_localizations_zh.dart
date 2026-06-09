@@ -49,7 +49,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get ageStepLabel => '年龄';
 
   @override
-  String get reminderStepLabel => '提醒';
+  String get reminderStepLabel => '备注';
 
   @override
   String get back => '上一步';
@@ -300,7 +300,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get petAgeStepTitle => '它多大了？';
 
   @override
-  String get petAgeStepSubtitle => '用自然语言记录即可，后续可以再精细化。';
+  String get petAgeStepSubtitle => '上下滑动选择年龄。';
 
   @override
   String get petAgeLabel => '年龄';
@@ -309,16 +309,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get petAgeHint => '例如：2 岁 4 个月';
 
   @override
-  String get nextCareStepTitle => '下一次要照护什么？';
+  String get nextCareStepTitle => '还有什么想备注？';
 
   @override
-  String get nextCareStepSubtitle => '先记录最近一项，之后可以继续补充。';
+  String get nextCareStepSubtitle => '可以写习惯、性格、注意事项，也可以直接跳过。';
 
   @override
-  String get nextCareLabel => '下一项照护提醒';
+  String get nextCareLabel => '备注（选填）';
 
   @override
-  String get nextCareHint => '例如：今晚 20:00 驱虫提醒';
+  String get nextCareHint => '例如：怕洗澡，喜欢鸡肉冻干';
 
   @override
   String get petNameRequired => '请填写宠物名称';
@@ -330,7 +330,34 @@ class AppLocalizationsZh extends AppLocalizations {
   String get petAgeRequired => '请填写宠物年龄';
 
   @override
-  String get nextCareRequired => '请填写下一项照护提醒';
+  String get ageYearsUnit => '岁';
+
+  @override
+  String get ageMonthsUnit => '个月';
+
+  @override
+  String get ageLessThanOneMonth => '未满 1 个月';
+
+  @override
+  String ageMonthsOnly(int months) {
+    return '$months 个月';
+  }
+
+  @override
+  String ageYearsOnly(int years) {
+    return '$years 岁';
+  }
+
+  @override
+  String ageYearsMonths(int years, int months) {
+    return '$years 岁 $months 个月';
+  }
+
+  @override
+  String get nextCareRequired => '请填写备注';
+
+  @override
+  String get noPetNote => '暂无备注';
 
   @override
   String get avatarPickFailed => '头像上传失败，请稍后再试';

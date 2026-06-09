@@ -50,7 +50,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ageStepLabel => 'Age';
 
   @override
-  String get reminderStepLabel => 'Reminder';
+  String get reminderStepLabel => 'Note';
 
   @override
   String get back => 'Back';
@@ -303,8 +303,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get petAgeStepTitle => 'How old are they?';
 
   @override
-  String get petAgeStepSubtitle =>
-      'Natural language is fine. You can refine it later.';
+  String get petAgeStepSubtitle => 'Scroll to choose the age.';
 
   @override
   String get petAgeLabel => 'Age';
@@ -313,17 +312,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get petAgeHint => 'Example: 2 years 4 months';
 
   @override
-  String get nextCareStepTitle => 'What care is next?';
+  String get nextCareStepTitle => 'Anything to note?';
 
   @override
   String get nextCareStepSubtitle =>
-      'Start with the nearest item. You can add more later.';
+      'Add habits, personality, or care notes, or skip this step.';
 
   @override
-  String get nextCareLabel => 'Next care reminder';
+  String get nextCareLabel => 'Note (optional)';
 
   @override
-  String get nextCareHint => 'Example: Deworming at 8:00 PM';
+  String get nextCareHint => 'Example: Afraid of baths, loves chicken treats';
 
   @override
   String get petNameRequired => 'Please enter the pet name';
@@ -335,7 +334,34 @@ class AppLocalizationsEn extends AppLocalizations {
   String get petAgeRequired => 'Please enter the pet age';
 
   @override
-  String get nextCareRequired => 'Please enter the next care reminder';
+  String get ageYearsUnit => 'yr';
+
+  @override
+  String get ageMonthsUnit => 'mo';
+
+  @override
+  String get ageLessThanOneMonth => 'Less than 1 month';
+
+  @override
+  String ageMonthsOnly(int months) {
+    return '$months mo';
+  }
+
+  @override
+  String ageYearsOnly(int years) {
+    return '$years yr';
+  }
+
+  @override
+  String ageYearsMonths(int years, int months) {
+    return '$years yr $months mo';
+  }
+
+  @override
+  String get nextCareRequired => 'Please enter a note';
+
+  @override
+  String get noPetNote => 'No notes yet';
 
   @override
   String get avatarPickFailed =>
