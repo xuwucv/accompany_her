@@ -10,6 +10,6 @@ QueryExecutor openDatabaseConnection() {
     final directory = await getApplicationDocumentsDirectory();
     final file = File(p.join(directory.path, 'chongji.sqlite'));
 
-    return NativeDatabase.createInBackground(file);
+    return NativeDatabase(file);
   });
 }
