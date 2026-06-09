@@ -15,11 +15,14 @@ Future<DateTime?> showAppScrollDateTimePicker({
   required DateTime maxDate,
   required AppScrollDateTimePickerMode mode,
 }) {
+  FocusManager.instance.primaryFocus?.unfocus();
+
   var selectedDate = initialDate;
   final colorScheme = Theme.of(context).colorScheme;
 
   return showModalBottomSheet<DateTime>(
     context: context,
+    requestFocus: false,
     showDragHandle: true,
     builder: (context) {
       return SafeArea(

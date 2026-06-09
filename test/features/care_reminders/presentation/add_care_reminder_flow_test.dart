@@ -21,7 +21,7 @@ void main() {
 
     expect(find.text('Add reminder'), findsOneWidget);
     expect(find.text('Nugget'), findsOneWidget);
-    expect(find.text('Medicine'), findsOneWidget);
+    expect(find.widgetWithText(ChoiceChip, 'Medicine'), findsOneWidget);
     expect(find.text('Weak'), findsOneWidget);
     expect(find.text('Strong'), findsOneWidget);
     expect(find.text('Once'), findsOneWidget);

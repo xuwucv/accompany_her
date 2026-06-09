@@ -41,6 +41,7 @@ class _AddCareReminderPageState extends ConsumerState<AddCareReminderPage> {
   late DateTime _scheduledDate;
   late TimeOfDay _scheduledTime;
   bool _isSaving = false;
+  bool _didApplyDefaultContent = false;
 
   @override
   void initState() {
@@ -66,6 +67,8 @@ class _AddCareReminderPageState extends ConsumerState<AddCareReminderPage> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final pets = ref.watch(petsProvider);
+
+    _applyDefaultContent(l10n);
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.careReminderTitle)),
@@ -410,6 +413,8 @@ class _AddCareReminderPageState extends ConsumerState<AddCareReminderPage> {
   }
 
   Future<void> _submit(List<Pet> pets) async {
+    FocusManager.instance.primaryFocus?.unfocus();
+
     if (!_formKey.currentState!.validate()) {
       return;
     }
@@ -467,6 +472,17 @@ class _AddCareReminderPageState extends ConsumerState<AddCareReminderPage> {
         setState(() => _isSaving = false);
       }
     }
+  }
+
+  void _applyDefaultContent(AppLocalizations l10n) {
+    if (_didApplyDefaultContent || _contentController.text.trim().isNotEmpty) {
+      return;
+    }
+
+    _didApplyDefaultContent = true;
+    _contentController.text = _careTypes(
+      l10n,
+    ).firstWhere((type) => type.key == _typeKey).label;
   }
 
   String _dateLabel(DateTime value) {

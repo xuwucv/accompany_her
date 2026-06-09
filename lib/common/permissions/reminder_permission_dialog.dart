@@ -71,49 +71,66 @@ class _ReminderPermissionDialogState extends State<_ReminderPermissionDialog>
             ).compareTo(_permissionSortValue(b.type));
           });
 
-    return AlertDialog(
-      title: Text(l10n.careReminderPermissionDeniedTitle),
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(l10n.careReminderPermissionDeniedDescription),
-          const SizedBox(height: AppSpacing.md),
-          for (final permission in missingPermissions) ...[
-            _ReminderPermissionTile(
-              icon: _permissionIcon(permission.type),
-              title: _permissionTitle(l10n, permission.type),
-              description: _permissionDescription(l10n, permission.type),
-              actionLabel: l10n.careReminderPermissionSettingsAction,
-              confirmLabel: permission.type == ReminderPermissionType.autoStart
-                  ? l10n.careReminderPermissionConfirmAction
-                  : null,
-              onOpen: () async {
-                await widget.scheduler.openReminderPermissionSettings(
-                  permission.type,
-                );
-                await _refreshPermissions();
-              },
-              onConfirm: permission.type == ReminderPermissionType.autoStart
-                  ? () async {
-                      await widget.scheduler.confirmReminderPermission(
-                        permission.type,
-                      );
-                      await _refreshPermissions();
-                    }
-                  : null,
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        return AlertDialog(
+          title: Text(l10n.careReminderPermissionDeniedTitle),
+          content: ConstrainedBox(
+            constraints: BoxConstraints(
+              maxHeight: constraints.maxHeight * 0.62,
+              maxWidth: 420,
             ),
-            if (permission != missingPermissions.last)
-              const SizedBox(height: AppSpacing.sm),
+            child: SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(l10n.careReminderPermissionDeniedDescription),
+                  const SizedBox(height: AppSpacing.md),
+                  for (final permission in missingPermissions) ...[
+                    _ReminderPermissionTile(
+                      icon: _permissionIcon(permission.type),
+                      title: _permissionTitle(l10n, permission.type),
+                      description: _permissionDescription(
+                        l10n,
+                        permission.type,
+                      ),
+                      actionLabel: l10n.careReminderPermissionSettingsAction,
+                      confirmLabel:
+                          permission.type == ReminderPermissionType.autoStart
+                          ? l10n.careReminderPermissionConfirmAction
+                          : null,
+                      onOpen: () async {
+                        await widget.scheduler.openReminderPermissionSettings(
+                          permission.type,
+                        );
+                        await _refreshPermissions();
+                      },
+                      onConfirm:
+                          permission.type == ReminderPermissionType.autoStart
+                          ? () async {
+                              await widget.scheduler.confirmReminderPermission(
+                                permission.type,
+                              );
+                              await _refreshPermissions();
+                            }
+                          : null,
+                    ),
+                    if (permission != missingPermissions.last)
+                      const SizedBox(height: AppSpacing.sm),
+                  ],
+                ],
+              ),
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(context).pop(),
+              child: Text(l10n.careReminderPermissionDeniedAction),
+            ),
           ],
-        ],
-      ),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.of(context).pop(),
-          child: Text(l10n.careReminderPermissionDeniedAction),
-        ),
-      ],
+        );
+      },
     );
   }
 
