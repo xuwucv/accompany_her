@@ -9,7 +9,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appTitle => 'Chongji';
+  String get appTitle => '陪它呀';
 
   @override
   String get addPetTooltip => 'Add pet';
@@ -184,7 +184,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get careReminderPermissionNotificationDescription =>
-      'Allows Chongji to show reminder notifications.';
+      'Allows 陪它呀 to show reminder notifications.';
 
   @override
   String get careReminderPermissionExactAlarm => 'Exact reminders';
@@ -205,14 +205,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get careReminderPermissionAutoStartDescription =>
-      'Open system settings and manually allow Chongji to auto-start. Return here and confirm when done.';
+      'Open system settings and manually allow 陪它呀 to auto-start. Return here and confirm when done.';
 
   @override
   String get careReminderBackgroundPermissionTitle => 'Keep reminders reliable';
 
   @override
   String get careReminderBackgroundPermissionDescription =>
-      'To receive reminders after the app is closed, allow Chongji to auto-start or run without battery restrictions in system settings.';
+      'To receive reminders after the app is closed, allow 陪它呀 to auto-start or run without battery restrictions in system settings.';
 
   @override
   String get careReminderBackgroundPermissionLater => 'Later';

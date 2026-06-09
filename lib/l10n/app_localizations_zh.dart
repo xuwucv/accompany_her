@@ -9,7 +9,7 @@ class AppLocalizationsZh extends AppLocalizations {
   AppLocalizationsZh([String locale = 'zh']) : super(locale);
 
   @override
-  String get appTitle => '宠记';
+  String get appTitle => '陪它呀';
 
   @override
   String get addPetTooltip => '添加宠物';
@@ -179,7 +179,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get careReminderPermissionNotification => '通知权限';
 
   @override
-  String get careReminderPermissionNotificationDescription => '允许宠记在到点时显示提醒通知。';
+  String get careReminderPermissionNotificationDescription =>
+      '允许陪它呀在到点时显示提醒通知。';
 
   @override
   String get careReminderPermissionExactAlarm => '准时提醒权限';
@@ -199,14 +200,14 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get careReminderPermissionAutoStartDescription =>
-      '打开系统设置后，需要你手动允许宠记自启动；完成后回到这里确认。';
+      '打开系统设置后，需要你手动允许陪它呀自启动；完成后回到这里确认。';
 
   @override
   String get careReminderBackgroundPermissionTitle => '保持提醒可靠';
 
   @override
   String get careReminderBackgroundPermissionDescription =>
-      '如果希望应用关闭后仍能收到提醒，请在系统设置里允许宠记自启动，或关闭电池优化限制。';
+      '如果希望应用关闭后仍能收到提醒，请在系统设置里允许陪它呀自启动，或关闭电池优化限制。';
 
   @override
   String get careReminderBackgroundPermissionLater => '稍后';

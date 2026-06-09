@@ -101,7 +101,7 @@ abstract class AppLocalizations {
   /// No description provided for @appTitle.
   ///
   /// In zh, this message translates to:
-  /// **'宠记'**
+  /// **'陪它呀'**
   String get appTitle;
 
   /// No description provided for @addPetTooltip.
@@ -437,7 +437,7 @@ abstract class AppLocalizations {
   /// No description provided for @careReminderPermissionNotificationDescription.
   ///
   /// In zh, this message translates to:
-  /// **'允许宠记在到点时显示提醒通知。'**
+  /// **'允许陪它呀在到点时显示提醒通知。'**
   String get careReminderPermissionNotificationDescription;
 
   /// No description provided for @careReminderPermissionExactAlarm.
@@ -473,7 +473,7 @@ abstract class AppLocalizations {
   /// No description provided for @careReminderPermissionAutoStartDescription.
   ///
   /// In zh, this message translates to:
-  /// **'打开系统设置后，需要你手动允许宠记自启动；完成后回到这里确认。'**
+  /// **'打开系统设置后，需要你手动允许陪它呀自启动；完成后回到这里确认。'**
   String get careReminderPermissionAutoStartDescription;
 
   /// No description provided for @careReminderBackgroundPermissionTitle.
@@ -485,7 +485,7 @@ abstract class AppLocalizations {
   /// No description provided for @careReminderBackgroundPermissionDescription.
   ///
   /// In zh, this message translates to:
-  /// **'如果希望应用关闭后仍能收到提醒，请在系统设置里允许宠记自启动，或关闭电池优化限制。'**
+  /// **'如果希望应用关闭后仍能收到提醒，请在系统设置里允许陪它呀自启动，或关闭电池优化限制。'**
   String get careReminderBackgroundPermissionDescription;
 
   /// No description provided for @careReminderBackgroundPermissionLater.

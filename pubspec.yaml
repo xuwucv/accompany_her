@@ -1,5 +1,5 @@
 name: chongji
-description: "宠记 - pet care records built with a feature-first Flutter architecture."
+description: "陪它呀 - pet care records built with a feature-first Flutter architecture."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
@@ -71,6 +71,14 @@ dev_dependencies:
   flutter_lints: ^6.0.0
   build_runner: ^2.15.0
   drift_dev: ^2.33.0
+  flutter_launcher_icons: ^0.14.4
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  web:
+    generate: true
+  image_path: assets/icons/app_icon.png
 
 hooks:
   user_defines:
