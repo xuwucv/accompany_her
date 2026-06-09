@@ -2,6 +2,8 @@ import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
+import 'package:scroll_datetime_picker/scroll_datetime_picker.dart';
 
 import '../../../../l10n/app_localizations.dart';
 import '../../../../routing/route_paths.dart';
@@ -237,78 +239,44 @@ class _AddCareReminderPageState extends ConsumerState<AddCareReminderPage> {
                         ],
                       )
                     else if (_recurrenceRule == 'monthly')
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                      Row(
                         children: [
-                          Wrap(
-                            spacing: AppSpacing.sm,
-                            runSpacing: AppSpacing.sm,
-                            children: [
-                              for (var day = 1; day <= 31; day += 1)
-                                ChoiceChip(
-                                  selected: _selectedMonthDay == day,
-                                  label: Text(day.toString()),
-                                  onSelected: (_) => setState(() {
-                                    _selectedMonthDay = day;
-                                  }),
-                                ),
-                            ],
+                          Expanded(
+                            child: OutlinedButton.icon(
+                              onPressed: _pickMonthDay,
+                              icon: const Icon(Icons.calendar_view_month),
+                              label: Text(_selectedMonthDay.toString()),
+                            ),
                           ),
-                          const SizedBox(height: AppSpacing.sm),
-                          OutlinedButton.icon(
-                            onPressed: _pickTime,
-                            icon: const Icon(Icons.schedule),
-                            label: Text(_scheduledTime.format(context)),
+                          const SizedBox(width: AppSpacing.sm),
+                          Expanded(
+                            child: OutlinedButton.icon(
+                              onPressed: _pickTime,
+                              icon: const Icon(Icons.schedule),
+                              label: Text(_scheduledTime.format(context)),
+                            ),
                           ),
                         ],
                       )
                     else if (_recurrenceRule == 'yearly')
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                      Row(
                         children: [
-                          Wrap(
-                            spacing: AppSpacing.sm,
-                            runSpacing: AppSpacing.sm,
-                            children: [
-                              for (final month in _monthOptions(l10n))
-                                ChoiceChip(
-                                  selected: _selectedYearMonth == month.key,
-                                  label: Text(month.label),
-                                  onSelected: (_) => setState(() {
-                                    _selectedYearMonth = month.key;
-                                    _selectedYearDay = _selectedYearDay.clamp(
-                                      1,
-                                      _daysInRecurringMonth(month.key),
-                                    );
-                                  }),
-                                ),
-                            ],
+                          Expanded(
+                            child: OutlinedButton.icon(
+                              onPressed: _pickYearDate,
+                              icon: const Icon(Icons.event_repeat),
+                              label: Text(
+                                '${_selectedYearMonth.toString().padLeft(2, '0')}-${_selectedYearDay.toString().padLeft(2, '0')}',
+                              ),
+                            ),
                           ),
-                          const SizedBox(height: AppSpacing.sm),
-                          Wrap(
-                            spacing: AppSpacing.sm,
-                            runSpacing: AppSpacing.sm,
-                            children: [
-                              for (
-                                var day = 1;
-                                day <=
-                                    _daysInRecurringMonth(_selectedYearMonth);
-                                day += 1
-                              )
-                                ChoiceChip(
-                                  selected: _selectedYearDay == day,
-                                  label: Text(day.toString()),
-                                  onSelected: (_) => setState(() {
-                                    _selectedYearDay = day;
-                                  }),
-                                ),
-                            ],
-                          ),
-                          const SizedBox(height: AppSpacing.sm),
-                          OutlinedButton.icon(
-                            onPressed: _pickTime,
-                            icon: const Icon(Icons.schedule),
-                            label: Text(_scheduledTime.format(context)),
+                          const SizedBox(width: AppSpacing.sm),
+                          Expanded(
+                            child: OutlinedButton.icon(
+                              onPressed: _pickTime,
+                              icon: const Icon(Icons.schedule),
+                              label: Text(_scheduledTime.format(context)),
+                            ),
                           ),
                         ],
                       )
@@ -407,11 +375,20 @@ class _AddCareReminderPageState extends ConsumerState<AddCareReminderPage> {
 
   Future<void> _pickDate() async {
     final now = DateTime.now();
-    final picked = await showDatePicker(
-      context: context,
-      initialDate: _scheduledDate,
-      firstDate: DateTime(now.year, now.month, now.day),
-      lastDate: DateTime(now.year + 3),
+    final picked = await _showScrollDateTimePicker(
+      initialDate: DateTime(
+        _scheduledDate.year,
+        _scheduledDate.month,
+        _scheduledDate.day,
+        _scheduledTime.hour,
+        _scheduledTime.minute,
+      ),
+      minDate: DateTime(now.year, now.month, now.day),
+      maxDate: DateTime(now.year + 3),
+      dateFormat: DateFormat(
+        'yyyyMMdd',
+        Localizations.localeOf(context).languageCode,
+      ),
     );
 
     if (picked != null) {
@@ -420,14 +397,160 @@ class _AddCareReminderPageState extends ConsumerState<AddCareReminderPage> {
   }
 
   Future<void> _pickTime() async {
-    final picked = await showTimePicker(
-      context: context,
-      initialTime: _scheduledTime,
+    final now = DateTime.now();
+    final picked = await _showScrollDateTimePicker(
+      initialDate: DateTime(
+        _scheduledDate.year,
+        _scheduledDate.month,
+        _scheduledDate.day,
+        _scheduledTime.hour,
+        _scheduledTime.minute,
+      ),
+      minDate: DateTime(now.year - 1),
+      maxDate: DateTime(now.year + 3),
+      dateFormat: DateFormat(
+        'HHmm',
+        Localizations.localeOf(context).languageCode,
+      ),
+      infiniteScroll: true,
     );
 
     if (picked != null) {
-      setState(() => _scheduledTime = picked);
+      setState(() => _scheduledTime = TimeOfDay.fromDateTime(picked));
     }
+  }
+
+  Future<void> _pickMonthDay() async {
+    final picked = await _showScrollDateTimePicker(
+      initialDate: DateTime(2024, 1, _selectedMonthDay),
+      minDate: DateTime(2024),
+      maxDate: DateTime(2024, 1, 31),
+      dateFormat: DateFormat(
+        'dd',
+        Localizations.localeOf(context).languageCode,
+      ),
+    );
+
+    if (picked != null) {
+      setState(() => _selectedMonthDay = picked.day);
+    }
+  }
+
+  Future<void> _pickYearDate() async {
+    final picked = await _showScrollDateTimePicker(
+      initialDate: DateTime(2024, _selectedYearMonth, _selectedYearDay),
+      minDate: DateTime(2024),
+      maxDate: DateTime(2024, 12, 31),
+      dateFormat: DateFormat(
+        'MMdd',
+        Localizations.localeOf(context).languageCode,
+      ),
+    );
+
+    if (picked != null) {
+      setState(() {
+        _selectedYearMonth = picked.month;
+        _selectedYearDay = picked.day;
+      });
+    }
+  }
+
+  Future<DateTime?> _showScrollDateTimePicker({
+    required DateTime initialDate,
+    required DateTime minDate,
+    required DateTime maxDate,
+    required DateFormat dateFormat,
+    bool infiniteScroll = false,
+  }) {
+    var selectedDate = initialDate;
+    final colorScheme = Theme.of(context).colorScheme;
+
+    return showModalBottomSheet<DateTime>(
+      context: context,
+      showDragHandle: true,
+      builder: (context) {
+        return SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(
+              AppSpacing.md,
+              0,
+              AppSpacing.md,
+              AppSpacing.md,
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                ScrollDateTimePicker(
+                  itemExtent: 48,
+                  visibleItem: 5,
+                  infiniteScroll: infiniteScroll,
+                  dateOption: DateTimePickerOption(
+                    dateFormat: dateFormat,
+                    minDate: minDate,
+                    maxDate: maxDate,
+                    initialDate: initialDate,
+                  ),
+                  centerWidget: DateTimePickerCenterWidget(
+                    builder: (context, constraints, child) {
+                      return DecoratedBox(
+                        decoration: BoxDecoration(
+                          color: colorScheme.primaryContainer.withValues(
+                            alpha: 0.45,
+                          ),
+                          borderRadius: BorderRadius.circular(AppRadius.md),
+                        ),
+                      );
+                    },
+                  ),
+                  style: DateTimePickerStyle(
+                    activeStyle:
+                        Theme.of(context).textTheme.titleMedium?.copyWith(
+                          color: colorScheme.onSurface,
+                          fontWeight: FontWeight.w700,
+                        ) ??
+                        TextStyle(
+                          color: colorScheme.onSurface,
+                          fontWeight: FontWeight.w700,
+                        ),
+                    inactiveStyle:
+                        Theme.of(context).textTheme.bodyLarge?.copyWith(
+                          color: colorScheme.onSurfaceVariant,
+                        ) ??
+                        TextStyle(color: colorScheme.onSurfaceVariant),
+                    disabledStyle:
+                        Theme.of(context).textTheme.bodyLarge?.copyWith(
+                          color: colorScheme.outline,
+                        ) ??
+                        TextStyle(color: colorScheme.outline),
+                  ),
+                  onChange: (dateTime) => selectedDate = dateTime,
+                ),
+                const SizedBox(height: AppSpacing.md),
+                Row(
+                  children: [
+                    Expanded(
+                      child: OutlinedButton(
+                        onPressed: () => Navigator.of(context).pop(),
+                        child: Text(AppLocalizations.of(context).back),
+                      ),
+                    ),
+                    const SizedBox(width: AppSpacing.sm),
+                    Expanded(
+                      child: FilledButton(
+                        onPressed: () {
+                          Navigator.of(context).pop(selectedDate);
+                        },
+                        child: Text(AppLocalizations.of(context).save),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
   }
 
   Future<void> _submit(List<Pet> pets) async {
@@ -571,10 +694,6 @@ class _AddCareReminderPageState extends ConsumerState<AddCareReminderPage> {
     }
   }
 
-  int _daysInRecurringMonth(int month) {
-    return DateTime(2024, month + 1, 0).day;
-  }
-
   List<_CareTypeOption> _careTypes(AppLocalizations l10n) {
     return [
       _CareTypeOption('medicine', l10n.careTypeMedicine, Icons.medication),
@@ -617,23 +736,6 @@ class _AddCareReminderPageState extends ConsumerState<AddCareReminderPage> {
       _WeekdayOption(DateTime.friday, l10n.weekdayFriday),
       _WeekdayOption(DateTime.saturday, l10n.weekdaySaturday),
       _WeekdayOption(DateTime.sunday, l10n.weekdaySunday),
-    ];
-  }
-
-  List<_ReminderOption<int>> _monthOptions(AppLocalizations l10n) {
-    return [
-      _ReminderOption(1, l10n.monthJanuary, Icons.calendar_month),
-      _ReminderOption(2, l10n.monthFebruary, Icons.calendar_month),
-      _ReminderOption(3, l10n.monthMarch, Icons.calendar_month),
-      _ReminderOption(4, l10n.monthApril, Icons.calendar_month),
-      _ReminderOption(5, l10n.monthMay, Icons.calendar_month),
-      _ReminderOption(6, l10n.monthJune, Icons.calendar_month),
-      _ReminderOption(7, l10n.monthJuly, Icons.calendar_month),
-      _ReminderOption(8, l10n.monthAugust, Icons.calendar_month),
-      _ReminderOption(9, l10n.monthSeptember, Icons.calendar_month),
-      _ReminderOption(10, l10n.monthOctober, Icons.calendar_month),
-      _ReminderOption(11, l10n.monthNovember, Icons.calendar_month),
-      _ReminderOption(12, l10n.monthDecember, Icons.calendar_month),
     ];
   }
 }
