@@ -15,6 +15,7 @@ class AddPetUseCase {
       speciesKey: input.speciesKey,
       kind: input.kind,
       ageLabel: input.ageLabel,
+      birthMonth: input.birthMonth,
       nextCareLabel: input.nextCareLabel,
       avatarKey: input.avatarKey,
       avatarBytes: input.avatarBytes,
@@ -30,6 +31,7 @@ class AddPetInput {
     required this.speciesKey,
     required this.kind,
     required this.ageLabel,
+    required this.birthMonth,
     required this.nextCareLabel,
     required this.avatarKey,
     this.avatarBytes,
@@ -39,6 +41,7 @@ class AddPetInput {
   final String speciesKey;
   final String kind;
   final String ageLabel;
+  final DateTime birthMonth;
   final String nextCareLabel;
   final String avatarKey;
   final Uint8List? avatarBytes;

@@ -57,6 +57,17 @@ class $PetsTable extends Pets with TableInfo<$PetsTable, PetRow> {
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _birthMonthMeta = const VerificationMeta(
+    'birthMonth',
+  );
+  @override
+  late final GeneratedColumn<DateTime> birthMonth = GeneratedColumn<DateTime>(
+    'birth_month',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _nextCareLabelMeta = const VerificationMeta(
     'nextCareLabel',
   );
@@ -98,6 +109,7 @@ class $PetsTable extends Pets with TableInfo<$PetsTable, PetRow> {
     speciesKey,
     kind,
     ageLabel,
+    birthMonth,
     nextCareLabel,
     avatarKey,
     avatarBytes,
@@ -150,6 +162,12 @@ class $PetsTable extends Pets with TableInfo<$PetsTable, PetRow> {
       );
     } else if (isInserting) {
       context.missing(_ageLabelMeta);
+    }
+    if (data.containsKey('birth_month')) {
+      context.handle(
+        _birthMonthMeta,
+        birthMonth.isAcceptableOrUnknown(data['birth_month']!, _birthMonthMeta),
+      );
     }
     if (data.containsKey('next_care_label')) {
       context.handle(
@@ -208,6 +226,10 @@ class $PetsTable extends Pets with TableInfo<$PetsTable, PetRow> {
         DriftSqlType.string,
         data['${effectivePrefix}age_label'],
       )!,
+      birthMonth: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}birth_month'],
+      ),
       nextCareLabel: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}next_care_label'],
@@ -235,6 +257,7 @@ class PetRow extends DataClass implements Insertable<PetRow> {
   final String speciesKey;
   final String kind;
   final String ageLabel;
+  final DateTime? birthMonth;
   final String nextCareLabel;
   final String avatarKey;
   final Uint8List? avatarBytes;
@@ -244,6 +267,7 @@ class PetRow extends DataClass implements Insertable<PetRow> {
     required this.speciesKey,
     required this.kind,
     required this.ageLabel,
+    this.birthMonth,
     required this.nextCareLabel,
     required this.avatarKey,
     this.avatarBytes,
@@ -256,6 +280,9 @@ class PetRow extends DataClass implements Insertable<PetRow> {
     map['species_key'] = Variable<String>(speciesKey);
     map['kind'] = Variable<String>(kind);
     map['age_label'] = Variable<String>(ageLabel);
+    if (!nullToAbsent || birthMonth != null) {
+      map['birth_month'] = Variable<DateTime>(birthMonth);
+    }
     map['next_care_label'] = Variable<String>(nextCareLabel);
     map['avatar_key'] = Variable<String>(avatarKey);
     if (!nullToAbsent || avatarBytes != null) {
@@ -271,6 +298,9 @@ class PetRow extends DataClass implements Insertable<PetRow> {
       speciesKey: Value(speciesKey),
       kind: Value(kind),
       ageLabel: Value(ageLabel),
+      birthMonth: birthMonth == null && nullToAbsent
+          ? const Value.absent()
+          : Value(birthMonth),
       nextCareLabel: Value(nextCareLabel),
       avatarKey: Value(avatarKey),
       avatarBytes: avatarBytes == null && nullToAbsent
@@ -290,6 +320,7 @@ class PetRow extends DataClass implements Insertable<PetRow> {
       speciesKey: serializer.fromJson<String>(json['speciesKey']),
       kind: serializer.fromJson<String>(json['kind']),
       ageLabel: serializer.fromJson<String>(json['ageLabel']),
+      birthMonth: serializer.fromJson<DateTime?>(json['birthMonth']),
       nextCareLabel: serializer.fromJson<String>(json['nextCareLabel']),
       avatarKey: serializer.fromJson<String>(json['avatarKey']),
       avatarBytes: serializer.fromJson<Uint8List?>(json['avatarBytes']),
@@ -304,6 +335,7 @@ class PetRow extends DataClass implements Insertable<PetRow> {
       'speciesKey': serializer.toJson<String>(speciesKey),
       'kind': serializer.toJson<String>(kind),
       'ageLabel': serializer.toJson<String>(ageLabel),
+      'birthMonth': serializer.toJson<DateTime?>(birthMonth),
       'nextCareLabel': serializer.toJson<String>(nextCareLabel),
       'avatarKey': serializer.toJson<String>(avatarKey),
       'avatarBytes': serializer.toJson<Uint8List?>(avatarBytes),
@@ -316,6 +348,7 @@ class PetRow extends DataClass implements Insertable<PetRow> {
     String? speciesKey,
     String? kind,
     String? ageLabel,
+    Value<DateTime?> birthMonth = const Value.absent(),
     String? nextCareLabel,
     String? avatarKey,
     Value<Uint8List?> avatarBytes = const Value.absent(),
@@ -325,6 +358,7 @@ class PetRow extends DataClass implements Insertable<PetRow> {
     speciesKey: speciesKey ?? this.speciesKey,
     kind: kind ?? this.kind,
     ageLabel: ageLabel ?? this.ageLabel,
+    birthMonth: birthMonth.present ? birthMonth.value : this.birthMonth,
     nextCareLabel: nextCareLabel ?? this.nextCareLabel,
     avatarKey: avatarKey ?? this.avatarKey,
     avatarBytes: avatarBytes.present ? avatarBytes.value : this.avatarBytes,
@@ -338,6 +372,9 @@ class PetRow extends DataClass implements Insertable<PetRow> {
           : this.speciesKey,
       kind: data.kind.present ? data.kind.value : this.kind,
       ageLabel: data.ageLabel.present ? data.ageLabel.value : this.ageLabel,
+      birthMonth: data.birthMonth.present
+          ? data.birthMonth.value
+          : this.birthMonth,
       nextCareLabel: data.nextCareLabel.present
           ? data.nextCareLabel.value
           : this.nextCareLabel,
@@ -356,6 +393,7 @@ class PetRow extends DataClass implements Insertable<PetRow> {
           ..write('speciesKey: $speciesKey, ')
           ..write('kind: $kind, ')
           ..write('ageLabel: $ageLabel, ')
+          ..write('birthMonth: $birthMonth, ')
           ..write('nextCareLabel: $nextCareLabel, ')
           ..write('avatarKey: $avatarKey, ')
           ..write('avatarBytes: $avatarBytes')
@@ -370,6 +408,7 @@ class PetRow extends DataClass implements Insertable<PetRow> {
     speciesKey,
     kind,
     ageLabel,
+    birthMonth,
     nextCareLabel,
     avatarKey,
     $driftBlobEquality.hash(avatarBytes),
@@ -383,6 +422,7 @@ class PetRow extends DataClass implements Insertable<PetRow> {
           other.speciesKey == this.speciesKey &&
           other.kind == this.kind &&
           other.ageLabel == this.ageLabel &&
+          other.birthMonth == this.birthMonth &&
           other.nextCareLabel == this.nextCareLabel &&
           other.avatarKey == this.avatarKey &&
           $driftBlobEquality.equals(other.avatarBytes, this.avatarBytes));
@@ -394,6 +434,7 @@ class PetsCompanion extends UpdateCompanion<PetRow> {
   final Value<String> speciesKey;
   final Value<String> kind;
   final Value<String> ageLabel;
+  final Value<DateTime?> birthMonth;
   final Value<String> nextCareLabel;
   final Value<String> avatarKey;
   final Value<Uint8List?> avatarBytes;
@@ -404,6 +445,7 @@ class PetsCompanion extends UpdateCompanion<PetRow> {
     this.speciesKey = const Value.absent(),
     this.kind = const Value.absent(),
     this.ageLabel = const Value.absent(),
+    this.birthMonth = const Value.absent(),
     this.nextCareLabel = const Value.absent(),
     this.avatarKey = const Value.absent(),
     this.avatarBytes = const Value.absent(),
@@ -415,6 +457,7 @@ class PetsCompanion extends UpdateCompanion<PetRow> {
     required String speciesKey,
     required String kind,
     required String ageLabel,
+    this.birthMonth = const Value.absent(),
     required String nextCareLabel,
     required String avatarKey,
     this.avatarBytes = const Value.absent(),
@@ -432,6 +475,7 @@ class PetsCompanion extends UpdateCompanion<PetRow> {
     Expression<String>? speciesKey,
     Expression<String>? kind,
     Expression<String>? ageLabel,
+    Expression<DateTime>? birthMonth,
     Expression<String>? nextCareLabel,
     Expression<String>? avatarKey,
     Expression<Uint8List>? avatarBytes,
@@ -443,6 +487,7 @@ class PetsCompanion extends UpdateCompanion<PetRow> {
       if (speciesKey != null) 'species_key': speciesKey,
       if (kind != null) 'kind': kind,
       if (ageLabel != null) 'age_label': ageLabel,
+      if (birthMonth != null) 'birth_month': birthMonth,
       if (nextCareLabel != null) 'next_care_label': nextCareLabel,
       if (avatarKey != null) 'avatar_key': avatarKey,
       if (avatarBytes != null) 'avatar_bytes': avatarBytes,
@@ -456,6 +501,7 @@ class PetsCompanion extends UpdateCompanion<PetRow> {
     Value<String>? speciesKey,
     Value<String>? kind,
     Value<String>? ageLabel,
+    Value<DateTime?>? birthMonth,
     Value<String>? nextCareLabel,
     Value<String>? avatarKey,
     Value<Uint8List?>? avatarBytes,
@@ -467,6 +513,7 @@ class PetsCompanion extends UpdateCompanion<PetRow> {
       speciesKey: speciesKey ?? this.speciesKey,
       kind: kind ?? this.kind,
       ageLabel: ageLabel ?? this.ageLabel,
+      birthMonth: birthMonth ?? this.birthMonth,
       nextCareLabel: nextCareLabel ?? this.nextCareLabel,
       avatarKey: avatarKey ?? this.avatarKey,
       avatarBytes: avatarBytes ?? this.avatarBytes,
@@ -492,6 +539,9 @@ class PetsCompanion extends UpdateCompanion<PetRow> {
     if (ageLabel.present) {
       map['age_label'] = Variable<String>(ageLabel.value);
     }
+    if (birthMonth.present) {
+      map['birth_month'] = Variable<DateTime>(birthMonth.value);
+    }
     if (nextCareLabel.present) {
       map['next_care_label'] = Variable<String>(nextCareLabel.value);
     }
@@ -515,6 +565,7 @@ class PetsCompanion extends UpdateCompanion<PetRow> {
           ..write('speciesKey: $speciesKey, ')
           ..write('kind: $kind, ')
           ..write('ageLabel: $ageLabel, ')
+          ..write('birthMonth: $birthMonth, ')
           ..write('nextCareLabel: $nextCareLabel, ')
           ..write('avatarKey: $avatarKey, ')
           ..write('avatarBytes: $avatarBytes, ')
@@ -1728,6 +1779,7 @@ typedef $$PetsTableCreateCompanionBuilder =
       required String speciesKey,
       required String kind,
       required String ageLabel,
+      Value<DateTime?> birthMonth,
       required String nextCareLabel,
       required String avatarKey,
       Value<Uint8List?> avatarBytes,
@@ -1740,6 +1792,7 @@ typedef $$PetsTableUpdateCompanionBuilder =
       Value<String> speciesKey,
       Value<String> kind,
       Value<String> ageLabel,
+      Value<DateTime?> birthMonth,
       Value<String> nextCareLabel,
       Value<String> avatarKey,
       Value<Uint8List?> avatarBytes,
@@ -1776,6 +1829,11 @@ class $$PetsTableFilterComposer extends Composer<_$AppDatabase, $PetsTable> {
 
   ColumnFilters<String> get ageLabel => $composableBuilder(
     column: $table.ageLabel,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get birthMonth => $composableBuilder(
+    column: $table.birthMonth,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -1828,6 +1886,11 @@ class $$PetsTableOrderingComposer extends Composer<_$AppDatabase, $PetsTable> {
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<DateTime> get birthMonth => $composableBuilder(
+    column: $table.birthMonth,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get nextCareLabel => $composableBuilder(
     column: $table.nextCareLabel,
     builder: (column) => ColumnOrderings(column),
@@ -1869,6 +1932,11 @@ class $$PetsTableAnnotationComposer
 
   GeneratedColumn<String> get ageLabel =>
       $composableBuilder(column: $table.ageLabel, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get birthMonth => $composableBuilder(
+    column: $table.birthMonth,
+    builder: (column) => column,
+  );
 
   GeneratedColumn<String> get nextCareLabel => $composableBuilder(
     column: $table.nextCareLabel,
@@ -1917,6 +1985,7 @@ class $$PetsTableTableManager
                 Value<String> speciesKey = const Value.absent(),
                 Value<String> kind = const Value.absent(),
                 Value<String> ageLabel = const Value.absent(),
+                Value<DateTime?> birthMonth = const Value.absent(),
                 Value<String> nextCareLabel = const Value.absent(),
                 Value<String> avatarKey = const Value.absent(),
                 Value<Uint8List?> avatarBytes = const Value.absent(),
@@ -1927,6 +1996,7 @@ class $$PetsTableTableManager
                 speciesKey: speciesKey,
                 kind: kind,
                 ageLabel: ageLabel,
+                birthMonth: birthMonth,
                 nextCareLabel: nextCareLabel,
                 avatarKey: avatarKey,
                 avatarBytes: avatarBytes,
@@ -1939,6 +2009,7 @@ class $$PetsTableTableManager
                 required String speciesKey,
                 required String kind,
                 required String ageLabel,
+                Value<DateTime?> birthMonth = const Value.absent(),
                 required String nextCareLabel,
                 required String avatarKey,
                 Value<Uint8List?> avatarBytes = const Value.absent(),
@@ -1949,6 +2020,7 @@ class $$PetsTableTableManager
                 speciesKey: speciesKey,
                 kind: kind,
                 ageLabel: ageLabel,
+                birthMonth: birthMonth,
                 nextCareLabel: nextCareLabel,
                 avatarKey: avatarKey,
                 avatarBytes: avatarBytes,

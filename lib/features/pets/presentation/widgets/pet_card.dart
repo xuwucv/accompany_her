@@ -4,6 +4,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../../../theme/app_radius.dart';
 import '../../../../theme/app_spacing.dart';
 import '../../domain/entities/pet.dart';
+import '../formatters/pet_age_formatter.dart';
 
 class PetCard extends StatelessWidget {
   const PetCard({required this.pet, super.key});
@@ -18,7 +19,7 @@ class PetCard extends StatelessWidget {
     final speciesColor = _speciesColor(colorScheme, pet.speciesKey);
     final petDescription = [
       if (pet.kind.isNotEmpty) pet.kind,
-      pet.ageLabel,
+      formatPetAge(pet, l10n),
     ].join(' · ');
 
     return Container(

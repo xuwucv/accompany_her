@@ -7,6 +7,7 @@ class Pets extends Table {
   TextColumn get speciesKey => text()();
   TextColumn get kind => text()();
   TextColumn get ageLabel => text()();
+  DateTimeColumn get birthMonth => dateTime().nullable()();
   TextColumn get nextCareLabel => text()();
   TextColumn get avatarKey => text()();
   BlobColumn get avatarBytes => blob().nullable()();

@@ -319,6 +319,11 @@ class _AddPetPageState extends ConsumerState<AddPetPage> {
       speciesKey: _speciesKey,
       kind: _breedLabel(AppLocalizations.of(context), _breedKey),
       ageLabel: _ageLabel(AppLocalizations.of(context)),
+      birthMonth: _birthMonthForAge(
+        years: _ageYears,
+        months: _ageMonths,
+        now: DateTime.now(),
+      ),
       nextCareLabel: _noteLabel(AppLocalizations.of(context)),
       avatarKey: _avatarKey,
       avatarBytes: _avatarBytes,
@@ -480,6 +485,15 @@ class _AddPetPageState extends ConsumerState<AddPetPage> {
   String _noteLabel(AppLocalizations l10n) {
     final note = _nextCareController.text.trim();
     return note.isEmpty ? l10n.noPetNote : note;
+  }
+
+  DateTime _birthMonthForAge({
+    required int years,
+    required int months,
+    required DateTime now,
+  }) {
+    final totalMonths = years * 12 + months;
+    return DateTime(now.year, now.month - totalMonths);
   }
 }
 

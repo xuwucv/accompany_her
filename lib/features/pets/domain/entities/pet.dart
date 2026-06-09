@@ -7,6 +7,7 @@ class Pet {
     required this.speciesKey,
     required this.kind,
     required this.ageLabel,
+    this.birthMonth,
     required this.nextCareLabel,
     required this.avatarKey,
     this.avatarBytes,
@@ -17,6 +18,7 @@ class Pet {
   final String speciesKey;
   final String kind;
   final String ageLabel;
+  final DateTime? birthMonth;
   final String nextCareLabel;
   final String avatarKey;
   final Uint8List? avatarBytes;

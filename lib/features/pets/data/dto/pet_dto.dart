@@ -8,6 +8,7 @@ class PetDto {
     required this.speciesKey,
     required this.kind,
     required this.ageLabel,
+    this.birthMonth,
     required this.nextCareLabel,
     required this.avatarKey,
     this.avatarBytes,
@@ -18,6 +19,7 @@ class PetDto {
   final String speciesKey;
   final String kind;
   final String ageLabel;
+  final DateTime? birthMonth;
   final String nextCareLabel;
   final String avatarKey;
   final Uint8List? avatarBytes;
@@ -31,6 +33,9 @@ class PetDto {
       speciesKey: json['speciesKey'] as String,
       kind: json['kind'] as String,
       ageLabel: json['ageLabel'] as String,
+      birthMonth: json['birthMonth'] == null
+          ? null
+          : DateTime.parse(json['birthMonth'] as String),
       nextCareLabel: json['nextCareLabel'] as String,
       avatarKey: json['avatarKey'] as String,
       avatarBytes: avatarBase64 == null ? null : base64Decode(avatarBase64),
@@ -44,6 +49,7 @@ class PetDto {
       'speciesKey': speciesKey,
       'kind': kind,
       'ageLabel': ageLabel,
+      'birthMonth': birthMonth?.toIso8601String(),
       'nextCareLabel': nextCareLabel,
       'avatarKey': avatarKey,
       'avatarBytes': avatarBytes == null ? null : base64Encode(avatarBytes!),
