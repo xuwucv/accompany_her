@@ -794,6 +794,12 @@ abstract class AppLocalizations {
   /// **'清除'**
   String get clear;
 
+  /// No description provided for @stopAlarm.
+  ///
+  /// In zh, this message translates to:
+  /// **'停止闹钟'**
+  String get stopAlarm;
+
   /// No description provided for @loadMore.
   ///
   /// In zh, this message translates to:

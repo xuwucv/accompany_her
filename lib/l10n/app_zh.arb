@@ -158,6 +158,7 @@
   "edit": "编辑",
   "delete": "删除",
   "clear": "清除",
+  "stopAlarm": "停止闹钟",
   "loadMore": "加载更多",
   "toTop": "到顶",
   "clearRemindedCareReminders": "清除已提醒",
