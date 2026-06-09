@@ -13,6 +13,7 @@ extension CareReminderDtoMapper on CareReminderDto {
       note: note,
       scheduledAt: scheduledAt,
       reminderStrength: reminderStrength,
+      recurrenceRule: recurrenceRule,
       isDone: isDone,
     );
   }
@@ -30,6 +31,7 @@ extension CareReminderEntityMapper on CareReminder {
       note: note,
       scheduledAt: scheduledAt,
       reminderStrength: reminderStrength,
+      recurrenceRule: recurrenceRule,
       isDone: isDone,
     );
   }

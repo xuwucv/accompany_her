@@ -9,6 +9,7 @@ class CareReminderDto {
     required this.note,
     required this.scheduledAt,
     required this.reminderStrength,
+    required this.recurrenceRule,
     required this.isDone,
   });
 
@@ -21,5 +22,6 @@ class CareReminderDto {
   final String note;
   final DateTime scheduledAt;
   final String reminderStrength;
+  final String recurrenceRule;
   final bool isDone;
 }

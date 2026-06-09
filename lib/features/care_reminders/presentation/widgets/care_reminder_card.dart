@@ -53,9 +53,7 @@ class CareReminderCard extends StatelessWidget {
                     ),
                     const SizedBox(width: AppSpacing.sm),
                     Icon(
-                      reminder.reminderStrength == 'strong'
-                          ? Icons.alarm
-                          : Icons.notifications_outlined,
+                      _statusIcon(reminder),
                       size: 16,
                       color: colorScheme.onSurfaceVariant,
                     ),
@@ -106,6 +104,16 @@ class CareReminderCard extends StatelessWidget {
       'weight' => Icons.monitor_weight,
       _ => Icons.medication,
     };
+  }
+
+  IconData _statusIcon(CareReminder reminder) {
+    if (reminder.recurrenceRule != 'once') {
+      return Icons.event_repeat;
+    }
+
+    return reminder.reminderStrength == 'strong'
+        ? Icons.alarm
+        : Icons.notifications_outlined;
   }
 
   Color _typeColor(ColorScheme colorScheme, String typeKey) {

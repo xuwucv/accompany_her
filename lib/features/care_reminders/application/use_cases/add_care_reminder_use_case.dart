@@ -16,6 +16,7 @@ class AddCareReminderInput {
     required this.note,
     required this.scheduledAt,
     required this.reminderStrength,
+    required this.recurrenceRule,
   });
 
   final String petId;
@@ -26,6 +27,7 @@ class AddCareReminderInput {
   final String note;
   final DateTime scheduledAt;
   final String reminderStrength;
+  final String recurrenceRule;
 }
 
 class AddCareReminderUseCase {
@@ -45,6 +47,7 @@ class AddCareReminderUseCase {
       note: input.note,
       scheduledAt: input.scheduledAt,
       reminderStrength: input.reminderStrength,
+      recurrenceRule: input.recurrenceRule,
       isDone: false,
     );
 

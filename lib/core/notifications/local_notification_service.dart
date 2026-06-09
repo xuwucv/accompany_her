@@ -95,15 +95,20 @@ class LocalNotificationService implements CareReminderNotificationScheduler {
 
   @override
   Future<void> scheduleWeakReminder(CareReminder reminder) async {
-    if (reminder.scheduledAt.isBefore(DateTime.now())) {
-      return;
-    }
-
     await initialize();
 
     if (!_isInitialized) {
       return;
     }
+
+    final now = DateTime.now();
+    final matchDateTimeComponents = _matchDateTimeComponents(
+      reminder.recurrenceRule,
+    );
+    final scheduledAt =
+        matchDateTimeComponents == null && reminder.scheduledAt.isBefore(now)
+        ? now.add(const Duration(seconds: 1))
+        : reminder.scheduledAt;
 
     await _notifications.zonedSchedule(
       id: _notificationId(reminder.id),
@@ -111,7 +116,7 @@ class LocalNotificationService implements CareReminderNotificationScheduler {
       body: reminder.note.isEmpty
           ? reminder.title
           : '${reminder.title}\n${reminder.note}',
-      scheduledDate: tz.TZDateTime.from(reminder.scheduledAt, tz.local),
+      scheduledDate: tz.TZDateTime.from(scheduledAt, tz.local),
       notificationDetails: const NotificationDetails(
         android: AndroidNotificationDetails(
           'care_reminder_weak',
@@ -125,7 +130,18 @@ class LocalNotificationService implements CareReminderNotificationScheduler {
       ),
       androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
       payload: reminder.id,
+      matchDateTimeComponents: matchDateTimeComponents,
     );
+  }
+
+  DateTimeComponents? _matchDateTimeComponents(String recurrenceRule) {
+    return switch (recurrenceRule) {
+      'daily' => DateTimeComponents.time,
+      'weekly' => DateTimeComponents.dayOfWeekAndTime,
+      'monthly' => DateTimeComponents.dayOfMonthAndTime,
+      'yearly' => DateTimeComponents.dateAndTime,
+      _ => null,
+    };
   }
 
   Future<void> _configureLocalTimezone() async {

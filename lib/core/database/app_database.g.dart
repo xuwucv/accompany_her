@@ -1137,6 +1137,18 @@ class $CareRemindersTable extends CareReminders
     requiredDuringInsert: false,
     defaultValue: const Constant('weak'),
   );
+  static const VerificationMeta _recurrenceRuleMeta = const VerificationMeta(
+    'recurrenceRule',
+  );
+  @override
+  late final GeneratedColumn<String> recurrenceRule = GeneratedColumn<String>(
+    'recurrence_rule',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('once'),
+  );
   static const VerificationMeta _isDoneMeta = const VerificationMeta('isDone');
   @override
   late final GeneratedColumn<bool> isDone = GeneratedColumn<bool>(
@@ -1161,6 +1173,7 @@ class $CareRemindersTable extends CareReminders
     note,
     scheduledAt,
     reminderStrength,
+    recurrenceRule,
     isDone,
   ];
   @override
@@ -1248,6 +1261,15 @@ class $CareRemindersTable extends CareReminders
         ),
       );
     }
+    if (data.containsKey('recurrence_rule')) {
+      context.handle(
+        _recurrenceRuleMeta,
+        recurrenceRule.isAcceptableOrUnknown(
+          data['recurrence_rule']!,
+          _recurrenceRuleMeta,
+        ),
+      );
+    }
     if (data.containsKey('is_done')) {
       context.handle(
         _isDoneMeta,
@@ -1299,6 +1321,10 @@ class $CareRemindersTable extends CareReminders
         DriftSqlType.string,
         data['${effectivePrefix}reminder_strength'],
       )!,
+      recurrenceRule: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}recurrence_rule'],
+      )!,
       isDone: attachedDatabase.typeMapping.read(
         DriftSqlType.bool,
         data['${effectivePrefix}is_done'],
@@ -1322,6 +1348,7 @@ class CareReminderRow extends DataClass implements Insertable<CareReminderRow> {
   final String note;
   final DateTime scheduledAt;
   final String reminderStrength;
+  final String recurrenceRule;
   final bool isDone;
   const CareReminderRow({
     required this.id,
@@ -1333,6 +1360,7 @@ class CareReminderRow extends DataClass implements Insertable<CareReminderRow> {
     required this.note,
     required this.scheduledAt,
     required this.reminderStrength,
+    required this.recurrenceRule,
     required this.isDone,
   });
   @override
@@ -1347,6 +1375,7 @@ class CareReminderRow extends DataClass implements Insertable<CareReminderRow> {
     map['note'] = Variable<String>(note);
     map['scheduled_at'] = Variable<DateTime>(scheduledAt);
     map['reminder_strength'] = Variable<String>(reminderStrength);
+    map['recurrence_rule'] = Variable<String>(recurrenceRule);
     map['is_done'] = Variable<bool>(isDone);
     return map;
   }
@@ -1362,6 +1391,7 @@ class CareReminderRow extends DataClass implements Insertable<CareReminderRow> {
       note: Value(note),
       scheduledAt: Value(scheduledAt),
       reminderStrength: Value(reminderStrength),
+      recurrenceRule: Value(recurrenceRule),
       isDone: Value(isDone),
     );
   }
@@ -1381,6 +1411,7 @@ class CareReminderRow extends DataClass implements Insertable<CareReminderRow> {
       note: serializer.fromJson<String>(json['note']),
       scheduledAt: serializer.fromJson<DateTime>(json['scheduledAt']),
       reminderStrength: serializer.fromJson<String>(json['reminderStrength']),
+      recurrenceRule: serializer.fromJson<String>(json['recurrenceRule']),
       isDone: serializer.fromJson<bool>(json['isDone']),
     );
   }
@@ -1397,6 +1428,7 @@ class CareReminderRow extends DataClass implements Insertable<CareReminderRow> {
       'note': serializer.toJson<String>(note),
       'scheduledAt': serializer.toJson<DateTime>(scheduledAt),
       'reminderStrength': serializer.toJson<String>(reminderStrength),
+      'recurrenceRule': serializer.toJson<String>(recurrenceRule),
       'isDone': serializer.toJson<bool>(isDone),
     };
   }
@@ -1411,6 +1443,7 @@ class CareReminderRow extends DataClass implements Insertable<CareReminderRow> {
     String? note,
     DateTime? scheduledAt,
     String? reminderStrength,
+    String? recurrenceRule,
     bool? isDone,
   }) => CareReminderRow(
     id: id ?? this.id,
@@ -1422,6 +1455,7 @@ class CareReminderRow extends DataClass implements Insertable<CareReminderRow> {
     note: note ?? this.note,
     scheduledAt: scheduledAt ?? this.scheduledAt,
     reminderStrength: reminderStrength ?? this.reminderStrength,
+    recurrenceRule: recurrenceRule ?? this.recurrenceRule,
     isDone: isDone ?? this.isDone,
   );
   CareReminderRow copyWithCompanion(CareRemindersCompanion data) {
@@ -1439,6 +1473,9 @@ class CareReminderRow extends DataClass implements Insertable<CareReminderRow> {
       reminderStrength: data.reminderStrength.present
           ? data.reminderStrength.value
           : this.reminderStrength,
+      recurrenceRule: data.recurrenceRule.present
+          ? data.recurrenceRule.value
+          : this.recurrenceRule,
       isDone: data.isDone.present ? data.isDone.value : this.isDone,
     );
   }
@@ -1455,6 +1492,7 @@ class CareReminderRow extends DataClass implements Insertable<CareReminderRow> {
           ..write('note: $note, ')
           ..write('scheduledAt: $scheduledAt, ')
           ..write('reminderStrength: $reminderStrength, ')
+          ..write('recurrenceRule: $recurrenceRule, ')
           ..write('isDone: $isDone')
           ..write(')'))
         .toString();
@@ -1471,6 +1509,7 @@ class CareReminderRow extends DataClass implements Insertable<CareReminderRow> {
     note,
     scheduledAt,
     reminderStrength,
+    recurrenceRule,
     isDone,
   );
   @override
@@ -1486,6 +1525,7 @@ class CareReminderRow extends DataClass implements Insertable<CareReminderRow> {
           other.note == this.note &&
           other.scheduledAt == this.scheduledAt &&
           other.reminderStrength == this.reminderStrength &&
+          other.recurrenceRule == this.recurrenceRule &&
           other.isDone == this.isDone);
 }
 
@@ -1499,6 +1539,7 @@ class CareRemindersCompanion extends UpdateCompanion<CareReminderRow> {
   final Value<String> note;
   final Value<DateTime> scheduledAt;
   final Value<String> reminderStrength;
+  final Value<String> recurrenceRule;
   final Value<bool> isDone;
   final Value<int> rowid;
   const CareRemindersCompanion({
@@ -1511,6 +1552,7 @@ class CareRemindersCompanion extends UpdateCompanion<CareReminderRow> {
     this.note = const Value.absent(),
     this.scheduledAt = const Value.absent(),
     this.reminderStrength = const Value.absent(),
+    this.recurrenceRule = const Value.absent(),
     this.isDone = const Value.absent(),
     this.rowid = const Value.absent(),
   });
@@ -1524,6 +1566,7 @@ class CareRemindersCompanion extends UpdateCompanion<CareReminderRow> {
     required String note,
     required DateTime scheduledAt,
     this.reminderStrength = const Value.absent(),
+    this.recurrenceRule = const Value.absent(),
     this.isDone = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
@@ -1544,6 +1587,7 @@ class CareRemindersCompanion extends UpdateCompanion<CareReminderRow> {
     Expression<String>? note,
     Expression<DateTime>? scheduledAt,
     Expression<String>? reminderStrength,
+    Expression<String>? recurrenceRule,
     Expression<bool>? isDone,
     Expression<int>? rowid,
   }) {
@@ -1557,6 +1601,7 @@ class CareRemindersCompanion extends UpdateCompanion<CareReminderRow> {
       if (note != null) 'note': note,
       if (scheduledAt != null) 'scheduled_at': scheduledAt,
       if (reminderStrength != null) 'reminder_strength': reminderStrength,
+      if (recurrenceRule != null) 'recurrence_rule': recurrenceRule,
       if (isDone != null) 'is_done': isDone,
       if (rowid != null) 'rowid': rowid,
     });
@@ -1572,6 +1617,7 @@ class CareRemindersCompanion extends UpdateCompanion<CareReminderRow> {
     Value<String>? note,
     Value<DateTime>? scheduledAt,
     Value<String>? reminderStrength,
+    Value<String>? recurrenceRule,
     Value<bool>? isDone,
     Value<int>? rowid,
   }) {
@@ -1585,6 +1631,7 @@ class CareRemindersCompanion extends UpdateCompanion<CareReminderRow> {
       note: note ?? this.note,
       scheduledAt: scheduledAt ?? this.scheduledAt,
       reminderStrength: reminderStrength ?? this.reminderStrength,
+      recurrenceRule: recurrenceRule ?? this.recurrenceRule,
       isDone: isDone ?? this.isDone,
       rowid: rowid ?? this.rowid,
     );
@@ -1620,6 +1667,9 @@ class CareRemindersCompanion extends UpdateCompanion<CareReminderRow> {
     if (reminderStrength.present) {
       map['reminder_strength'] = Variable<String>(reminderStrength.value);
     }
+    if (recurrenceRule.present) {
+      map['recurrence_rule'] = Variable<String>(recurrenceRule.value);
+    }
     if (isDone.present) {
       map['is_done'] = Variable<bool>(isDone.value);
     }
@@ -1641,6 +1691,7 @@ class CareRemindersCompanion extends UpdateCompanion<CareReminderRow> {
           ..write('note: $note, ')
           ..write('scheduledAt: $scheduledAt, ')
           ..write('reminderStrength: $reminderStrength, ')
+          ..write('recurrenceRule: $recurrenceRule, ')
           ..write('isDone: $isDone, ')
           ..write('rowid: $rowid')
           ..write(')'))
@@ -2197,6 +2248,7 @@ typedef $$CareRemindersTableCreateCompanionBuilder =
       required String note,
       required DateTime scheduledAt,
       Value<String> reminderStrength,
+      Value<String> recurrenceRule,
       Value<bool> isDone,
       Value<int> rowid,
     });
@@ -2211,6 +2263,7 @@ typedef $$CareRemindersTableUpdateCompanionBuilder =
       Value<String> note,
       Value<DateTime> scheduledAt,
       Value<String> reminderStrength,
+      Value<String> recurrenceRule,
       Value<bool> isDone,
       Value<int> rowid,
     });
@@ -2266,6 +2319,11 @@ class $$CareRemindersTableFilterComposer
 
   ColumnFilters<String> get reminderStrength => $composableBuilder(
     column: $table.reminderStrength,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get recurrenceRule => $composableBuilder(
+    column: $table.recurrenceRule,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -2329,6 +2387,11 @@ class $$CareRemindersTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get recurrenceRule => $composableBuilder(
+    column: $table.recurrenceRule,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<bool> get isDone => $composableBuilder(
     column: $table.isDone,
     builder: (column) => ColumnOrderings(column),
@@ -2372,6 +2435,11 @@ class $$CareRemindersTableAnnotationComposer
 
   GeneratedColumn<String> get reminderStrength => $composableBuilder(
     column: $table.reminderStrength,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get recurrenceRule => $composableBuilder(
+    column: $table.recurrenceRule,
     builder: (column) => column,
   );
 
@@ -2419,6 +2487,7 @@ class $$CareRemindersTableTableManager
                 Value<String> note = const Value.absent(),
                 Value<DateTime> scheduledAt = const Value.absent(),
                 Value<String> reminderStrength = const Value.absent(),
+                Value<String> recurrenceRule = const Value.absent(),
                 Value<bool> isDone = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => CareRemindersCompanion(
@@ -2431,6 +2500,7 @@ class $$CareRemindersTableTableManager
                 note: note,
                 scheduledAt: scheduledAt,
                 reminderStrength: reminderStrength,
+                recurrenceRule: recurrenceRule,
                 isDone: isDone,
                 rowid: rowid,
               ),
@@ -2445,6 +2515,7 @@ class $$CareRemindersTableTableManager
                 required String note,
                 required DateTime scheduledAt,
                 Value<String> reminderStrength = const Value.absent(),
+                Value<String> recurrenceRule = const Value.absent(),
                 Value<bool> isDone = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => CareRemindersCompanion.insert(
@@ -2457,6 +2528,7 @@ class $$CareRemindersTableTableManager
                 note: note,
                 scheduledAt: scheduledAt,
                 reminderStrength: reminderStrength,
+                recurrenceRule: recurrenceRule,
                 isDone: isDone,
                 rowid: rowid,
               ),

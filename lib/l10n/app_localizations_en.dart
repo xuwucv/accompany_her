@@ -76,6 +76,81 @@ class AppLocalizationsEn extends AppLocalizations {
   String get careReminderStrengthStrong => 'Strong';
 
   @override
+  String get careReminderRepeatTitle => 'Repeat';
+
+  @override
+  String get careReminderRepeatOnce => 'Once';
+
+  @override
+  String get careReminderRepeatDaily => 'Daily';
+
+  @override
+  String get careReminderRepeatWeekly => 'Weekly';
+
+  @override
+  String get careReminderRepeatMonthly => 'Monthly';
+
+  @override
+  String get careReminderRepeatYearly => 'Yearly';
+
+  @override
+  String get weekdayMonday => 'Mon';
+
+  @override
+  String get weekdayTuesday => 'Tue';
+
+  @override
+  String get weekdayWednesday => 'Wed';
+
+  @override
+  String get weekdayThursday => 'Thu';
+
+  @override
+  String get weekdayFriday => 'Fri';
+
+  @override
+  String get weekdaySaturday => 'Sat';
+
+  @override
+  String get weekdaySunday => 'Sun';
+
+  @override
+  String get monthJanuary => 'Jan';
+
+  @override
+  String get monthFebruary => 'Feb';
+
+  @override
+  String get monthMarch => 'Mar';
+
+  @override
+  String get monthApril => 'Apr';
+
+  @override
+  String get monthMay => 'May';
+
+  @override
+  String get monthJune => 'Jun';
+
+  @override
+  String get monthJuly => 'Jul';
+
+  @override
+  String get monthAugust => 'Aug';
+
+  @override
+  String get monthSeptember => 'Sep';
+
+  @override
+  String get monthOctober => 'Oct';
+
+  @override
+  String get monthNovember => 'Nov';
+
+  @override
+  String get monthDecember => 'Dec';
+
+  @override
   String get careReminderSaveSuccess => 'Reminder saved';
 
   @override

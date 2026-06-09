@@ -22,6 +22,7 @@ class LocalCareReminderDatasource {
             note: reminder.note,
             scheduledAt: reminder.scheduledAt,
             reminderStrength: reminder.reminderStrength,
+            recurrenceRule: reminder.recurrenceRule,
             isDone: reminder.isDone,
           );
         })
@@ -44,6 +45,7 @@ class LocalCareReminderDatasource {
         note: reminder.note,
         scheduledAt: reminder.scheduledAt,
         reminderStrength: Value(reminder.reminderStrength),
+        recurrenceRule: Value(reminder.recurrenceRule),
         isDone: Value(reminder.isDone),
       ),
     );

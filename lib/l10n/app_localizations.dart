@@ -224,6 +224,156 @@ abstract class AppLocalizations {
   /// **'强提醒'**
   String get careReminderStrengthStrong;
 
+  /// No description provided for @careReminderRepeatTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'重复'**
+  String get careReminderRepeatTitle;
+
+  /// No description provided for @careReminderRepeatOnce.
+  ///
+  /// In zh, this message translates to:
+  /// **'一次'**
+  String get careReminderRepeatOnce;
+
+  /// No description provided for @careReminderRepeatDaily.
+  ///
+  /// In zh, this message translates to:
+  /// **'每天'**
+  String get careReminderRepeatDaily;
+
+  /// No description provided for @careReminderRepeatWeekly.
+  ///
+  /// In zh, this message translates to:
+  /// **'每周'**
+  String get careReminderRepeatWeekly;
+
+  /// No description provided for @careReminderRepeatMonthly.
+  ///
+  /// In zh, this message translates to:
+  /// **'每月'**
+  String get careReminderRepeatMonthly;
+
+  /// No description provided for @careReminderRepeatYearly.
+  ///
+  /// In zh, this message translates to:
+  /// **'每年'**
+  String get careReminderRepeatYearly;
+
+  /// No description provided for @weekdayMonday.
+  ///
+  /// In zh, this message translates to:
+  /// **'周一'**
+  String get weekdayMonday;
+
+  /// No description provided for @weekdayTuesday.
+  ///
+  /// In zh, this message translates to:
+  /// **'周二'**
+  String get weekdayTuesday;
+
+  /// No description provided for @weekdayWednesday.
+  ///
+  /// In zh, this message translates to:
+  /// **'周三'**
+  String get weekdayWednesday;
+
+  /// No description provided for @weekdayThursday.
+  ///
+  /// In zh, this message translates to:
+  /// **'周四'**
+  String get weekdayThursday;
+
+  /// No description provided for @weekdayFriday.
+  ///
+  /// In zh, this message translates to:
+  /// **'周五'**
+  String get weekdayFriday;
+
+  /// No description provided for @weekdaySaturday.
+  ///
+  /// In zh, this message translates to:
+  /// **'周六'**
+  String get weekdaySaturday;
+
+  /// No description provided for @weekdaySunday.
+  ///
+  /// In zh, this message translates to:
+  /// **'周日'**
+  String get weekdaySunday;
+
+  /// No description provided for @monthJanuary.
+  ///
+  /// In zh, this message translates to:
+  /// **'1月'**
+  String get monthJanuary;
+
+  /// No description provided for @monthFebruary.
+  ///
+  /// In zh, this message translates to:
+  /// **'2月'**
+  String get monthFebruary;
+
+  /// No description provided for @monthMarch.
+  ///
+  /// In zh, this message translates to:
+  /// **'3月'**
+  String get monthMarch;
+
+  /// No description provided for @monthApril.
+  ///
+  /// In zh, this message translates to:
+  /// **'4月'**
+  String get monthApril;
+
+  /// No description provided for @monthMay.
+  ///
+  /// In zh, this message translates to:
+  /// **'5月'**
+  String get monthMay;
+
+  /// No description provided for @monthJune.
+  ///
+  /// In zh, this message translates to:
+  /// **'6月'**
+  String get monthJune;
+
+  /// No description provided for @monthJuly.
+  ///
+  /// In zh, this message translates to:
+  /// **'7月'**
+  String get monthJuly;
+
+  /// No description provided for @monthAugust.
+  ///
+  /// In zh, this message translates to:
+  /// **'8月'**
+  String get monthAugust;
+
+  /// No description provided for @monthSeptember.
+  ///
+  /// In zh, this message translates to:
+  /// **'9月'**
+  String get monthSeptember;
+
+  /// No description provided for @monthOctober.
+  ///
+  /// In zh, this message translates to:
+  /// **'10月'**
+  String get monthOctober;
+
+  /// No description provided for @monthNovember.
+  ///
+  /// In zh, this message translates to:
+  /// **'11月'**
+  String get monthNovember;
+
+  /// No description provided for @monthDecember.
+  ///
+  /// In zh, this message translates to:
+  /// **'12月'**
+  String get monthDecember;
+
   /// No description provided for @careReminderSaveSuccess.
   ///
   /// In zh, this message translates to:

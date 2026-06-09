@@ -74,6 +74,81 @@ class AppLocalizationsZh extends AppLocalizations {
   String get careReminderStrengthStrong => '强提醒';
 
   @override
+  String get careReminderRepeatTitle => '重复';
+
+  @override
+  String get careReminderRepeatOnce => '一次';
+
+  @override
+  String get careReminderRepeatDaily => '每天';
+
+  @override
+  String get careReminderRepeatWeekly => '每周';
+
+  @override
+  String get careReminderRepeatMonthly => '每月';
+
+  @override
+  String get careReminderRepeatYearly => '每年';
+
+  @override
+  String get weekdayMonday => '周一';
+
+  @override
+  String get weekdayTuesday => '周二';
+
+  @override
+  String get weekdayWednesday => '周三';
+
+  @override
+  String get weekdayThursday => '周四';
+
+  @override
+  String get weekdayFriday => '周五';
+
+  @override
+  String get weekdaySaturday => '周六';
+
+  @override
+  String get weekdaySunday => '周日';
+
+  @override
+  String get monthJanuary => '1月';
+
+  @override
+  String get monthFebruary => '2月';
+
+  @override
+  String get monthMarch => '3月';
+
+  @override
+  String get monthApril => '4月';
+
+  @override
+  String get monthMay => '5月';
+
+  @override
+  String get monthJune => '6月';
+
+  @override
+  String get monthJuly => '7月';
+
+  @override
+  String get monthAugust => '8月';
+
+  @override
+  String get monthSeptember => '9月';
+
+  @override
+  String get monthOctober => '10月';
+
+  @override
+  String get monthNovember => '11月';
+
+  @override
+  String get monthDecember => '12月';
+
+  @override
   String get careReminderSaveSuccess => '提醒已保存';
 
   @override

@@ -30,6 +30,11 @@ class _AddCareReminderPageState extends ConsumerState<AddCareReminderPage> {
   String? _petId;
   var _typeKey = 'medicine';
   var _reminderStrength = 'weak';
+  var _recurrenceRule = 'once';
+  late int _selectedWeekday;
+  late int _selectedMonthDay;
+  late int _selectedYearMonth;
+  late int _selectedYearDay;
   late DateTime _scheduledDate;
   late TimeOfDay _scheduledTime;
   bool _isSaving = false;
@@ -37,9 +42,13 @@ class _AddCareReminderPageState extends ConsumerState<AddCareReminderPage> {
   @override
   void initState() {
     super.initState();
-    final tomorrow = DateTime.now().add(const Duration(days: 1));
-    _scheduledDate = DateTime(tomorrow.year, tomorrow.month, tomorrow.day);
-    _scheduledTime = const TimeOfDay(hour: 9, minute: 0);
+    final now = DateTime.now();
+    _scheduledDate = DateTime(now.year, now.month, now.day);
+    _selectedWeekday = now.weekday;
+    _selectedMonthDay = now.day;
+    _selectedYearMonth = now.month;
+    _selectedYearDay = now.day;
+    _scheduledTime = TimeOfDay.fromDateTime(now);
   }
 
   @override
@@ -172,25 +181,157 @@ class _AddCareReminderPageState extends ConsumerState<AddCareReminderPage> {
                           : null,
                     ),
                     const SizedBox(height: AppSpacing.md),
-                    Row(
+                    Text(
+                      l10n.careReminderRepeatTitle,
+                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    const SizedBox(height: AppSpacing.sm),
+                    Wrap(
+                      spacing: AppSpacing.sm,
+                      runSpacing: AppSpacing.sm,
                       children: [
-                        Expanded(
-                          child: OutlinedButton.icon(
-                            onPressed: _pickDate,
-                            icon: const Icon(Icons.calendar_today),
-                            label: Text(_dateLabel(_scheduledDate)),
+                        for (final option in _recurrenceOptions(l10n))
+                          ChoiceChip(
+                            selected: _recurrenceRule == option.key,
+                            avatar: Icon(option.icon, size: 18),
+                            label: Text(option.label),
+                            onSelected: (_) => setState(() {
+                              _recurrenceRule = option.key;
+                            }),
                           ),
-                        ),
-                        const SizedBox(width: AppSpacing.sm),
-                        Expanded(
-                          child: OutlinedButton.icon(
+                      ],
+                    ),
+                    const SizedBox(height: AppSpacing.md),
+                    if (_recurrenceRule == 'daily')
+                      OutlinedButton.icon(
+                        onPressed: _pickTime,
+                        icon: const Icon(Icons.schedule),
+                        label: Text(_scheduledTime.format(context)),
+                      )
+                    else if (_recurrenceRule == 'weekly')
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Wrap(
+                            spacing: AppSpacing.sm,
+                            runSpacing: AppSpacing.sm,
+                            children: [
+                              for (final weekday in _weekdayOptions(l10n))
+                                ChoiceChip(
+                                  selected: _selectedWeekday == weekday.key,
+                                  label: Text(weekday.label),
+                                  onSelected: (_) => setState(() {
+                                    _selectedWeekday = weekday.key;
+                                  }),
+                                ),
+                            ],
+                          ),
+                          const SizedBox(height: AppSpacing.sm),
+                          OutlinedButton.icon(
                             onPressed: _pickTime,
                             icon: const Icon(Icons.schedule),
                             label: Text(_scheduledTime.format(context)),
                           ),
-                        ),
-                      ],
-                    ),
+                        ],
+                      )
+                    else if (_recurrenceRule == 'monthly')
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Wrap(
+                            spacing: AppSpacing.sm,
+                            runSpacing: AppSpacing.sm,
+                            children: [
+                              for (var day = 1; day <= 31; day += 1)
+                                ChoiceChip(
+                                  selected: _selectedMonthDay == day,
+                                  label: Text(day.toString()),
+                                  onSelected: (_) => setState(() {
+                                    _selectedMonthDay = day;
+                                  }),
+                                ),
+                            ],
+                          ),
+                          const SizedBox(height: AppSpacing.sm),
+                          OutlinedButton.icon(
+                            onPressed: _pickTime,
+                            icon: const Icon(Icons.schedule),
+                            label: Text(_scheduledTime.format(context)),
+                          ),
+                        ],
+                      )
+                    else if (_recurrenceRule == 'yearly')
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Wrap(
+                            spacing: AppSpacing.sm,
+                            runSpacing: AppSpacing.sm,
+                            children: [
+                              for (final month in _monthOptions(l10n))
+                                ChoiceChip(
+                                  selected: _selectedYearMonth == month.key,
+                                  label: Text(month.label),
+                                  onSelected: (_) => setState(() {
+                                    _selectedYearMonth = month.key;
+                                    _selectedYearDay = _selectedYearDay.clamp(
+                                      1,
+                                      _daysInRecurringMonth(month.key),
+                                    );
+                                  }),
+                                ),
+                            ],
+                          ),
+                          const SizedBox(height: AppSpacing.sm),
+                          Wrap(
+                            spacing: AppSpacing.sm,
+                            runSpacing: AppSpacing.sm,
+                            children: [
+                              for (
+                                var day = 1;
+                                day <=
+                                    _daysInRecurringMonth(_selectedYearMonth);
+                                day += 1
+                              )
+                                ChoiceChip(
+                                  selected: _selectedYearDay == day,
+                                  label: Text(day.toString()),
+                                  onSelected: (_) => setState(() {
+                                    _selectedYearDay = day;
+                                  }),
+                                ),
+                            ],
+                          ),
+                          const SizedBox(height: AppSpacing.sm),
+                          OutlinedButton.icon(
+                            onPressed: _pickTime,
+                            icon: const Icon(Icons.schedule),
+                            label: Text(_scheduledTime.format(context)),
+                          ),
+                        ],
+                      )
+                    else
+                      Row(
+                        children: [
+                          Expanded(
+                            child: OutlinedButton.icon(
+                              onPressed: _pickDate,
+                              icon: const Icon(Icons.calendar_today),
+                              label: Text(_dateLabel(_scheduledDate)),
+                            ),
+                          ),
+                          const SizedBox(width: AppSpacing.sm),
+                          Expanded(
+                            child: OutlinedButton.icon(
+                              onPressed: _pickTime,
+                              icon: const Icon(Icons.schedule),
+                              label: Text(_scheduledTime.format(context)),
+                            ),
+                          ),
+                        ],
+                      ),
                     const SizedBox(height: AppSpacing.md),
                     Text(
                       l10n.careReminderStrengthTitle,
@@ -297,10 +438,11 @@ class _AddCareReminderPageState extends ConsumerState<AddCareReminderPage> {
     final selectedPet = pets.firstWhere((pet) => pet.id == _petId);
     final l10n = AppLocalizations.of(context);
     final type = _careTypes(l10n).firstWhere((type) => type.key == _typeKey);
+    final scheduledDate = _effectiveScheduledDate();
     final scheduledAt = DateTime(
-      _scheduledDate.year,
-      _scheduledDate.month,
-      _scheduledDate.day,
+      scheduledDate.year,
+      scheduledDate.month,
+      scheduledDate.day,
       _scheduledTime.hour,
       _scheduledTime.minute,
     );
@@ -320,6 +462,7 @@ class _AddCareReminderPageState extends ConsumerState<AddCareReminderPage> {
               note: _noteController.text.trim(),
               scheduledAt: scheduledAt,
               reminderStrength: _reminderStrength,
+              recurrenceRule: _recurrenceRule,
             ),
           );
       ref.invalidate(careRemindersProvider);
@@ -371,6 +514,67 @@ class _AddCareReminderPageState extends ConsumerState<AddCareReminderPage> {
     return '${value.year}-${value.month.toString().padLeft(2, '0')}-${value.day.toString().padLeft(2, '0')}';
   }
 
+  DateTime _effectiveScheduledDate() {
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+
+    if (_recurrenceRule == 'weekly') {
+      final daysUntilSelected = (_selectedWeekday - today.weekday) % 7;
+      return today.add(Duration(days: daysUntilSelected));
+    }
+
+    if (_recurrenceRule == 'monthly') {
+      return _nextMonthlyDate(today, _selectedMonthDay);
+    }
+
+    if (_recurrenceRule == 'yearly') {
+      return _nextYearlyDate(today, _selectedYearMonth, _selectedYearDay);
+    }
+
+    return _scheduledDate;
+  }
+
+  DateTime _nextMonthlyDate(DateTime from, int day) {
+    var year = from.year;
+    var month = from.month;
+
+    while (true) {
+      final lastDay = DateTime(year, month + 1, 0).day;
+      if (day <= lastDay) {
+        final candidate = DateTime(year, month, day);
+        if (!candidate.isBefore(from)) {
+          return candidate;
+        }
+      }
+
+      month += 1;
+      if (month > 12) {
+        month = 1;
+        year += 1;
+      }
+    }
+  }
+
+  DateTime _nextYearlyDate(DateTime from, int month, int day) {
+    var year = from.year;
+
+    while (true) {
+      final lastDay = DateTime(year, month + 1, 0).day;
+      if (day <= lastDay) {
+        final candidate = DateTime(year, month, day);
+        if (!candidate.isBefore(from)) {
+          return candidate;
+        }
+      }
+
+      year += 1;
+    }
+  }
+
+  int _daysInRecurringMonth(int month) {
+    return DateTime(2024, month + 1, 0).day;
+  }
+
   List<_CareTypeOption> _careTypes(AppLocalizations l10n) {
     return [
       _CareTypeOption('medicine', l10n.careTypeMedicine, Icons.medication),
@@ -383,6 +587,53 @@ class _AddCareReminderPageState extends ConsumerState<AddCareReminderPage> {
       _CareTypeOption('bath', l10n.careTypeBath, Icons.shower),
       _CareTypeOption('vaccine', l10n.careTypeVaccine, Icons.vaccines),
       _CareTypeOption('weight', l10n.careTypeWeight, Icons.monitor_weight),
+    ];
+  }
+
+  List<_ReminderOption<String>> _recurrenceOptions(AppLocalizations l10n) {
+    return [
+      _ReminderOption('once', l10n.careReminderRepeatOnce, Icons.looks_one),
+      _ReminderOption('daily', l10n.careReminderRepeatDaily, Icons.today),
+      _ReminderOption('weekly', l10n.careReminderRepeatWeekly, Icons.view_week),
+      _ReminderOption(
+        'monthly',
+        l10n.careReminderRepeatMonthly,
+        Icons.calendar_view_month,
+      ),
+      _ReminderOption(
+        'yearly',
+        l10n.careReminderRepeatYearly,
+        Icons.event_repeat,
+      ),
+    ];
+  }
+
+  List<_WeekdayOption> _weekdayOptions(AppLocalizations l10n) {
+    return [
+      _WeekdayOption(DateTime.monday, l10n.weekdayMonday),
+      _WeekdayOption(DateTime.tuesday, l10n.weekdayTuesday),
+      _WeekdayOption(DateTime.wednesday, l10n.weekdayWednesday),
+      _WeekdayOption(DateTime.thursday, l10n.weekdayThursday),
+      _WeekdayOption(DateTime.friday, l10n.weekdayFriday),
+      _WeekdayOption(DateTime.saturday, l10n.weekdaySaturday),
+      _WeekdayOption(DateTime.sunday, l10n.weekdaySunday),
+    ];
+  }
+
+  List<_ReminderOption<int>> _monthOptions(AppLocalizations l10n) {
+    return [
+      _ReminderOption(1, l10n.monthJanuary, Icons.calendar_month),
+      _ReminderOption(2, l10n.monthFebruary, Icons.calendar_month),
+      _ReminderOption(3, l10n.monthMarch, Icons.calendar_month),
+      _ReminderOption(4, l10n.monthApril, Icons.calendar_month),
+      _ReminderOption(5, l10n.monthMay, Icons.calendar_month),
+      _ReminderOption(6, l10n.monthJune, Icons.calendar_month),
+      _ReminderOption(7, l10n.monthJuly, Icons.calendar_month),
+      _ReminderOption(8, l10n.monthAugust, Icons.calendar_month),
+      _ReminderOption(9, l10n.monthSeptember, Icons.calendar_month),
+      _ReminderOption(10, l10n.monthOctober, Icons.calendar_month),
+      _ReminderOption(11, l10n.monthNovember, Icons.calendar_month),
+      _ReminderOption(12, l10n.monthDecember, Icons.calendar_month),
     ];
   }
 }
@@ -447,4 +698,19 @@ class _CareTypeOption {
   final String key;
   final String label;
   final IconData icon;
+}
+
+class _ReminderOption<T> {
+  const _ReminderOption(this.key, this.label, this.icon);
+
+  final T key;
+  final String label;
+  final IconData icon;
+}
+
+class _WeekdayOption {
+  const _WeekdayOption(this.key, this.label);
+
+  final int key;
+  final String label;
 }

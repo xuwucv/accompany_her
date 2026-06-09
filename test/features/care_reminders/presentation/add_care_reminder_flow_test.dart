@@ -23,8 +23,13 @@ void main() {
     expect(find.text('Medicine'), findsOneWidget);
     expect(find.text('Weak'), findsOneWidget);
     expect(find.text('Strong'), findsOneWidget);
+    expect(find.text('Once'), findsOneWidget);
+    expect(find.text('Daily'), findsOneWidget);
 
     await tester.enterText(find.byType(EditableText).first, 'Give 1 tablet');
+    await tester.drag(find.byType(Scrollable).last, const Offset(0, -120));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Daily'));
     final saveButton = find.widgetWithText(FilledButton, 'Save');
     await tester.scrollUntilVisible(
       saveButton,
@@ -49,6 +54,10 @@ void main() {
     expect(
       notificationScheduler.scheduledReminders.single.reminderStrength,
       'weak',
+    );
+    expect(
+      notificationScheduler.scheduledReminders.single.recurrenceRule,
+      'daily',
     );
 
     await tester.pumpWidget(const SizedBox.shrink());
@@ -82,6 +91,8 @@ void main() {
     await tester.pumpAndSettle();
 
     await tester.enterText(find.byType(EditableText).first, 'Give 1 tablet');
+    await tester.drag(find.byType(Scrollable).last, const Offset(0, -120));
+    await tester.pumpAndSettle();
     final saveButton = find.widgetWithText(FilledButton, 'Save');
     await tester.scrollUntilVisible(
       saveButton,
