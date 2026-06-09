@@ -118,6 +118,7 @@ class _AddCareReminderPageState extends ConsumerState<AddCareReminderPage> {
                         for (final type in _careTypes(l10n))
                           ChoiceChip(
                             selected: _typeKey == type.key,
+                            showCheckmark: false,
                             avatar: Icon(type.icon, size: 18),
                             label: Text(type.label),
                             onSelected: (_) => setState(() {
@@ -157,6 +158,7 @@ class _AddCareReminderPageState extends ConsumerState<AddCareReminderPage> {
                         for (final option in _recurrenceOptions(l10n))
                           ChoiceChip(
                             selected: _recurrenceRule == option.key,
+                            showCheckmark: false,
                             avatar: Icon(option.icon, size: 18),
                             label: Text(option.label),
                             onSelected: (_) => setState(() {
@@ -269,6 +271,7 @@ class _AddCareReminderPageState extends ConsumerState<AddCareReminderPage> {
                     ),
                     const SizedBox(height: AppSpacing.sm),
                     SegmentedButton<String>(
+                      showSelectedIcon: false,
                       segments: [
                         ButtonSegment(
                           value: 'weak',
