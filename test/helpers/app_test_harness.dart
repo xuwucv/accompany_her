@@ -65,12 +65,34 @@ extension ChongjiWidgetTester on WidgetTester {
 class NoopCareReminderNotificationScheduler
     implements CareReminderNotificationScheduler {
   @override
+  Future<bool> requestWeakReminderPermission() async => true;
+
+  @override
+  Future<void> openWeakReminderPermissionSettings() async {}
+
+  @override
   Future<void> scheduleWeakReminder(CareReminder reminder) async {}
 }
 
 class RecordingCareReminderNotificationScheduler
     implements CareReminderNotificationScheduler {
+  RecordingCareReminderNotificationScheduler({this.permissionGranted = true});
+
+  final bool permissionGranted;
+  var permissionRequestCount = 0;
+  var openedSettingsCount = 0;
   final scheduledReminders = <CareReminder>[];
+
+  @override
+  Future<bool> requestWeakReminderPermission() async {
+    permissionRequestCount += 1;
+    return permissionGranted;
+  }
+
+  @override
+  Future<void> openWeakReminderPermissionSettings() async {
+    openedSettingsCount += 1;
+  }
 
   @override
   Future<void> scheduleWeakReminder(CareReminder reminder) async {

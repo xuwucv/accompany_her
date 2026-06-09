@@ -79,6 +79,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get careReminderSaveSuccess => 'Reminder saved';
 
   @override
+  String get careReminderPermissionDeniedTitle => 'Turn on notifications';
+
+  @override
+  String get careReminderPermissionDeniedDescription =>
+      'Notification permission is required before reminders can alert you. Enable notifications for Chongji, then save the reminder again.';
+
+  @override
+  String get careReminderPermissionDeniedAction => 'Got it';
+
+  @override
+  String get careReminderPermissionSettingsAction => 'Open settings';
+
+  @override
   String get careReminderPetRequired => 'Please choose a pet first';
 
   @override

@@ -1,3 +1,4 @@
+import 'package:app_settings/app_settings.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
@@ -28,22 +29,68 @@ class LocalNotificationService implements CareReminderNotificationScheduler {
 
       const initializationSettings = InitializationSettings(
         android: AndroidInitializationSettings('ic_notification'),
-        iOS: DarwinInitializationSettings(),
-        macOS: DarwinInitializationSettings(),
+        iOS: DarwinInitializationSettings(
+          requestAlertPermission: false,
+          requestSoundPermission: false,
+          requestBadgePermission: false,
+        ),
+        macOS: DarwinInitializationSettings(
+          requestAlertPermission: false,
+          requestSoundPermission: false,
+          requestBadgePermission: false,
+        ),
       );
 
       await _notifications.initialize(settings: initializationSettings);
-      await _notifications
-          .resolvePlatformSpecificImplementation<
-            AndroidFlutterLocalNotificationsPlugin
-          >()
-          ?.requestNotificationsPermission();
 
       _isInitialized = true;
     } catch (error, stackTrace) {
       debugPrint('Failed to initialize notifications: $error');
       debugPrintStack(stackTrace: stackTrace);
     }
+  }
+
+  @override
+  Future<bool> requestWeakReminderPermission() async {
+    await initialize();
+
+    if (!_isInitialized) {
+      return false;
+    }
+
+    final androidPermission = await _notifications
+        .resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin
+        >()
+        ?.requestNotificationsPermission();
+    if (androidPermission != null) {
+      return androidPermission;
+    }
+
+    final iosPermission = await _notifications
+        .resolvePlatformSpecificImplementation<
+          IOSFlutterLocalNotificationsPlugin
+        >()
+        ?.requestPermissions(alert: true, badge: true);
+    if (iosPermission != null) {
+      return iosPermission;
+    }
+
+    final macOSPermission = await _notifications
+        .resolvePlatformSpecificImplementation<
+          MacOSFlutterLocalNotificationsPlugin
+        >()
+        ?.requestPermissions(alert: true, badge: true);
+    if (macOSPermission != null) {
+      return macOSPermission;
+    }
+
+    return true;
+  }
+
+  @override
+  Future<void> openWeakReminderPermissionSettings() {
+    return AppSettings.openAppSettings(type: AppSettingsType.notification);
   }
 
   @override

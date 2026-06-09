@@ -7,6 +7,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../../../routing/route_paths.dart';
 import '../../../../theme/app_radius.dart';
 import '../../../../theme/app_spacing.dart';
+import '../../../../app/app_providers.dart';
 import '../../../pets/domain/entities/pet.dart';
 import '../../../pets/presentation/providers/pets_providers.dart';
 import '../../application/use_cases/add_care_reminder_use_case.dart';
@@ -328,6 +329,36 @@ class _AddCareReminderPageState extends ConsumerState<AddCareReminderPage> {
           context,
         ).showSnackBar(SnackBar(content: Text(l10n.careReminderSaveSuccess)));
         Navigator.of(context).pop();
+      }
+    } on CareReminderPermissionDeniedException {
+      if (mounted) {
+        FocusManager.instance.primaryFocus?.unfocus();
+        await showDialog<void>(
+          context: context,
+          requestFocus: false,
+          builder: (context) {
+            return AlertDialog(
+              title: Text(l10n.careReminderPermissionDeniedTitle),
+              content: Text(l10n.careReminderPermissionDeniedDescription),
+              actions: [
+                TextButton(
+                  onPressed: () => Navigator.of(context).pop(),
+                  child: Text(l10n.careReminderPermissionDeniedAction),
+                ),
+                FilledButton(
+                  onPressed: () async {
+                    FocusManager.instance.primaryFocus?.unfocus();
+                    Navigator.of(context).pop();
+                    await ref
+                        .read(careReminderNotificationSchedulerProvider)
+                        .openWeakReminderPermissionSettings();
+                  },
+                  child: Text(l10n.careReminderPermissionSettingsAction),
+                ),
+              ],
+            );
+          },
+        );
       }
     } finally {
       if (mounted) {

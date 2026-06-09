@@ -230,6 +230,30 @@ abstract class AppLocalizations {
   /// **'提醒已保存'**
   String get careReminderSaveSuccess;
 
+  /// No description provided for @careReminderPermissionDeniedTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'开启通知权限'**
+  String get careReminderPermissionDeniedTitle;
+
+  /// No description provided for @careReminderPermissionDeniedDescription.
+  ///
+  /// In zh, this message translates to:
+  /// **'需要允许通知后，提醒才能在到点时通知你。请为宠记开启通知权限后，再重新保存提醒。'**
+  String get careReminderPermissionDeniedDescription;
+
+  /// No description provided for @careReminderPermissionDeniedAction.
+  ///
+  /// In zh, this message translates to:
+  /// **'知道了'**
+  String get careReminderPermissionDeniedAction;
+
+  /// No description provided for @careReminderPermissionSettingsAction.
+  ///
+  /// In zh, this message translates to:
+  /// **'去开启'**
+  String get careReminderPermissionSettingsAction;
+
   /// No description provided for @careReminderPetRequired.
   ///
   /// In zh, this message translates to:

@@ -2,6 +2,10 @@ import '../../domain/entities/care_reminder.dart';
 import '../../domain/repositories/care_reminder_repository.dart';
 import '../../domain/services/care_reminder_notification_scheduler.dart';
 
+class CareReminderPermissionDeniedException implements Exception {
+  const CareReminderPermissionDeniedException();
+}
+
 class AddCareReminderInput {
   const AddCareReminderInput({
     required this.petId,
@@ -44,10 +48,18 @@ class AddCareReminderUseCase {
       isDone: false,
     );
 
-    await _repository.addReminder(reminder);
-
     if (reminder.reminderStrength == 'weak') {
+      final hasPermission = await _notificationScheduler
+          .requestWeakReminderPermission();
+      if (!hasPermission) {
+        throw const CareReminderPermissionDeniedException();
+      }
+
+      await _repository.addReminder(reminder);
       await _notificationScheduler.scheduleWeakReminder(reminder);
+      return;
     }
+
+    await _repository.addReminder(reminder);
   }
 }

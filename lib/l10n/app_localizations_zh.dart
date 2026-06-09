@@ -77,6 +77,19 @@ class AppLocalizationsZh extends AppLocalizations {
   String get careReminderSaveSuccess => '提醒已保存';
 
   @override
+  String get careReminderPermissionDeniedTitle => '开启通知权限';
+
+  @override
+  String get careReminderPermissionDeniedDescription =>
+      '需要允许通知后，提醒才能在到点时通知你。请为宠记开启通知权限后，再重新保存提醒。';
+
+  @override
+  String get careReminderPermissionDeniedAction => '知道了';
+
+  @override
+  String get careReminderPermissionSettingsAction => '去开启';
+
+  @override
   String get careReminderPetRequired => '请先选择宠物';
 
   @override
