@@ -1,0 +1,104 @@
+{
+  "@@locale": "zh",
+  "appTitle": "宠记",
+  "addPetTooltip": "添加宠物",
+  "todayCareTitle": "今天的照护",
+  "todayCareDescription": "记录喂食、驱虫、洗澡、疫苗和体重变化。",
+  "loadFailed": "加载失败：{error}",
+  "@loadFailed": {
+    "placeholders": {
+      "error": {}
+    }
+  },
+  "quickRecord": "记一笔",
+  "addPetTitle": "添加宠物",
+  "stepProgress": "第 {current} 步 / {total}",
+  "@stepProgress": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "avatarStepLabel": "头像",
+  "nameStepLabel": "名称",
+  "kindStepLabel": "种类",
+  "ageStepLabel": "年龄",
+  "reminderStepLabel": "提醒",
+  "back": "上一步",
+  "next": "下一步",
+  "save": "保存",
+  "petNameStepTitle": "它叫什么名字？",
+  "petNameStepSubtitle": "名字会显示在首页宠物卡片上。",
+  "petNameLabel": "宠物名称",
+  "petNameHint": "例如：奶盖",
+  "petKindStepTitle": "它是什么类型？",
+  "petKindStepSubtitle": "先选择猫、狗或其他宠物，再选择具体品种或类型。",
+  "petKindLabel": "宠物种类",
+  "petSpeciesTitle": "宠物类型",
+  "petBreedTitle": "品种或类型",
+  "catSpecies": "猫",
+  "dogSpecies": "狗",
+  "otherSpecies": "其他",
+  "selectSpeciesSemantics": "选择{label}类型",
+  "@selectSpeciesSemantics": {
+    "placeholders": {
+      "label": {}
+    }
+  },
+  "breedBritishShorthair": "英短",
+  "breedAmericanShorthair": "美短",
+  "breedRagdoll": "布偶",
+  "breedOrangeCat": "橘猫",
+  "breedSiamese": "暹罗",
+  "breedOtherCat": "其他猫",
+  "breedCorgi": "柯基",
+  "breedGoldenRetriever": "金毛",
+  "breedPoodle": "泰迪",
+  "breedShibaInu": "柴犬",
+  "breedBorderCollie": "边牧",
+  "breedOtherDog": "其他狗",
+  "breedHamster": "仓鼠",
+  "breedRabbit": "兔子",
+  "breedBird": "鸟",
+  "breedTurtle": "龟",
+  "breedFish": "鱼",
+  "breedOtherPet": "其他宠物",
+  "petAgeStepTitle": "它多大了？",
+  "petAgeStepSubtitle": "用自然语言记录即可，后续可以再精细化。",
+  "petAgeLabel": "年龄",
+  "petAgeHint": "例如：2 岁 4 个月",
+  "nextCareStepTitle": "下一次要照护什么？",
+  "nextCareStepSubtitle": "先记录最近一项，之后可以继续补充。",
+  "nextCareLabel": "下一项照护提醒",
+  "nextCareHint": "例如：今晚 20:00 驱虫提醒",
+  "petNameRequired": "请填写宠物名称",
+  "petKindRequired": "请填写宠物种类",
+  "petAgeRequired": "请填写宠物年龄",
+  "nextCareRequired": "请填写下一项照护提醒",
+  "avatarPickFailed": "头像上传失败，请稍后再试",
+  "avatarStepTitle": "先选一个头像",
+  "avatarStepSubtitle": "可以从相册上传，也可以先用默认头像继续。",
+  "presetAvatarTitle": "预设头像",
+  "uploadAvatar": "上传宠物头像",
+  "avatarSelected": "已选择头像",
+  "uploadAvatarDescription": "支持从相册选择照片。",
+  "defaultAvatarDescription": "不上传时会自动使用默认头像。",
+  "avatarSelectedDescription": "保存后会显示在首页卡片。",
+  "upload": "上传",
+  "change": "更换",
+  "defaultAvatar": "默认",
+  "catAvatar": "猫咪",
+  "dogAvatar": "狗狗",
+  "birdAvatar": "小鸟",
+  "otherAvatar": "其他",
+  "selectAvatarSemantics": "选择{label}头像",
+  "@selectAvatarSemantics": {
+    "placeholders": {
+      "label": {}
+    }
+  }
+}

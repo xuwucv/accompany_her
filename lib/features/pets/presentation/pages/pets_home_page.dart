@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../../../l10n/app_localizations.dart';
+import '../../../../routing/route_paths.dart';
 import '../../../../theme/app_spacing.dart';
 import '../providers/pets_providers.dart';
 import '../widgets/pet_card.dart';
@@ -10,15 +13,16 @@ class PetsHomePage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
     final pets = ref.watch(petsProvider);
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('宠记'),
+        title: Text(l10n.appTitle),
         actions: [
           IconButton(
-            tooltip: '添加宠物',
-            onPressed: () {},
+            tooltip: l10n.addPetTooltip,
+            onPressed: () => context.push(RoutePaths.addPet),
             icon: const Icon(Icons.add),
           ),
         ],
@@ -28,10 +32,13 @@ class PetsHomePage extends ConsumerWidget {
           data: (items) => ListView(
             padding: const EdgeInsets.all(AppSpacing.md),
             children: [
-              Text('今天的照护', style: Theme.of(context).textTheme.headlineSmall),
+              Text(
+                l10n.todayCareTitle,
+                style: Theme.of(context).textTheme.headlineSmall,
+              ),
               const SizedBox(height: AppSpacing.sm),
               Text(
-                '记录喂食、驱虫、洗澡、疫苗和体重变化。',
+                l10n.todayCareDescription,
                 style: Theme.of(context).textTheme.bodyMedium,
               ),
               const SizedBox(height: AppSpacing.lg),
@@ -41,14 +48,15 @@ class PetsHomePage extends ConsumerWidget {
               ],
             ],
           ),
-          error: (error, stackTrace) => Center(child: Text('加载失败：$error')),
+          error: (error, stackTrace) =>
+              Center(child: Text(l10n.loadFailed(error.toString()))),
           loading: () => const Center(child: CircularProgressIndicator()),
         ),
       ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () {},
         icon: const Icon(Icons.edit_note),
-        label: const Text('记一笔'),
+        label: Text(l10n.quickRecord),
       ),
     );
   }

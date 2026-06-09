@@ -6,9 +6,27 @@ extension PetDtoMapper on PetDto {
     return Pet(
       id: id,
       name: name,
+      speciesKey: speciesKey,
       kind: kind,
       ageLabel: ageLabel,
       nextCareLabel: nextCareLabel,
+      avatarKey: avatarKey,
+      avatarBytes: avatarBytes,
+    );
+  }
+}
+
+extension PetEntityMapper on Pet {
+  PetDto toDto({required String id}) {
+    return PetDto(
+      id: id,
+      name: name,
+      speciesKey: speciesKey,
+      kind: kind,
+      ageLabel: ageLabel,
+      nextCareLabel: nextCareLabel,
+      avatarKey: avatarKey,
+      avatarBytes: avatarBytes,
     );
   }
 }

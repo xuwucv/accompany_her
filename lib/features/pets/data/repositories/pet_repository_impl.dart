@@ -13,4 +13,9 @@ class PetRepositoryImpl implements PetRepository {
     final pets = await _datasource.fetchPets();
     return pets.map((pet) => pet.toEntity()).toList(growable: false);
   }
+
+  @override
+  Future<void> addPet(Pet pet) {
+    return _datasource.addPet(pet.toDto(id: pet.id));
+  }
 }

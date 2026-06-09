@@ -1,0 +1,104 @@
+{
+  "@@locale": "en",
+  "appTitle": "Chongji",
+  "addPetTooltip": "Add pet",
+  "todayCareTitle": "Today's care",
+  "todayCareDescription": "Track feeding, deworming, baths, vaccines, and weight changes.",
+  "loadFailed": "Failed to load: {error}",
+  "@loadFailed": {
+    "placeholders": {
+      "error": {}
+    }
+  },
+  "quickRecord": "Log care",
+  "addPetTitle": "Add pet",
+  "stepProgress": "Step {current} / {total}",
+  "@stepProgress": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "avatarStepLabel": "Avatar",
+  "nameStepLabel": "Name",
+  "kindStepLabel": "Type",
+  "ageStepLabel": "Age",
+  "reminderStepLabel": "Reminder",
+  "back": "Back",
+  "next": "Next",
+  "save": "Save",
+  "petNameStepTitle": "What is their name?",
+  "petNameStepSubtitle": "The name will appear on the home pet card.",
+  "petNameLabel": "Pet name",
+  "petNameHint": "Example: Nugget",
+  "petKindStepTitle": "What type are they?",
+  "petKindStepSubtitle": "Choose cat, dog, or another pet type, then select a breed or type.",
+  "petKindLabel": "Pet type",
+  "petSpeciesTitle": "Pet type",
+  "petBreedTitle": "Breed or type",
+  "catSpecies": "Cat",
+  "dogSpecies": "Dog",
+  "otherSpecies": "Other",
+  "selectSpeciesSemantics": "Select {label} type",
+  "@selectSpeciesSemantics": {
+    "placeholders": {
+      "label": {}
+    }
+  },
+  "breedBritishShorthair": "British Shorthair",
+  "breedAmericanShorthair": "American Shorthair",
+  "breedRagdoll": "Ragdoll",
+  "breedOrangeCat": "Orange Cat",
+  "breedSiamese": "Siamese",
+  "breedOtherCat": "Other Cat",
+  "breedCorgi": "Corgi",
+  "breedGoldenRetriever": "Golden Retriever",
+  "breedPoodle": "Poodle",
+  "breedShibaInu": "Shiba Inu",
+  "breedBorderCollie": "Border Collie",
+  "breedOtherDog": "Other Dog",
+  "breedHamster": "Hamster",
+  "breedRabbit": "Rabbit",
+  "breedBird": "Bird",
+  "breedTurtle": "Turtle",
+  "breedFish": "Fish",
+  "breedOtherPet": "Other Pet",
+  "petAgeStepTitle": "How old are they?",
+  "petAgeStepSubtitle": "Natural language is fine. You can refine it later.",
+  "petAgeLabel": "Age",
+  "petAgeHint": "Example: 2 years 4 months",
+  "nextCareStepTitle": "What care is next?",
+  "nextCareStepSubtitle": "Start with the nearest item. You can add more later.",
+  "nextCareLabel": "Next care reminder",
+  "nextCareHint": "Example: Deworming at 8:00 PM",
+  "petNameRequired": "Please enter the pet name",
+  "petKindRequired": "Please enter the pet type",
+  "petAgeRequired": "Please enter the pet age",
+  "nextCareRequired": "Please enter the next care reminder",
+  "avatarPickFailed": "Avatar upload failed. Please try again later.",
+  "avatarStepTitle": "Choose an avatar first",
+  "avatarStepSubtitle": "Upload from your gallery or continue with the default avatar.",
+  "presetAvatarTitle": "Preset avatars",
+  "uploadAvatar": "Upload pet avatar",
+  "avatarSelected": "Avatar selected",
+  "uploadAvatarDescription": "Choose a photo from your gallery.",
+  "defaultAvatarDescription": "If you skip upload, the default avatar will be used.",
+  "avatarSelectedDescription": "It will appear on the home card after saving.",
+  "upload": "Upload",
+  "change": "Change",
+  "defaultAvatar": "Default",
+  "catAvatar": "Cat",
+  "dogAvatar": "Dog",
+  "birdAvatar": "Bird",
+  "otherAvatar": "Other",
+  "selectAvatarSemantics": "Select {label} avatar",
+  "@selectAvatarSemantics": {
+    "placeholders": {
+      "label": {}
+    }
+  }
+}
