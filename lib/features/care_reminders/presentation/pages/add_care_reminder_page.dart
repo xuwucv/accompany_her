@@ -49,13 +49,25 @@ class _AddCareReminderPageState extends ConsumerState<AddCareReminderPage> {
   @override
   void initState() {
     super.initState();
+    _resetForm(widget.initialReminder);
+  }
+
+  @override
+  void didUpdateWidget(covariant AddCareReminderPage oldWidget) {
+    super.didUpdateWidget(oldWidget);
+
+    if (oldWidget.initialReminder?.id != widget.initialReminder?.id) {
+      _resetForm(widget.initialReminder);
+    }
+  }
+
+  void _resetForm(CareReminder? initialReminder) {
     final now = DateTime.now();
-    final initialReminder = widget.initialReminder;
     final initialDateTime = initialReminder?.scheduledAt ?? now;
     _petId = initialReminder?.petId;
-    _typeKey = initialReminder?.typeKey ?? _typeKey;
-    _reminderStrength = initialReminder?.reminderStrength ?? _reminderStrength;
-    _recurrenceRule = initialReminder?.recurrenceRule ?? _recurrenceRule;
+    _typeKey = initialReminder?.typeKey ?? 'medicine';
+    _reminderStrength = initialReminder?.reminderStrength ?? 'weak';
+    _recurrenceRule = initialReminder?.recurrenceRule ?? 'once';
     _contentController.text = initialReminder?.title ?? '';
     _noteController.text = initialReminder?.note ?? '';
     _didApplyDefaultContent = initialReminder != null;
@@ -69,6 +81,8 @@ class _AddCareReminderPageState extends ConsumerState<AddCareReminderPage> {
     _selectedYearMonth = initialDateTime.month;
     _selectedYearDay = initialDateTime.day;
     _scheduledTime = TimeOfDay.fromDateTime(initialDateTime);
+    _formKey.currentState?.reset();
+    _petListenable.value = _petId;
   }
 
   @override
