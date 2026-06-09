@@ -414,6 +414,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get change => 'Change';
 
   @override
+  String get cropAvatarTitle => 'Crop avatar';
+
+  @override
+  String get cropDone => 'Done';
+
+  @override
+  String get cropCancel => 'Cancel';
+
+  @override
   String get defaultAvatar => 'Default';
 
   @override

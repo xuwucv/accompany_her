@@ -405,6 +405,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get change => '更换';
 
   @override
+  String get cropAvatarTitle => '裁剪头像';
+
+  @override
+  String get cropDone => '完成';
+
+  @override
+  String get cropCancel => '取消';
+
+  @override
   String get defaultAvatar => '默认';
 
   @override

@@ -866,6 +866,24 @@ abstract class AppLocalizations {
   /// **'更换'**
   String get change;
 
+  /// No description provided for @cropAvatarTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'裁剪头像'**
+  String get cropAvatarTitle;
+
+  /// No description provided for @cropDone.
+  ///
+  /// In zh, this message translates to:
+  /// **'完成'**
+  String get cropDone;
+
+  /// No description provided for @cropCancel.
+  ///
+  /// In zh, this message translates to:
+  /// **'取消'**
+  String get cropCancel;
+
   /// No description provided for @defaultAvatar.
   ///
   /// In zh, this message translates to:

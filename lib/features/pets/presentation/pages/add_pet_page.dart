@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../../../../l10n/app_localizations.dart';
@@ -339,6 +340,10 @@ class _AddPetPageState extends ConsumerState<AddPetPage> {
   }
 
   Future<void> _pickAvatarImage() async {
+    final l10n = AppLocalizations.of(context);
+    final cropperContext = context;
+    final colorScheme = Theme.of(context).colorScheme;
+
     setState(() {
       _isPickingImage = true;
       _errorText = null;
@@ -355,7 +360,52 @@ class _AddPetPageState extends ConsumerState<AddPetPage> {
         return;
       }
 
-      final bytes = await image.readAsBytes();
+      if (!mounted || !cropperContext.mounted) {
+        return;
+      }
+
+      final croppedImage = await ImageCropper().cropImage(
+        sourcePath: image.path,
+        maxWidth: 512,
+        maxHeight: 512,
+        compressQuality: 90,
+        aspectRatio: const CropAspectRatio(ratioX: 1, ratioY: 1),
+        uiSettings: [
+          AndroidUiSettings(
+            toolbarTitle: l10n.cropAvatarTitle,
+            toolbarColor: colorScheme.primary,
+            toolbarWidgetColor: colorScheme.onPrimary,
+            backgroundColor: colorScheme.surface,
+            activeControlsWidgetColor: colorScheme.primary,
+            cropFrameColor: colorScheme.primary,
+            cropGridColor: colorScheme.primary.withValues(alpha: 0.45),
+            statusBarLight: false,
+            navBarLight: true,
+            lockAspectRatio: true,
+            initAspectRatio: CropAspectRatioPreset.square,
+            aspectRatioPresets: const [CropAspectRatioPreset.square],
+          ),
+          IOSUiSettings(
+            title: l10n.cropAvatarTitle,
+            doneButtonTitle: l10n.cropDone,
+            cancelButtonTitle: l10n.cropCancel,
+            aspectRatioLockEnabled: true,
+            resetAspectRatioEnabled: false,
+            aspectRatioPickerButtonHidden: true,
+            aspectRatioPresets: const [CropAspectRatioPreset.square],
+          ),
+          WebUiSettings(
+            context: cropperContext,
+            size: const CropperSize(width: 420, height: 420),
+          ),
+        ],
+      );
+
+      if (croppedImage == null) {
+        return;
+      }
+
+      final bytes = await croppedImage.readAsBytes();
 
       if (!mounted) {
         return;
@@ -547,11 +597,11 @@ class _AvatarUploadPreview extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Container(
-                  width: 64,
-                  height: 64,
+                  width: 76,
+                  height: 76,
                   decoration: BoxDecoration(
                     color: colorScheme.primary.withValues(alpha: 0.10),
-                    shape: BoxShape.circle,
+                    borderRadius: BorderRadius.circular(AppRadius.lg),
                   ),
                   clipBehavior: Clip.antiAlias,
                   child: AnimatedSwitcher(
@@ -598,7 +648,11 @@ class _AvatarUploadPreview extends StatelessWidget {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(Icons.cruelty_free, size: 78, color: colorScheme.primary),
+                FaIcon(
+                  FontAwesomeIcons.paw,
+                  size: 72,
+                  color: colorScheme.primary,
+                ),
                 const SizedBox(height: AppSpacing.md),
                 Text(
                   l10n.useDefaultAvatar,
