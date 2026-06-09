@@ -43,6 +43,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get careReminderTitle => 'Add reminder';
 
   @override
+  String get editCareReminderTitle => 'Edit reminder';
+
+  @override
   String get careReminderPetLabel => 'Choose pet';
 
   @override
@@ -152,6 +155,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get careReminderSaveSuccess => 'Reminder saved';
+
+  @override
+  String get deleteCareReminderTitle => 'Delete reminder';
+
+  @override
+  String get deleteCareReminderDescription =>
+      'This reminder will no longer fire after deletion.';
 
   @override
   String get careReminderPermissionDeniedTitle => 'Enable reminder permissions';
@@ -362,6 +372,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get back => 'Back';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get edit => 'Edit';
+
+  @override
+  String get delete => 'Delete';
 
   @override
   String get next => 'Next';

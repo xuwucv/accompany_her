@@ -14,10 +14,13 @@ import '../../../../theme/app_spacing.dart';
 import '../../../pets/domain/entities/pet.dart';
 import '../../../pets/presentation/providers/pets_providers.dart';
 import '../../application/use_cases/add_care_reminder_use_case.dart';
+import '../../domain/entities/care_reminder.dart';
 import '../providers/care_reminders_providers.dart';
 
 class AddCareReminderPage extends ConsumerStatefulWidget {
-  const AddCareReminderPage({super.key});
+  const AddCareReminderPage({this.initialReminder, super.key});
+
+  final CareReminder? initialReminder;
 
   @override
   ConsumerState<AddCareReminderPage> createState() =>
@@ -47,12 +50,25 @@ class _AddCareReminderPageState extends ConsumerState<AddCareReminderPage> {
   void initState() {
     super.initState();
     final now = DateTime.now();
-    _scheduledDate = DateTime(now.year, now.month, now.day);
-    _selectedWeekday = now.weekday;
-    _selectedMonthDay = now.day;
-    _selectedYearMonth = now.month;
-    _selectedYearDay = now.day;
-    _scheduledTime = TimeOfDay.fromDateTime(now);
+    final initialReminder = widget.initialReminder;
+    final initialDateTime = initialReminder?.scheduledAt ?? now;
+    _petId = initialReminder?.petId;
+    _typeKey = initialReminder?.typeKey ?? _typeKey;
+    _reminderStrength = initialReminder?.reminderStrength ?? _reminderStrength;
+    _recurrenceRule = initialReminder?.recurrenceRule ?? _recurrenceRule;
+    _contentController.text = initialReminder?.title ?? '';
+    _noteController.text = initialReminder?.note ?? '';
+    _didApplyDefaultContent = initialReminder != null;
+    _scheduledDate = DateTime(
+      initialDateTime.year,
+      initialDateTime.month,
+      initialDateTime.day,
+    );
+    _selectedWeekday = initialDateTime.weekday;
+    _selectedMonthDay = initialDateTime.day;
+    _selectedYearMonth = initialDateTime.month;
+    _selectedYearDay = initialDateTime.day;
+    _scheduledTime = TimeOfDay.fromDateTime(initialDateTime);
   }
 
   @override
@@ -71,7 +87,13 @@ class _AddCareReminderPageState extends ConsumerState<AddCareReminderPage> {
     _applyDefaultContent(l10n);
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.careReminderTitle)),
+      appBar: AppBar(
+        title: Text(
+          widget.initialReminder == null
+              ? l10n.careReminderTitle
+              : l10n.editCareReminderTitle,
+        ),
+      ),
       body: SafeArea(
         child: pets.when(
           data: (items) {
@@ -81,7 +103,9 @@ class _AddCareReminderPageState extends ConsumerState<AddCareReminderPage> {
               );
             }
 
-            _petId ??= items.first.id;
+            if (_petId == null || !items.any((pet) => pet.id == _petId)) {
+              _petId = items.first.id;
+            }
             _petListenable.value ??= _petId;
 
             return GestureDetector(
@@ -317,6 +341,11 @@ class _AddCareReminderPageState extends ConsumerState<AddCareReminderPage> {
                     ),
                     const SizedBox(height: AppSpacing.xl),
                     FilledButton.icon(
+                      key: ValueKey(
+                        widget.initialReminder == null
+                            ? 'add-care-reminder-save-button'
+                            : 'edit-care-reminder-save-button',
+                      ),
                       onPressed: _isSaving ? null : () => _submit(items),
                       icon: _isSaving
                           ? const SizedBox.square(
@@ -434,22 +463,44 @@ class _AddCareReminderPageState extends ConsumerState<AddCareReminderPage> {
     setState(() => _isSaving = true);
 
     try {
-      await ref
-          .read(addCareReminderUseCaseProvider)
-          .call(
-            AddCareReminderInput(
-              petId: selectedPet.id,
-              petName: selectedPet.name,
-              typeKey: type.key,
-              typeLabel: type.label,
-              title: _contentController.text.trim(),
-              note: _noteController.text.trim(),
-              scheduledAt: scheduledAt,
-              reminderStrength: _reminderStrength,
-              recurrenceRule: _recurrenceRule,
-            ),
-          );
+      final initialReminder = widget.initialReminder;
+      if (initialReminder == null) {
+        await ref
+            .read(addCareReminderUseCaseProvider)
+            .call(
+              AddCareReminderInput(
+                petId: selectedPet.id,
+                petName: selectedPet.name,
+                typeKey: type.key,
+                typeLabel: type.label,
+                title: _contentController.text.trim(),
+                note: _noteController.text.trim(),
+                scheduledAt: scheduledAt,
+                reminderStrength: _reminderStrength,
+                recurrenceRule: _recurrenceRule,
+              ),
+            );
+      } else {
+        await ref
+            .read(updateCareReminderUseCaseProvider)
+            .call(
+              CareReminder(
+                id: initialReminder.id,
+                petId: selectedPet.id,
+                petName: selectedPet.name,
+                typeKey: type.key,
+                typeLabel: type.label,
+                title: _contentController.text.trim(),
+                note: _noteController.text.trim(),
+                scheduledAt: scheduledAt,
+                reminderStrength: _reminderStrength,
+                recurrenceRule: _recurrenceRule,
+                isDone: initialReminder.isDone,
+              ),
+            );
+      }
       ref.invalidate(careRemindersProvider);
+      ref.invalidate(remindedCareRemindersProvider);
 
       if (mounted) {
         AppToast.success(context, l10n.careReminderSaveSuccess);

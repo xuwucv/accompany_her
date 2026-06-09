@@ -158,4 +158,79 @@ void main() {
       ReminderPermissionType.autoStart,
     ]);
   });
+
+  testWidgets('edits and deletes a pending reminder', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(800, 1000));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+
+    final database = createTestDatabase();
+    final notificationScheduler = RecordingCareReminderNotificationScheduler();
+
+    await tester.pumpChongjiApp(
+      database: database,
+      notificationScheduler: notificationScheduler,
+    );
+    await tester.pumpAndSettle();
+    await tester.addPet();
+
+    await tester.tap(find.widgetWithText(FloatingActionButton, 'Add reminder'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(EditableText).first, 'Give 1 tablet');
+    await tester.drag(find.byType(Scrollable).last, const Offset(0, -120));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Daily'));
+    final saveButton = find.widgetWithText(FilledButton, 'Save');
+    await tester.scrollUntilVisible(
+      saveButton,
+      200,
+      scrollable: find.byType(Scrollable).last,
+    );
+    await tester.drag(find.byType(Scrollable).last, const Offset(0, -80));
+    await tester.pumpAndSettle();
+    await tester.tap(saveButton);
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byIcon(Icons.more_vert).first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Edit'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Edit reminder'), findsOneWidget);
+    await tester.enterText(find.byType(EditableText).first, 'Give 2 tablets');
+    tester.testTextInput.hide();
+    await tester.pumpAndSettle();
+    final editSaveButton = find.byKey(
+      const ValueKey('edit-care-reminder-save-button'),
+    );
+    for (
+      var index = 0;
+      index < 5 && editSaveButton.evaluate().isEmpty;
+      index++
+    ) {
+      await tester.drag(find.byType(Scrollable).last, const Offset(0, -180));
+      await tester.pumpAndSettle();
+    }
+    await tester.drag(find.byType(Scrollable).last, const Offset(0, -120));
+    await tester.pumpAndSettle();
+    await tester.tap(editSaveButton);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Give 2 tablets'), findsOneWidget);
+    expect(notificationScheduler.scheduledReminders, hasLength(2));
+    expect(
+      notificationScheduler.scheduledReminders.last.title,
+      'Give 2 tablets',
+    );
+
+    final reminderId = notificationScheduler.scheduledReminders.last.id;
+    await tester.tap(find.byIcon(Icons.more_vert).first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Delete'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilledButton, 'Delete'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Give 2 tablets'), findsNothing);
+    expect(notificationScheduler.cancelledReminderIds, contains(reminderId));
+  });
 }

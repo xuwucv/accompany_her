@@ -9,7 +9,7 @@ class CareReminderRepositoryImpl implements CareReminderRepository {
   final LocalCareReminderDatasource _datasource;
 
   @override
-  Future<List<CareReminder>> watchPendingReminders() async {
+  Future<List<CareReminder>> fetchPendingReminders() async {
     final reminders = await _datasource.fetchPendingReminders();
     return reminders
         .map((reminder) => reminder.toEntity())
@@ -17,7 +17,7 @@ class CareReminderRepositoryImpl implements CareReminderRepository {
   }
 
   @override
-  Future<List<CareReminder>> watchRemindedReminders() async {
+  Future<List<CareReminder>> fetchRemindedReminders() async {
     final reminders = await _datasource.fetchRemindedReminders();
     return reminders
         .map((reminder) => reminder.toEntity())
@@ -27,5 +27,15 @@ class CareReminderRepositoryImpl implements CareReminderRepository {
   @override
   Future<void> addReminder(CareReminder reminder) {
     return _datasource.addReminder(reminder.toDto(id: reminder.id));
+  }
+
+  @override
+  Future<void> updateReminder(CareReminder reminder) {
+    return _datasource.updateReminder(reminder.toDto(id: reminder.id));
+  }
+
+  @override
+  Future<void> deleteReminder(String reminderId) {
+    return _datasource.deleteReminder(reminderId);
   }
 }

@@ -158,6 +158,12 @@ abstract class AppLocalizations {
   /// **'添加提醒'**
   String get careReminderTitle;
 
+  /// No description provided for @editCareReminderTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'编辑提醒'**
+  String get editCareReminderTitle;
+
   /// No description provided for @careReminderPetLabel.
   ///
   /// In zh, this message translates to:
@@ -379,6 +385,18 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'提醒已保存'**
   String get careReminderSaveSuccess;
+
+  /// No description provided for @deleteCareReminderTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'删除提醒'**
+  String get deleteCareReminderTitle;
+
+  /// No description provided for @deleteCareReminderDescription.
+  ///
+  /// In zh, this message translates to:
+  /// **'删除后不会再触发这个提醒。'**
+  String get deleteCareReminderDescription;
 
   /// No description provided for @careReminderPermissionDeniedTitle.
   ///
@@ -751,6 +769,24 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'上一步'**
   String get back;
+
+  /// No description provided for @cancel.
+  ///
+  /// In zh, this message translates to:
+  /// **'取消'**
+  String get cancel;
+
+  /// No description provided for @edit.
+  ///
+  /// In zh, this message translates to:
+  /// **'编辑'**
+  String get edit;
+
+  /// No description provided for @delete.
+  ///
+  /// In zh, this message translates to:
+  /// **'删除'**
+  String get delete;
 
   /// No description provided for @next.
   ///

@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../features/care_reminders/presentation/pages/add_care_reminder_page.dart';
+import '../features/care_reminders/domain/entities/care_reminder.dart';
 import '../features/care_records/presentation/pages/add_care_record_page.dart';
 import '../features/pets/presentation/pages/pets_home_page.dart';
 import '../features/pets/presentation/pages/add_pet_page.dart';
@@ -26,6 +27,14 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: RoutePaths.addCareReminder,
         builder: (context, state) => const AddCareReminderPage(),
+      ),
+      GoRoute(
+        path: RoutePaths.editCareReminder,
+        builder: (context, state) {
+          return AddCareReminderPage(
+            initialReminder: state.extra as CareReminder?,
+          );
+        },
       ),
     ],
   );

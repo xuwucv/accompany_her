@@ -43,20 +43,36 @@ class LocalCareReminderDatasource {
         ? 'care-reminder-${DateTime.now().microsecondsSinceEpoch}'
         : reminder.id;
 
-    return _careReminderDao.addCareReminder(
-      CareRemindersCompanion.insert(
-        id: nextId,
-        petId: reminder.petId,
-        petName: reminder.petName,
-        typeKey: reminder.typeKey,
-        typeLabel: reminder.typeLabel,
-        title: reminder.title,
-        note: reminder.note,
-        scheduledAt: reminder.scheduledAt,
-        reminderStrength: Value(reminder.reminderStrength),
-        recurrenceRule: Value(reminder.recurrenceRule),
-        isDone: Value(reminder.isDone),
-      ),
+    return _careReminderDao.addCareReminder(_toCompanion(reminder, id: nextId));
+  }
+
+  Future<void> updateReminder(CareReminderDto reminder) {
+    return _careReminderDao.updateCareReminder(
+      reminder.id,
+      _toCompanion(reminder, id: reminder.id),
+    );
+  }
+
+  Future<void> deleteReminder(String reminderId) {
+    return _careReminderDao.deleteCareReminder(reminderId);
+  }
+
+  CareRemindersCompanion _toCompanion(
+    CareReminderDto reminder, {
+    required String id,
+  }) {
+    return CareRemindersCompanion.insert(
+      id: id,
+      petId: reminder.petId,
+      petName: reminder.petName,
+      typeKey: reminder.typeKey,
+      typeLabel: reminder.typeLabel,
+      title: reminder.title,
+      note: reminder.note,
+      scheduledAt: reminder.scheduledAt,
+      reminderStrength: Value(reminder.reminderStrength),
+      recurrenceRule: Value(reminder.recurrenceRule),
+      isDone: Value(reminder.isDone),
     );
   }
 }

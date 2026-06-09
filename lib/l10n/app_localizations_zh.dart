@@ -41,6 +41,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get careReminderTitle => '添加提醒';
 
   @override
+  String get editCareReminderTitle => '编辑提醒';
+
+  @override
   String get careReminderPetLabel => '选择宠物';
 
   @override
@@ -150,6 +153,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get careReminderSaveSuccess => '提醒已保存';
+
+  @override
+  String get deleteCareReminderTitle => '删除提醒';
+
+  @override
+  String get deleteCareReminderDescription => '删除后不会再触发这个提醒。';
 
   @override
   String get careReminderPermissionDeniedTitle => '开启提醒权限';
@@ -351,6 +360,15 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get back => '上一步';
+
+  @override
+  String get cancel => '取消';
+
+  @override
+  String get edit => '编辑';
+
+  @override
+  String get delete => '删除';
 
   @override
   String get next => '下一步';

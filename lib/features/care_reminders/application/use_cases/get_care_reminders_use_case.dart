@@ -7,10 +7,10 @@ class GetCareRemindersUseCase {
   final CareReminderRepository _repository;
 
   Future<List<CareReminder>> call() {
-    return _repository.watchPendingReminders();
+    return _repository.fetchPendingReminders();
   }
 
   Future<List<CareReminder>> reminded() {
-    return _repository.watchRemindedReminders();
+    return _repository.fetchRemindedReminders();
   }
 }

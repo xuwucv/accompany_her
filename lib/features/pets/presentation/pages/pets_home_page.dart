@@ -85,7 +85,15 @@ class PetsHomePage extends ConsumerWidget {
                   return Column(
                     children: [
                       for (final reminder in reminders.take(5)) ...[
-                        CareReminderCard(reminder: reminder),
+                        CareReminderCard(
+                          reminder: reminder,
+                          onEdit: () => context.push(
+                            RoutePaths.editCareReminder,
+                            extra: reminder,
+                          ),
+                          onDelete: () =>
+                              _confirmDeleteReminder(context, ref, reminder.id),
+                        ),
                         const SizedBox(height: AppSpacing.sm),
                       ],
                     ],
@@ -141,6 +149,41 @@ class PetsHomePage extends ConsumerWidget {
         label: Text(l10n.addReminder),
       ),
     );
+  }
+
+  Future<void> _confirmDeleteReminder(
+    BuildContext context,
+    WidgetRef ref,
+    String reminderId,
+  ) async {
+    final l10n = AppLocalizations.of(context);
+    final shouldDelete = await showDialog<bool>(
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          title: Text(l10n.deleteCareReminderTitle),
+          content: Text(l10n.deleteCareReminderDescription),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(context).pop(false),
+              child: Text(l10n.cancel),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.of(context).pop(true),
+              child: Text(l10n.delete),
+            ),
+          ],
+        );
+      },
+    );
+
+    if (shouldDelete != true) {
+      return;
+    }
+
+    await ref.read(deleteCareReminderUseCaseProvider).call(reminderId);
+    ref.invalidate(careRemindersProvider);
+    ref.invalidate(remindedCareRemindersProvider);
   }
 }
 

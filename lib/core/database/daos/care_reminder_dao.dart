@@ -37,6 +37,21 @@ class CareReminderDao extends DatabaseAccessor<AppDatabase>
     return into(careReminders).insert(reminder);
   }
 
+  Future<void> updateCareReminder(
+    String reminderId,
+    CareRemindersCompanion reminder,
+  ) {
+    return (update(careReminders)
+          ..where((currentReminder) => currentReminder.id.equals(reminderId)))
+        .write(reminder);
+  }
+
+  Future<void> deleteCareReminder(String reminderId) {
+    return (delete(
+      careReminders,
+    )..where((reminder) => reminder.id.equals(reminderId))).go();
+  }
+
   DateTime _currentMinute() {
     final now = DateTime.now();
     return DateTime(now.year, now.month, now.day, now.hour, now.minute);

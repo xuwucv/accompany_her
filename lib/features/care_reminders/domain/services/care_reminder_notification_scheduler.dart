@@ -33,4 +33,6 @@ abstract class CareReminderNotificationScheduler {
   Future<void> openBackgroundReminderPermissionSettings();
 
   Future<void> scheduleWeakReminder(CareReminder reminder);
+
+  Future<void> cancelReminder(String reminderId);
 }

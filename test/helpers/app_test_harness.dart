@@ -91,6 +91,9 @@ class NoopCareReminderNotificationScheduler
 
   @override
   Future<void> scheduleWeakReminder(CareReminder reminder) async {}
+
+  @override
+  Future<void> cancelReminder(String reminderId) async {}
 }
 
 class RecordingCareReminderNotificationScheduler
@@ -106,6 +109,7 @@ class RecordingCareReminderNotificationScheduler
   final confirmedPermissions = <ReminderPermissionType>[];
   var openedBackgroundSettingsCount = 0;
   final scheduledReminders = <CareReminder>[];
+  final cancelledReminderIds = <String>[];
 
   @override
   Future<List<ReminderPermissionStatus>> checkWeakReminderPermissions() async {
@@ -143,5 +147,10 @@ class RecordingCareReminderNotificationScheduler
   @override
   Future<void> scheduleWeakReminder(CareReminder reminder) async {
     scheduledReminders.add(reminder);
+  }
+
+  @override
+  Future<void> cancelReminder(String reminderId) async {
+    cancelledReminderIds.add(reminderId);
   }
 }

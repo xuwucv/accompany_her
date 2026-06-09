@@ -6,9 +6,16 @@ import '../../../../theme/app_spacing.dart';
 import '../../domain/entities/care_reminder.dart';
 
 class CareReminderCard extends StatelessWidget {
-  const CareReminderCard({required this.reminder, super.key});
+  const CareReminderCard({
+    required this.reminder,
+    this.onEdit,
+    this.onDelete,
+    super.key,
+  });
 
   final CareReminder reminder;
+  final VoidCallback? onEdit;
+  final VoidCallback? onDelete;
 
   @override
   Widget build(BuildContext context) {
@@ -53,6 +60,8 @@ class CareReminderCard extends StatelessWidget {
                     ),
                     const SizedBox(width: AppSpacing.sm),
                     Icon(_statusIcon(reminder), size: 18, color: color),
+                    if (onEdit != null || onDelete != null)
+                      _ReminderActions(onEdit: onEdit, onDelete: onDelete),
                   ],
                 ),
                 const SizedBox(height: AppSpacing.xs),
@@ -112,6 +121,57 @@ class CareReminderCard extends StatelessWidget {
       'weight' => const Color(0xFF3F6F4F),
       _ => const Color(0xFF8A5A12),
     };
+  }
+}
+
+enum _ReminderAction { edit, delete }
+
+class _ReminderActions extends StatelessWidget {
+  const _ReminderActions({required this.onEdit, required this.onDelete});
+
+  final VoidCallback? onEdit;
+  final VoidCallback? onDelete;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+
+    return PopupMenuButton<_ReminderAction>(
+      padding: EdgeInsets.zero,
+      icon: const Icon(Icons.more_vert),
+      onSelected: (action) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          switch (action) {
+            case _ReminderAction.edit:
+              onEdit?.call();
+            case _ReminderAction.delete:
+              onDelete?.call();
+          }
+        });
+      },
+      itemBuilder: (context) {
+        return [
+          if (onEdit != null)
+            PopupMenuItem(
+              value: _ReminderAction.edit,
+              child: ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: const Icon(Icons.edit),
+                title: Text(l10n.edit),
+              ),
+            ),
+          if (onDelete != null)
+            PopupMenuItem(
+              value: _ReminderAction.delete,
+              child: ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: const Icon(Icons.delete_outline),
+                title: Text(l10n.delete),
+              ),
+            ),
+        ];
+      },
+    );
   }
 }
 

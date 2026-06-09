@@ -327,6 +327,12 @@ class LocalNotificationService implements CareReminderNotificationScheduler {
     );
   }
 
+  @override
+  Future<void> cancelReminder(String reminderId) async {
+    await initialize();
+    await _notifications.cancel(id: _notificationId(reminderId));
+  }
+
   Future<AndroidScheduleMode> _androidScheduleMode() async {
     final androidPlugin = _notifications
         .resolvePlatformSpecificImplementation<
