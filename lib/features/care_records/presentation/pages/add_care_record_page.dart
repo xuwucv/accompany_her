@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../common/forms/app_dropdown_field.dart';
+import '../../../../common/toast/app_toast.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../../routing/route_paths.dart';
 import '../../../../theme/app_radius.dart';
@@ -64,63 +65,18 @@ class _AddCareRecordPageState extends ConsumerState<AddCareRecordPage> {
                 child: ListView(
                   padding: const EdgeInsets.all(AppSpacing.md),
                   children: [
-                    LayoutBuilder(
-                      builder: (context, constraints) {
-                        return DropdownButtonFormField2<String>(
-                          valueListenable: _petListenable,
-                          isExpanded: true,
-                          decoration: InputDecoration(
-                            labelText: l10n.careRecordPetLabel,
-                          ),
-                          buttonStyleData: const FormFieldButtonStyleData(
-                            padding: EdgeInsets.only(right: AppSpacing.sm),
-                          ),
-                          iconStyleData: const IconStyleData(
-                            icon: Icon(Icons.keyboard_arrow_down),
-                          ),
-                          dropdownStyleData: DropdownStyleData(
-                            width: constraints.maxWidth,
-                            maxHeight: 280,
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(AppRadius.md),
-                            ),
-                          ),
-                          menuItemStyleData: const MenuItemStyleData(
-                            padding: EdgeInsets.symmetric(
-                              horizontal: AppSpacing.md,
-                            ),
-                          ),
-                          selectedItemBuilder: (context) {
-                            return [
-                              for (final pet in items)
-                                Align(
-                                  alignment: AlignmentDirectional.centerStart,
-                                  child: Text(
-                                    pet.name,
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                  ),
-                                ),
-                            ];
-                          },
-                          items: [
-                            for (final pet in items)
-                              DropdownItem(
-                                value: pet.id,
-                                child: Text(
-                                  pet.name,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                ),
-                              ),
-                          ],
-                          validator: (value) =>
-                              value == null ? l10n.careRecordPetRequired : null,
-                          onChanged: (value) {
-                            _petListenable.value = value;
-                            setState(() => _petId = value);
-                          },
-                        );
+                    AppDropdownField<String>(
+                      valueListenable: _petListenable,
+                      options: [
+                        for (final pet in items)
+                          AppDropdownOption(value: pet.id, label: pet.name),
+                      ],
+                      labelText: l10n.careRecordPetLabel,
+                      validator: (value) =>
+                          value == null ? l10n.careRecordPetRequired : null,
+                      onChanged: (value) {
+                        _petListenable.value = value;
+                        setState(() => _petId = value);
                       },
                     ),
                     const SizedBox(height: AppSpacing.lg),
@@ -232,9 +188,7 @@ class _AddCareRecordPageState extends ConsumerState<AddCareRecordPage> {
       ref.invalidate(careRecordsProvider);
 
       if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(l10n.careRecordSaveSuccess)));
+        AppToast.success(context, l10n.careRecordSaveSuccess);
         Navigator.of(context).pop();
       }
     } finally {

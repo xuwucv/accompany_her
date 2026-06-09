@@ -152,17 +152,58 @@ class AppLocalizationsZh extends AppLocalizations {
   String get careReminderSaveSuccess => '提醒已保存';
 
   @override
-  String get careReminderPermissionDeniedTitle => '开启通知权限';
+  String get careReminderPermissionDeniedTitle => '开启提醒权限';
 
   @override
-  String get careReminderPermissionDeniedDescription =>
-      '需要允许通知后，提醒才能在到点时通知你。请为宠记开启通知权限后，再重新保存提醒。';
+  String get careReminderPermissionDeniedDescription => '需要先开启以下权限，提醒才能稳定生效。';
 
   @override
   String get careReminderPermissionDeniedAction => '知道了';
 
   @override
   String get careReminderPermissionSettingsAction => '去开启';
+
+  @override
+  String get careReminderPermissionConfirmAction => '我已开启';
+
+  @override
+  String get careReminderPermissionNotification => '通知权限';
+
+  @override
+  String get careReminderPermissionNotificationDescription => '允许宠记在到点时显示提醒通知。';
+
+  @override
+  String get careReminderPermissionExactAlarm => '准时提醒权限';
+
+  @override
+  String get careReminderPermissionExactAlarmDescription =>
+      '允许应用关闭后仍按设定时间触发提醒。';
+
+  @override
+  String get careReminderPermissionBattery => '电池无限制';
+
+  @override
+  String get careReminderPermissionBatteryDescription => '避免系统在后台延迟或拦截提醒。';
+
+  @override
+  String get careReminderPermissionAutoStart => '自启动权限';
+
+  @override
+  String get careReminderPermissionAutoStartDescription =>
+      '打开系统设置后，需要你手动允许宠记自启动；完成后回到这里确认。';
+
+  @override
+  String get careReminderBackgroundPermissionTitle => '保持提醒可靠';
+
+  @override
+  String get careReminderBackgroundPermissionDescription =>
+      '如果希望应用关闭后仍能收到提醒，请在系统设置里允许宠记自启动，或关闭电池优化限制。';
+
+  @override
+  String get careReminderBackgroundPermissionLater => '稍后';
+
+  @override
+  String get careReminderBackgroundPermissionAction => '开启自启动';
 
   @override
   String get careReminderPetRequired => '请先选择宠物';

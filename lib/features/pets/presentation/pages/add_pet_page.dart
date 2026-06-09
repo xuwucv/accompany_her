@@ -3,9 +3,8 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:image_cropper/image_cropper.dart';
-import 'package:image_picker/image_picker.dart';
 
+import '../../../../app/app_providers.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../../theme/app_duration.dart';
 import '../../../../theme/app_radius.dart';
@@ -350,62 +349,19 @@ class _AddPetPageState extends ConsumerState<AddPetPage> {
     });
 
     try {
-      final image = await ImagePicker().pickImage(
-        source: ImageSource.gallery,
-        maxWidth: 512,
-        imageQuality: 85,
-      );
+      final bytes = await ref
+          .read(appImagePickerProvider)
+          .pickSquareImageFromGallery(
+            cropperContext: cropperContext,
+            cropTitle: l10n.cropAvatarTitle,
+            cropDoneLabel: l10n.cropDone,
+            cropCancelLabel: l10n.cropCancel,
+            colorScheme: colorScheme,
+          );
 
-      if (image == null) {
+      if (bytes == null) {
         return;
       }
-
-      if (!mounted || !cropperContext.mounted) {
-        return;
-      }
-
-      final croppedImage = await ImageCropper().cropImage(
-        sourcePath: image.path,
-        maxWidth: 512,
-        maxHeight: 512,
-        compressQuality: 90,
-        aspectRatio: const CropAspectRatio(ratioX: 1, ratioY: 1),
-        uiSettings: [
-          AndroidUiSettings(
-            toolbarTitle: l10n.cropAvatarTitle,
-            toolbarColor: colorScheme.primary,
-            toolbarWidgetColor: colorScheme.onPrimary,
-            backgroundColor: colorScheme.surface,
-            activeControlsWidgetColor: colorScheme.primary,
-            cropFrameColor: colorScheme.primary,
-            cropGridColor: colorScheme.primary.withValues(alpha: 0.45),
-            statusBarLight: false,
-            navBarLight: true,
-            lockAspectRatio: true,
-            initAspectRatio: CropAspectRatioPreset.square,
-            aspectRatioPresets: const [CropAspectRatioPreset.square],
-          ),
-          IOSUiSettings(
-            title: l10n.cropAvatarTitle,
-            doneButtonTitle: l10n.cropDone,
-            cancelButtonTitle: l10n.cropCancel,
-            aspectRatioLockEnabled: true,
-            resetAspectRatioEnabled: false,
-            aspectRatioPickerButtonHidden: true,
-            aspectRatioPresets: const [CropAspectRatioPreset.square],
-          ),
-          WebUiSettings(
-            context: cropperContext,
-            size: const CropperSize(width: 420, height: 420),
-          ),
-        ],
-      );
-
-      if (croppedImage == null) {
-        return;
-      }
-
-      final bytes = await croppedImage.readAsBytes();
 
       if (!mounted) {
         return;

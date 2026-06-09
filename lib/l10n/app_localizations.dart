@@ -383,13 +383,13 @@ abstract class AppLocalizations {
   /// No description provided for @careReminderPermissionDeniedTitle.
   ///
   /// In zh, this message translates to:
-  /// **'开启通知权限'**
+  /// **'开启提醒权限'**
   String get careReminderPermissionDeniedTitle;
 
   /// No description provided for @careReminderPermissionDeniedDescription.
   ///
   /// In zh, this message translates to:
-  /// **'需要允许通知后，提醒才能在到点时通知你。请为宠记开启通知权限后，再重新保存提醒。'**
+  /// **'需要先开启以下权限，提醒才能稳定生效。'**
   String get careReminderPermissionDeniedDescription;
 
   /// No description provided for @careReminderPermissionDeniedAction.
@@ -403,6 +403,84 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'去开启'**
   String get careReminderPermissionSettingsAction;
+
+  /// No description provided for @careReminderPermissionConfirmAction.
+  ///
+  /// In zh, this message translates to:
+  /// **'我已开启'**
+  String get careReminderPermissionConfirmAction;
+
+  /// No description provided for @careReminderPermissionNotification.
+  ///
+  /// In zh, this message translates to:
+  /// **'通知权限'**
+  String get careReminderPermissionNotification;
+
+  /// No description provided for @careReminderPermissionNotificationDescription.
+  ///
+  /// In zh, this message translates to:
+  /// **'允许宠记在到点时显示提醒通知。'**
+  String get careReminderPermissionNotificationDescription;
+
+  /// No description provided for @careReminderPermissionExactAlarm.
+  ///
+  /// In zh, this message translates to:
+  /// **'准时提醒权限'**
+  String get careReminderPermissionExactAlarm;
+
+  /// No description provided for @careReminderPermissionExactAlarmDescription.
+  ///
+  /// In zh, this message translates to:
+  /// **'允许应用关闭后仍按设定时间触发提醒。'**
+  String get careReminderPermissionExactAlarmDescription;
+
+  /// No description provided for @careReminderPermissionBattery.
+  ///
+  /// In zh, this message translates to:
+  /// **'电池无限制'**
+  String get careReminderPermissionBattery;
+
+  /// No description provided for @careReminderPermissionBatteryDescription.
+  ///
+  /// In zh, this message translates to:
+  /// **'避免系统在后台延迟或拦截提醒。'**
+  String get careReminderPermissionBatteryDescription;
+
+  /// No description provided for @careReminderPermissionAutoStart.
+  ///
+  /// In zh, this message translates to:
+  /// **'自启动权限'**
+  String get careReminderPermissionAutoStart;
+
+  /// No description provided for @careReminderPermissionAutoStartDescription.
+  ///
+  /// In zh, this message translates to:
+  /// **'打开系统设置后，需要你手动允许宠记自启动；完成后回到这里确认。'**
+  String get careReminderPermissionAutoStartDescription;
+
+  /// No description provided for @careReminderBackgroundPermissionTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'保持提醒可靠'**
+  String get careReminderBackgroundPermissionTitle;
+
+  /// No description provided for @careReminderBackgroundPermissionDescription.
+  ///
+  /// In zh, this message translates to:
+  /// **'如果希望应用关闭后仍能收到提醒，请在系统设置里允许宠记自启动，或关闭电池优化限制。'**
+  String get careReminderBackgroundPermissionDescription;
+
+  /// No description provided for @careReminderBackgroundPermissionLater.
+  ///
+  /// In zh, this message translates to:
+  /// **'稍后'**
+  String get careReminderBackgroundPermissionLater;
+
+  /// No description provided for @careReminderBackgroundPermissionAction.
+  ///
+  /// In zh, this message translates to:
+  /// **'开启自启动'**
+  String get careReminderBackgroundPermissionAction;
 
   /// No description provided for @careReminderPetRequired.
   ///

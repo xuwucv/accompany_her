@@ -65,10 +65,29 @@ extension ChongjiWidgetTester on WidgetTester {
 class NoopCareReminderNotificationScheduler
     implements CareReminderNotificationScheduler {
   @override
-  Future<bool> requestWeakReminderPermission() async => true;
+  Future<List<ReminderPermissionStatus>> checkWeakReminderPermissions() async {
+    return const [];
+  }
 
   @override
-  Future<void> openWeakReminderPermissionSettings() async {}
+  Future<List<ReminderPermissionStatus>>
+  requestWeakReminderPermissions() async {
+    return const [];
+  }
+
+  @override
+  Future<void> openReminderPermissionSettings(
+    ReminderPermissionType type,
+  ) async {}
+
+  @override
+  Future<void> confirmReminderPermission(ReminderPermissionType type) async {}
+
+  @override
+  Future<bool> shouldRequestBackgroundReminderPermission() async => false;
+
+  @override
+  Future<void> openBackgroundReminderPermissionSettings() async {}
 
   @override
   Future<void> scheduleWeakReminder(CareReminder reminder) async {}
@@ -76,22 +95,49 @@ class NoopCareReminderNotificationScheduler
 
 class RecordingCareReminderNotificationScheduler
     implements CareReminderNotificationScheduler {
-  RecordingCareReminderNotificationScheduler({this.permissionGranted = true});
+  RecordingCareReminderNotificationScheduler({
+    this.permissionStatuses = const [],
+  });
 
-  final bool permissionGranted;
+  final List<ReminderPermissionStatus> permissionStatuses;
+  var permissionCheckCount = 0;
   var permissionRequestCount = 0;
-  var openedSettingsCount = 0;
+  final openedSettings = <ReminderPermissionType>[];
+  final confirmedPermissions = <ReminderPermissionType>[];
+  var openedBackgroundSettingsCount = 0;
   final scheduledReminders = <CareReminder>[];
 
   @override
-  Future<bool> requestWeakReminderPermission() async {
-    permissionRequestCount += 1;
-    return permissionGranted;
+  Future<List<ReminderPermissionStatus>> checkWeakReminderPermissions() async {
+    permissionCheckCount += 1;
+    return permissionStatuses;
   }
 
   @override
-  Future<void> openWeakReminderPermissionSettings() async {
-    openedSettingsCount += 1;
+  Future<List<ReminderPermissionStatus>>
+  requestWeakReminderPermissions() async {
+    permissionRequestCount += 1;
+    return permissionStatuses;
+  }
+
+  @override
+  Future<void> openReminderPermissionSettings(
+    ReminderPermissionType type,
+  ) async {
+    openedSettings.add(type);
+  }
+
+  @override
+  Future<void> confirmReminderPermission(ReminderPermissionType type) async {
+    confirmedPermissions.add(type);
+  }
+
+  @override
+  Future<bool> shouldRequestBackgroundReminderPermission() async => false;
+
+  @override
+  Future<void> openBackgroundReminderPermissionSettings() async {
+    openedBackgroundSettingsCount += 1;
   }
 
   @override

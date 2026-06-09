@@ -3,7 +3,9 @@ import '../../domain/repositories/care_reminder_repository.dart';
 import '../../domain/services/care_reminder_notification_scheduler.dart';
 
 class CareReminderPermissionDeniedException implements Exception {
-  const CareReminderPermissionDeniedException();
+  const CareReminderPermissionDeniedException(this.permissions);
+
+  final List<ReminderPermissionStatus> permissions;
 }
 
 class AddCareReminderInput {
@@ -52,10 +54,15 @@ class AddCareReminderUseCase {
     );
 
     if (reminder.reminderStrength == 'weak') {
-      final hasPermission = await _notificationScheduler
-          .requestWeakReminderPermission();
-      if (!hasPermission) {
-        throw const CareReminderPermissionDeniedException();
+      final permissions = await _notificationScheduler
+          .checkWeakReminderPermissions();
+      final blockingMissingPermissions = permissions
+          .where((permission) {
+            return permission.blocksSaving && !permission.isGranted;
+          })
+          .toList(growable: false);
+      if (blockingMissingPermissions.isNotEmpty) {
+        throw CareReminderPermissionDeniedException(permissions);
       }
 
       await _repository.addReminder(reminder);

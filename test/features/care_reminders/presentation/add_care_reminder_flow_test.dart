@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../../helpers/app_test_harness.dart';
+import 'package:chongji/features/care_reminders/domain/services/care_reminder_notification_scheduler.dart';
 
 void main() {
   testWidgets('adds a medicine reminder for an existing pet', (tester) async {
@@ -45,7 +46,8 @@ void main() {
     expect(find.text('Latest reminders'), findsOneWidget);
     expect(find.text('Nugget · Medicine'), findsOneWidget);
     expect(find.text('Give 1 tablet'), findsAtLeastNWidgets(1));
-    expect(notificationScheduler.permissionRequestCount, 1);
+    expect(notificationScheduler.permissionCheckCount, 1);
+    expect(notificationScheduler.permissionRequestCount, 0);
     expect(notificationScheduler.scheduledReminders, hasLength(1));
     expect(
       notificationScheduler.scheduledReminders.single.title,
@@ -77,7 +79,20 @@ void main() {
   ) async {
     final database = createTestDatabase();
     final notificationScheduler = RecordingCareReminderNotificationScheduler(
-      permissionGranted: false,
+      permissionStatuses: const [
+        ReminderPermissionStatus(
+          type: ReminderPermissionType.autoStart,
+          isGranted: false,
+        ),
+        ReminderPermissionStatus(
+          type: ReminderPermissionType.notification,
+          isGranted: false,
+        ),
+        ReminderPermissionStatus(
+          type: ReminderPermissionType.exactAlarm,
+          isGranted: true,
+        ),
+      ],
     );
 
     await tester.pumpChongjiApp(
@@ -105,21 +120,41 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
 
-    expect(find.text('Turn on notifications'), findsOneWidget);
+    expect(find.text('Enable reminder permissions'), findsOneWidget);
     expect(
       find.text(
-        'Notification permission is required before reminders can alert you. Enable notifications for Chongji, then save the reminder again.',
+        'The following permissions are required before this reminder can work reliably.',
       ),
       findsOneWidget,
     );
-    expect(find.text('Open settings'), findsOneWidget);
+    expect(find.text('Notifications'), findsOneWidget);
+    expect(find.text('Auto-start'), findsOneWidget);
+    expect(
+      tester.getTopLeft(find.text('Auto-start')).dy,
+      lessThan(tester.getTopLeft(find.text('Notifications')).dy),
+    );
+    expect(find.text('Open settings'), findsAtLeastNWidgets(1));
+    expect(find.text('I enabled it'), findsOneWidget);
     expect(find.text('Add reminder'), findsOneWidget);
-    expect(notificationScheduler.permissionRequestCount, 1);
+    expect(notificationScheduler.permissionCheckCount, 1);
+    expect(notificationScheduler.permissionRequestCount, 0);
     expect(notificationScheduler.scheduledReminders, isEmpty);
 
-    await tester.tap(find.text('Open settings'));
-    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(TextButton, 'Open settings').first);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
 
-    expect(notificationScheduler.openedSettingsCount, 1);
+    expect(notificationScheduler.openedSettings, [
+      ReminderPermissionType.autoStart,
+    ]);
+    expect(find.text('Enable reminder permissions'), findsOneWidget);
+
+    await tester.tap(find.text('I enabled it'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+
+    expect(notificationScheduler.confirmedPermissions, [
+      ReminderPermissionType.autoStart,
+    ]);
   });
 }

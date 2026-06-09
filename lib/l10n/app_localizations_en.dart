@@ -154,17 +154,62 @@ class AppLocalizationsEn extends AppLocalizations {
   String get careReminderSaveSuccess => 'Reminder saved';
 
   @override
-  String get careReminderPermissionDeniedTitle => 'Turn on notifications';
+  String get careReminderPermissionDeniedTitle => 'Enable reminder permissions';
 
   @override
   String get careReminderPermissionDeniedDescription =>
-      'Notification permission is required before reminders can alert you. Enable notifications for Chongji, then save the reminder again.';
+      'The following permissions are required before this reminder can work reliably.';
 
   @override
   String get careReminderPermissionDeniedAction => 'Got it';
 
   @override
   String get careReminderPermissionSettingsAction => 'Open settings';
+
+  @override
+  String get careReminderPermissionConfirmAction => 'I enabled it';
+
+  @override
+  String get careReminderPermissionNotification => 'Notifications';
+
+  @override
+  String get careReminderPermissionNotificationDescription =>
+      'Allows Chongji to show reminder notifications.';
+
+  @override
+  String get careReminderPermissionExactAlarm => 'Exact reminders';
+
+  @override
+  String get careReminderPermissionExactAlarmDescription =>
+      'Allows reminders to fire on time after the app is closed.';
+
+  @override
+  String get careReminderPermissionBattery => 'Battery unrestricted';
+
+  @override
+  String get careReminderPermissionBatteryDescription =>
+      'Prevents the system from delaying reminders in the background.';
+
+  @override
+  String get careReminderPermissionAutoStart => 'Auto-start';
+
+  @override
+  String get careReminderPermissionAutoStartDescription =>
+      'Open system settings and manually allow Chongji to auto-start. Return here and confirm when done.';
+
+  @override
+  String get careReminderBackgroundPermissionTitle => 'Keep reminders reliable';
+
+  @override
+  String get careReminderBackgroundPermissionDescription =>
+      'To receive reminders after the app is closed, allow Chongji to auto-start or run without battery restrictions in system settings.';
+
+  @override
+  String get careReminderBackgroundPermissionLater => 'Later';
+
+  @override
+  String get careReminderBackgroundPermissionAction =>
+      'Open background settings';
 
   @override
   String get careReminderPetRequired => 'Please choose a pet first';

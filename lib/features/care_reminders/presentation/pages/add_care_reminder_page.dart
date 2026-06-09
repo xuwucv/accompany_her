@@ -1,15 +1,16 @@
-import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:intl/intl.dart';
-import 'package:scroll_datetime_picker/scroll_datetime_picker.dart';
 
+import '../../../../app/app_providers.dart';
+import '../../../../common/forms/app_dropdown_field.dart';
+import '../../../../common/pickers/app_scroll_date_time_picker.dart';
+import '../../../../common/permissions/reminder_permission_dialog.dart';
+import '../../../../common/toast/app_toast.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../../routing/route_paths.dart';
 import '../../../../theme/app_radius.dart';
 import '../../../../theme/app_spacing.dart';
-import '../../../../app/app_providers.dart';
 import '../../../pets/domain/entities/pet.dart';
 import '../../../pets/presentation/providers/pets_providers.dart';
 import '../../application/use_cases/add_care_reminder_use_case.dart';
@@ -88,59 +89,18 @@ class _AddCareReminderPageState extends ConsumerState<AddCareReminderPage> {
                 child: ListView(
                   padding: const EdgeInsets.all(AppSpacing.md),
                   children: [
-                    LayoutBuilder(
-                      builder: (context, constraints) {
-                        return DropdownButtonFormField2<String>(
-                          valueListenable: _petListenable,
-                          isExpanded: true,
-                          decoration: InputDecoration(
-                            labelText: l10n.careReminderPetLabel,
-                          ),
-                          buttonStyleData: const FormFieldButtonStyleData(
-                            padding: EdgeInsets.only(right: AppSpacing.sm),
-                          ),
-                          iconStyleData: const IconStyleData(
-                            icon: Icon(Icons.keyboard_arrow_down),
-                          ),
-                          dropdownStyleData: DropdownStyleData(
-                            width: constraints.maxWidth,
-                            maxHeight: 280,
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(AppRadius.md),
-                            ),
-                          ),
-                          selectedItemBuilder: (context) {
-                            return [
-                              for (final pet in items)
-                                Align(
-                                  alignment: AlignmentDirectional.centerStart,
-                                  child: Text(
-                                    pet.name,
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                  ),
-                                ),
-                            ];
-                          },
-                          items: [
-                            for (final pet in items)
-                              DropdownItem(
-                                value: pet.id,
-                                child: Text(
-                                  pet.name,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                ),
-                              ),
-                          ],
-                          validator: (value) => value == null
-                              ? l10n.careReminderPetRequired
-                              : null,
-                          onChanged: (value) {
-                            _petListenable.value = value;
-                            setState(() => _petId = value);
-                          },
-                        );
+                    AppDropdownField<String>(
+                      valueListenable: _petListenable,
+                      options: [
+                        for (final pet in items)
+                          AppDropdownOption(value: pet.id, label: pet.name),
+                      ],
+                      labelText: l10n.careReminderPetLabel,
+                      validator: (value) =>
+                          value == null ? l10n.careReminderPetRequired : null,
+                      onChanged: (value) {
+                        _petListenable.value = value;
+                        setState(() => _petId = value);
                       },
                     ),
                     const SizedBox(height: AppSpacing.lg),
@@ -375,7 +335,8 @@ class _AddCareReminderPageState extends ConsumerState<AddCareReminderPage> {
 
   Future<void> _pickDate() async {
     final now = DateTime.now();
-    final picked = await _showScrollDateTimePicker(
+    final picked = await showAppScrollDateTimePicker(
+      context: context,
       initialDate: DateTime(
         _scheduledDate.year,
         _scheduledDate.month,
@@ -385,10 +346,7 @@ class _AddCareReminderPageState extends ConsumerState<AddCareReminderPage> {
       ),
       minDate: DateTime(now.year, now.month, now.day),
       maxDate: DateTime(now.year + 3),
-      dateFormat: DateFormat(
-        'yyyyMMdd',
-        Localizations.localeOf(context).languageCode,
-      ),
+      mode: AppScrollDateTimePickerMode.date,
     );
 
     if (picked != null) {
@@ -398,7 +356,8 @@ class _AddCareReminderPageState extends ConsumerState<AddCareReminderPage> {
 
   Future<void> _pickTime() async {
     final now = DateTime.now();
-    final picked = await _showScrollDateTimePicker(
+    final picked = await showAppScrollDateTimePicker(
+      context: context,
       initialDate: DateTime(
         _scheduledDate.year,
         _scheduledDate.month,
@@ -408,11 +367,7 @@ class _AddCareReminderPageState extends ConsumerState<AddCareReminderPage> {
       ),
       minDate: DateTime(now.year - 1),
       maxDate: DateTime(now.year + 3),
-      dateFormat: DateFormat(
-        'HHmm',
-        Localizations.localeOf(context).languageCode,
-      ),
-      infiniteScroll: true,
+      mode: AppScrollDateTimePickerMode.time,
     );
 
     if (picked != null) {
@@ -421,14 +376,12 @@ class _AddCareReminderPageState extends ConsumerState<AddCareReminderPage> {
   }
 
   Future<void> _pickMonthDay() async {
-    final picked = await _showScrollDateTimePicker(
+    final picked = await showAppScrollDateTimePicker(
+      context: context,
       initialDate: DateTime(2024, 1, _selectedMonthDay),
       minDate: DateTime(2024),
       maxDate: DateTime(2024, 1, 31),
-      dateFormat: DateFormat(
-        'dd',
-        Localizations.localeOf(context).languageCode,
-      ),
+      mode: AppScrollDateTimePickerMode.monthDay,
     );
 
     if (picked != null) {
@@ -437,14 +390,12 @@ class _AddCareReminderPageState extends ConsumerState<AddCareReminderPage> {
   }
 
   Future<void> _pickYearDate() async {
-    final picked = await _showScrollDateTimePicker(
+    final picked = await showAppScrollDateTimePicker(
+      context: context,
       initialDate: DateTime(2024, _selectedYearMonth, _selectedYearDay),
       minDate: DateTime(2024),
       maxDate: DateTime(2024, 12, 31),
-      dateFormat: DateFormat(
-        'MMdd',
-        Localizations.localeOf(context).languageCode,
-      ),
+      mode: AppScrollDateTimePickerMode.monthDate,
     );
 
     if (picked != null) {
@@ -453,104 +404,6 @@ class _AddCareReminderPageState extends ConsumerState<AddCareReminderPage> {
         _selectedYearDay = picked.day;
       });
     }
-  }
-
-  Future<DateTime?> _showScrollDateTimePicker({
-    required DateTime initialDate,
-    required DateTime minDate,
-    required DateTime maxDate,
-    required DateFormat dateFormat,
-    bool infiniteScroll = false,
-  }) {
-    var selectedDate = initialDate;
-    final colorScheme = Theme.of(context).colorScheme;
-
-    return showModalBottomSheet<DateTime>(
-      context: context,
-      showDragHandle: true,
-      builder: (context) {
-        return SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(
-              AppSpacing.md,
-              0,
-              AppSpacing.md,
-              AppSpacing.md,
-            ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                ScrollDateTimePicker(
-                  itemExtent: 48,
-                  visibleItem: 5,
-                  infiniteScroll: infiniteScroll,
-                  dateOption: DateTimePickerOption(
-                    dateFormat: dateFormat,
-                    minDate: minDate,
-                    maxDate: maxDate,
-                    initialDate: initialDate,
-                  ),
-                  centerWidget: DateTimePickerCenterWidget(
-                    builder: (context, constraints, child) {
-                      return DecoratedBox(
-                        decoration: BoxDecoration(
-                          color: colorScheme.primaryContainer.withValues(
-                            alpha: 0.45,
-                          ),
-                          borderRadius: BorderRadius.circular(AppRadius.md),
-                        ),
-                      );
-                    },
-                  ),
-                  style: DateTimePickerStyle(
-                    activeStyle:
-                        Theme.of(context).textTheme.titleMedium?.copyWith(
-                          color: colorScheme.onSurface,
-                          fontWeight: FontWeight.w700,
-                        ) ??
-                        TextStyle(
-                          color: colorScheme.onSurface,
-                          fontWeight: FontWeight.w700,
-                        ),
-                    inactiveStyle:
-                        Theme.of(context).textTheme.bodyLarge?.copyWith(
-                          color: colorScheme.onSurfaceVariant,
-                        ) ??
-                        TextStyle(color: colorScheme.onSurfaceVariant),
-                    disabledStyle:
-                        Theme.of(context).textTheme.bodyLarge?.copyWith(
-                          color: colorScheme.outline,
-                        ) ??
-                        TextStyle(color: colorScheme.outline),
-                  ),
-                  onChange: (dateTime) => selectedDate = dateTime,
-                ),
-                const SizedBox(height: AppSpacing.md),
-                Row(
-                  children: [
-                    Expanded(
-                      child: OutlinedButton(
-                        onPressed: () => Navigator.of(context).pop(),
-                        child: Text(AppLocalizations.of(context).back),
-                      ),
-                    ),
-                    const SizedBox(width: AppSpacing.sm),
-                    Expanded(
-                      child: FilledButton(
-                        onPressed: () {
-                          Navigator.of(context).pop(selectedDate);
-                        },
-                        child: Text(AppLocalizations.of(context).save),
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
-        );
-      },
-    );
   }
 
   Future<void> _submit(List<Pet> pets) async {
@@ -591,39 +444,19 @@ class _AddCareReminderPageState extends ConsumerState<AddCareReminderPage> {
       ref.invalidate(careRemindersProvider);
 
       if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(l10n.careReminderSaveSuccess)));
+        AppToast.success(context, l10n.careReminderSaveSuccess);
+      }
+
+      if (mounted) {
         Navigator.of(context).pop();
       }
-    } on CareReminderPermissionDeniedException {
+    } on CareReminderPermissionDeniedException catch (error) {
       if (mounted) {
         FocusManager.instance.primaryFocus?.unfocus();
-        await showDialog<void>(
+        await showReminderPermissionDialog(
           context: context,
-          requestFocus: false,
-          builder: (context) {
-            return AlertDialog(
-              title: Text(l10n.careReminderPermissionDeniedTitle),
-              content: Text(l10n.careReminderPermissionDeniedDescription),
-              actions: [
-                TextButton(
-                  onPressed: () => Navigator.of(context).pop(),
-                  child: Text(l10n.careReminderPermissionDeniedAction),
-                ),
-                FilledButton(
-                  onPressed: () async {
-                    FocusManager.instance.primaryFocus?.unfocus();
-                    Navigator.of(context).pop();
-                    await ref
-                        .read(careReminderNotificationSchedulerProvider)
-                        .openWeakReminderPermissionSettings();
-                  },
-                  child: Text(l10n.careReminderPermissionSettingsAction),
-                ),
-              ],
-            );
-          },
+          scheduler: ref.read(careReminderNotificationSchedulerProvider),
+          permissions: error.permissions,
         );
       }
     } finally {

@@ -52,6 +52,13 @@ dependencies:
   app_settings: ^7.0.0
   scroll_datetime_picker: ^0.2.2
   intl: ^0.20.2
+  auto_start_flutter: ^1.4.0
+  shared_preferences: ^2.5.5
+
+dependency_overrides:
+  auto_start_flutter:
+    path: plugins/auto_start_flutter
+
 dev_dependencies:
   flutter_test:
     sdk: flutter

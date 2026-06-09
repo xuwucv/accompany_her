@@ -1,7 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/database/app_database.dart';
+import '../core/media/app_image_picker.dart';
 import '../core/notifications/local_notification_service.dart';
+import '../core/storage/app_preferences.dart';
 import '../features/care_reminders/data/datasources/local_care_reminder_datasource.dart';
 import '../features/care_reminders/data/repositories/care_reminder_repository_impl.dart';
 import '../features/care_reminders/domain/repositories/care_reminder_repository.dart';
@@ -18,6 +20,14 @@ final appDatabaseProvider = Provider<AppDatabase>((ref) {
   ref.onDispose(database.close);
 
   return database;
+});
+
+final appPreferencesProvider = Provider<AppPreferences>((ref) {
+  return AppPreferences.create();
+});
+
+final appImagePickerProvider = Provider<AppImagePicker>((ref) {
+  return AppImagePicker();
 });
 
 final petDaoProvider = Provider<PetDao>((ref) {
@@ -60,5 +70,5 @@ final careReminderRepositoryProvider = Provider<CareReminderRepository>((ref) {
 
 final careReminderNotificationSchedulerProvider =
     Provider<CareReminderNotificationScheduler>((ref) {
-      return LocalNotificationService.instance;
+      return LocalNotificationService(ref.watch(appPreferencesProvider));
     });

@@ -1,9 +1,36 @@
 import '../entities/care_reminder.dart';
 
-abstract class CareReminderNotificationScheduler {
-  Future<bool> requestWeakReminderPermission();
+enum ReminderPermissionType {
+  notification,
+  exactAlarm,
+  batteryOptimization,
+  autoStart,
+}
 
-  Future<void> openWeakReminderPermissionSettings();
+class ReminderPermissionStatus {
+  const ReminderPermissionStatus({
+    required this.type,
+    required this.isGranted,
+    this.blocksSaving = true,
+  });
+
+  final ReminderPermissionType type;
+  final bool isGranted;
+  final bool blocksSaving;
+}
+
+abstract class CareReminderNotificationScheduler {
+  Future<List<ReminderPermissionStatus>> checkWeakReminderPermissions();
+
+  Future<List<ReminderPermissionStatus>> requestWeakReminderPermissions();
+
+  Future<void> openReminderPermissionSettings(ReminderPermissionType type);
+
+  Future<void> confirmReminderPermission(ReminderPermissionType type);
+
+  Future<bool> shouldRequestBackgroundReminderPermission();
+
+  Future<void> openBackgroundReminderPermissionSettings();
 
   Future<void> scheduleWeakReminder(CareReminder reminder);
 }
