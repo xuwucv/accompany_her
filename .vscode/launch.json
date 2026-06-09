@@ -4,6 +4,7 @@
     // 欲了解更多信息，请访问: https://go.microsoft.com/fwlink/?linkid=830387
     "version": "0.2.0",
     "configurations": [
+
         {
             "name": "chongji",
             "request": "launch",
@@ -21,25 +22,6 @@
             "type": "dart",
             "flutterMode": "release"
         },
-        {
-            "name": "auto_start_flutter",
-            "cwd": "plugins/auto_start_flutter",
-            "request": "launch",
-            "type": "dart"
-        },
-        {
-            "name": "auto_start_flutter (profile mode)",
-            "cwd": "plugins/auto_start_flutter",
-            "request": "launch",
-            "type": "dart",
-            "flutterMode": "profile"
-        },
-        {
-            "name": "auto_start_flutter (release mode)",
-            "cwd": "plugins/auto_start_flutter",
-            "request": "launch",
-            "type": "dart",
-            "flutterMode": "release"
-        }
+     
     ]
 }
