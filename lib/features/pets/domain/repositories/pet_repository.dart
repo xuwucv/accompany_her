@@ -1,0 +1,5 @@
+import '../entities/pet.dart';
+
+abstract interface class PetRepository {
+  Future<List<Pet>> watchPets();
+}
