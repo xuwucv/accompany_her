@@ -6,6 +6,7 @@ import com.gdelataillade.alarm.services.VibrationService
 import com.gdelataillade.alarm.services.VolumeService
 
 import android.app.Service
+import android.app.AlarmManager
 import android.app.PendingIntent
 import android.app.ForegroundServiceStartNotAllowedException
 import android.app.Notification
@@ -20,11 +21,14 @@ import com.gdelataillade.alarm.services.AlarmRingingLiveData
 import com.gdelataillade.alarm.services.NotificationHandler
 import com.gdelataillade.alarm.services.NotificationOnKillService
 import io.flutter.Log
+import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
+import java.util.Date
 
 class AlarmService : Service() {
     companion object {
         private const val TAG = "AlarmService"
+        private const val SNOOZE_DELAY_MILLIS = 5 * 60 * 1000L
 
         var instance: AlarmService? = null
 
@@ -96,8 +100,14 @@ class AlarmService : Service() {
             alarmSettings.notificationSettings,
             alarmSettings.androidFullScreenIntent,
             pendingIntent,
-            id
+            id,
+            alarmSettingsJson
         )
+
+        if (action == "SNOOZE_ALARM" && id != 0) {
+            snoozeAlarm(id, alarmSettings)
+            return START_NOT_STICKY
+        }
 
         // Start the service in the foreground
         try {
@@ -233,6 +243,51 @@ class AlarmService : Service() {
     fun handleStopAlarmCommand(alarmId: Int) {
         if (alarmId == 0) return
         unsaveAlarm(alarmId)
+    }
+
+    private fun snoozeAlarm(id: Int, alarmSettings: AlarmSettings) {
+        val nextAlarmSettings = alarmSettings.copy(
+            dateTime = Date(System.currentTimeMillis() + SNOOZE_DELAY_MILLIS)
+        )
+
+        alarmStorage?.saveAlarm(nextAlarmSettings)
+        scheduleAlarm(nextAlarmSettings)
+
+        AlarmPlugin.alarmTriggerApi?.alarmStopped(id.toLong()) {
+            if (it.isSuccess) {
+                Log.d(TAG, "Alarm snooze stop notification for $id was processed successfully by Flutter.")
+            } else {
+                Log.d(TAG, "Alarm snooze stop notification for $id encountered error in Flutter.")
+            }
+        }
+        stopAlarm(id)
+    }
+
+    private fun scheduleAlarm(alarmSettings: AlarmSettings) {
+        val alarmIntent = Intent(this, AlarmReceiver::class.java).apply {
+            putExtra("id", alarmSettings.id)
+            putExtra("alarmSettings", Json.encodeToString(alarmSettings))
+        }
+        val pendingIntent = PendingIntent.getBroadcast(
+            this,
+            alarmSettings.id,
+            alarmIntent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+        val alarmManager = getSystemService(Context.ALARM_SERVICE) as AlarmManager
+        val triggerAtMillis = alarmSettings.dateTime.time
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            alarmManager.setExactAndAllowWhileIdle(
+                AlarmManager.RTC_WAKEUP,
+                triggerAtMillis,
+                pendingIntent
+            )
+        } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT) {
+            alarmManager.setExact(AlarmManager.RTC_WAKEUP, triggerAtMillis, pendingIntent)
+        } else {
+            alarmManager.set(AlarmManager.RTC_WAKEUP, triggerAtMillis, pendingIntent)
+        }
     }
 
     private fun unsaveAlarm(id: Int) {

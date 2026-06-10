@@ -11,13 +11,14 @@ import io.flutter.Log
 class AlarmReceiver : BroadcastReceiver() {
     companion object {
         const val ACTION_ALARM_STOP = "com.gdelataillade.alarm.ACTION_STOP"
+        const val ACTION_ALARM_SNOOZE = "com.gdelataillade.alarm.ACTION_SNOOZE"
         const val EXTRA_ALARM_ACTION = "EXTRA_ALARM_ACTION"
     }
 
     override fun onReceive(context: Context, intent: Intent) {
         val action = intent.action
 
-        /// Stop alarm from notification stop button.
+        // Stop alarm from notification stop button.
         if (action == ACTION_ALARM_STOP) {
             val id = intent.getIntExtra("id", 0) 
             Log.d("AlarmReceiver", "Received stop alarm command from notification, id: $id")
@@ -25,6 +26,14 @@ class AlarmReceiver : BroadcastReceiver() {
                 it.handleStopAlarmCommand(id)
                 return
             }
+            intent.putExtra(EXTRA_ALARM_ACTION, "STOP_ALARM")
+        }
+
+        // Snooze alarm from notification snooze button.
+        if (action == ACTION_ALARM_SNOOZE) {
+            val id = intent.getIntExtra("id", 0)
+            Log.d("AlarmReceiver", "Received snooze alarm command from notification, id: $id")
+            intent.putExtra(EXTRA_ALARM_ACTION, "SNOOZE_ALARM")
         }
 
         // Start Alarm Service

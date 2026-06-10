@@ -800,6 +800,12 @@ abstract class AppLocalizations {
   /// **'停止闹钟'**
   String get stopAlarm;
 
+  /// No description provided for @snoozeReminder.
+  ///
+  /// In zh, this message translates to:
+  /// **'稍后提醒'**
+  String get snoozeReminder;
+
   /// No description provided for @loadMore.
   ///
   /// In zh, this message translates to:

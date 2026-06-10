@@ -138,6 +138,8 @@ class _ReminderActions extends StatelessWidget {
 
     return PopupMenuButton<_ReminderAction>(
       padding: EdgeInsets.zero,
+      position: PopupMenuPosition.under,
+      constraints: const BoxConstraints(minWidth: 136),
       icon: const Icon(Icons.more_vert),
       onSelected: (action) {
         WidgetsBinding.instance.addPostFrameCallback((_) {

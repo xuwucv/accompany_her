@@ -297,6 +297,20 @@ class _AlarmRingListenerState extends State<_AlarmRingListener> {
           title: Text(alarm.notificationSettings.title),
           content: Text(alarm.notificationSettings.body),
           actions: [
+            TextButton.icon(
+              onPressed: () async {
+                final snoozedAlarm = alarm.copyWith(
+                  dateTime: DateTime.now().add(const Duration(minutes: 5)),
+                );
+                await Alarm.stop(alarm.id);
+                await Alarm.set(alarmSettings: snoozedAlarm);
+                if (context.mounted) {
+                  Navigator.of(context).pop();
+                }
+              },
+              icon: const Icon(Icons.snooze),
+              label: Text(l10n.snoozeReminder),
+            ),
             FilledButton.icon(
               onPressed: () async {
                 await Alarm.stop(alarm.id);

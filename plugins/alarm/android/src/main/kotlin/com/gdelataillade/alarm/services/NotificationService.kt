@@ -44,7 +44,8 @@ class NotificationHandler(private val context: Context) {
         notificationSettings: NotificationSettings,
         fullScreen: Boolean,
         pendingIntent: PendingIntent,
-        alarmId: Int
+        alarmId: Int,
+        alarmSettingsJson: String
     ): Notification {
         val defaultIconResId =
             context.packageManager.getApplicationInfo(context.packageName, 0).icon
@@ -66,8 +67,20 @@ class NotificationHandler(private val context: Context) {
         }
         val stopPendingIntent = PendingIntent.getBroadcast(
             context,
-            0,
+            alarmId,
             stopIntent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+
+        val snoozeIntent = Intent(context, AlarmReceiver::class.java).apply {
+            action = AlarmReceiver.ACTION_ALARM_SNOOZE
+            putExtra("id", alarmId)
+            putExtra("alarmSettings", alarmSettingsJson)
+        }
+        val snoozePendingIntent = PendingIntent.getBroadcast(
+            context,
+            alarmId + 1_000_000,
+            snoozeIntent,
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
 
@@ -89,6 +102,8 @@ class NotificationHandler(private val context: Context) {
         }
 
         notificationSettings.let {
+            notificationBuilder.addAction(0, "稍后提醒", snoozePendingIntent)
+
             if (it.stopButton != null) {
                 notificationBuilder.addAction(0, it.stopButton, stopPendingIntent)
             }

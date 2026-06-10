@@ -389,6 +389,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stopAlarm => 'Stop alarm';
 
   @override
+  String get snoozeReminder => 'Snooze';
+
+  @override
   String get loadMore => 'Load more';
 
   @override

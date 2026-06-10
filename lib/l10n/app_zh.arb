@@ -159,6 +159,7 @@
   "delete": "删除",
   "clear": "清除",
   "stopAlarm": "停止闹钟",
+  "snoozeReminder": "稍后提醒",
   "loadMore": "加载更多",
   "toTop": "到顶",
   "clearRemindedCareReminders": "清除已提醒",

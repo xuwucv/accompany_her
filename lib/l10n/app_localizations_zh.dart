@@ -378,6 +378,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get stopAlarm => '停止闹钟';
 
   @override
+  String get snoozeReminder => '稍后提醒';
+
+  @override
   String get loadMore => '加载更多';
 
   @override
