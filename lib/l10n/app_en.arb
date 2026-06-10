@@ -66,6 +66,8 @@
   "careReminderPermissionNotificationDescription": "Allows 陪它呀 to show reminder notifications.",
   "careReminderPermissionExactAlarm": "Exact reminders",
   "careReminderPermissionExactAlarmDescription": "Allows reminders to fire on time after the app is closed.",
+  "careReminderPermissionFullScreen": "Lock screen popup",
+  "careReminderPermissionFullScreenDescription": "Allows strong reminders to appear as an alarm popup on the lock screen.",
   "careReminderPermissionBattery": "Battery unrestricted",
   "careReminderPermissionBatteryDescription": "Prevents the system from delaying reminders in the background.",
   "careReminderPermissionAutoStart": "Auto-start",

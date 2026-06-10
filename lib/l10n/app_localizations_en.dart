@@ -201,6 +201,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'Allows reminders to fire on time after the app is closed.';
 
   @override
+  String get careReminderPermissionFullScreen => 'Lock screen popup';
+
+  @override
+  String get careReminderPermissionFullScreenDescription =>
+      'Allows strong reminders to appear as an alarm popup on the lock screen.';
+
+  @override
   String get careReminderPermissionBattery => 'Battery unrestricted';
 
   @override

@@ -66,6 +66,8 @@
   "careReminderPermissionNotificationDescription": "允许陪它呀在到点时显示提醒通知。",
   "careReminderPermissionExactAlarm": "准时提醒权限",
   "careReminderPermissionExactAlarmDescription": "允许应用关闭后仍按设定时间触发提醒。",
+  "careReminderPermissionFullScreen": "锁屏弹窗权限",
+  "careReminderPermissionFullScreenDescription": "允许强提醒在锁屏时以闹钟弹窗方式显示。",
   "careReminderPermissionBattery": "电池无限制",
   "careReminderPermissionBatteryDescription": "避免系统在后台延迟或拦截提醒。",
   "careReminderPermissionAutoStart": "自启动权限",

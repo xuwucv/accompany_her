@@ -20,6 +20,9 @@ class LocalNotificationService {
 
   static const _autoStartConfirmedKey = 'reminder_auto_start_confirmed';
   static const _alarmKitIdPrefix = 'alarmkit_id_';
+  static const _fullScreenIntentChannel = MethodChannel(
+    'com.mm.chongji/full_screen_intent',
+  );
   static final _notificationTapController =
       StreamController<String>.broadcast();
   static final _pendingNotificationTapReminderIds = <String>[];
@@ -198,7 +201,19 @@ class LocalNotificationService {
       }
     }
 
-    return checkPermissions();
+    final permissions = await checkPermissions();
+    if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
+      final canUseFullScreenIntent = await _canUseFullScreenIntent();
+      return [
+        ...permissions,
+        LocalNotificationPermissionStatus(
+          type: LocalNotificationPermissionType.fullScreenIntent,
+          isGranted: canUseFullScreenIntent,
+        ),
+      ];
+    }
+
+    return permissions;
   }
 
   Future<List<LocalNotificationPermissionStatus>>
@@ -220,7 +235,17 @@ class LocalNotificationService {
       }
     }
 
-    return requestPermissions();
+    final permissions = await requestPermissions();
+    if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
+      final androidPlugin = _notifications
+          .resolvePlatformSpecificImplementation<
+            AndroidFlutterLocalNotificationsPlugin
+          >();
+      await androidPlugin?.requestFullScreenIntentPermission();
+      return checkStrongPermissions();
+    }
+
+    return permissions;
   }
 
   Future<List<LocalNotificationPermissionStatus>> requestPermissions() async {
@@ -281,6 +306,13 @@ class LocalNotificationService {
                 >()
                 ?.requestExactAlarmsPermission() ??
             AppSettings.openAppSettings(),
+      LocalNotificationPermissionType.fullScreenIntent =>
+        _notifications
+                .resolvePlatformSpecificImplementation<
+                  AndroidFlutterLocalNotificationsPlugin
+                >()
+                ?.requestFullScreenIntentPermission() ??
+            AppSettings.openAppSettings(),
       LocalNotificationPermissionType.batteryOptimization =>
         auto_start.disableBatteryOptimization(),
       LocalNotificationPermissionType.autoStart =>
@@ -325,6 +357,22 @@ class LocalNotificationService {
     }
 
     await AppSettings.openAppSettings(type: AppSettingsType.notification);
+  }
+
+  Future<bool> _canUseFullScreenIntent() async {
+    try {
+      return await _fullScreenIntentChannel.invokeMethod<bool>(
+            'canUseFullScreenIntent',
+          ) ??
+          true;
+    } on PlatformException catch (error, stackTrace) {
+      AppLogger.error(
+        'Failed to check full-screen intent permission.',
+        error: error,
+        stackTrace: stackTrace,
+      );
+      return true;
+    }
   }
 
   Future<bool> shouldRequestBackgroundPermission() async {

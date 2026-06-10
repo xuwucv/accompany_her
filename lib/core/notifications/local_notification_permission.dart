@@ -1,6 +1,7 @@
 enum LocalNotificationPermissionType {
   notification,
   exactAlarm,
+  fullScreenIntent,
   batteryOptimization,
   autoStart,
 }

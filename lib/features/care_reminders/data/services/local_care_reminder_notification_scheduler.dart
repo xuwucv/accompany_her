@@ -96,6 +96,8 @@ class LocalCareReminderNotificationScheduler
           ReminderPermissionType.notification,
         LocalNotificationPermissionType.exactAlarm =>
           ReminderPermissionType.exactAlarm,
+        LocalNotificationPermissionType.fullScreenIntent =>
+          ReminderPermissionType.fullScreenIntent,
         LocalNotificationPermissionType.batteryOptimization =>
           ReminderPermissionType.batteryOptimization,
         LocalNotificationPermissionType.autoStart =>
@@ -114,6 +116,8 @@ class LocalCareReminderNotificationScheduler
         LocalNotificationPermissionType.notification,
       ReminderPermissionType.exactAlarm =>
         LocalNotificationPermissionType.exactAlarm,
+      ReminderPermissionType.fullScreenIntent =>
+        LocalNotificationPermissionType.fullScreenIntent,
       ReminderPermissionType.batteryOptimization =>
         LocalNotificationPermissionType.batteryOptimization,
       ReminderPermissionType.autoStart =>

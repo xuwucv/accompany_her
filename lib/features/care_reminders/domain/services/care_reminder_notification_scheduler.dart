@@ -3,6 +3,7 @@ import '../entities/care_reminder.dart';
 enum ReminderPermissionType {
   notification,
   exactAlarm,
+  fullScreenIntent,
   batteryOptimization,
   autoStart,
 }

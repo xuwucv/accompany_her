@@ -197,6 +197,13 @@ class AppLocalizationsZh extends AppLocalizations {
       '允许应用关闭后仍按设定时间触发提醒。';
 
   @override
+  String get careReminderPermissionFullScreen => '锁屏弹窗权限';
+
+  @override
+  String get careReminderPermissionFullScreenDescription =>
+      '允许强提醒在锁屏时以闹钟弹窗方式显示。';
+
+  @override
   String get careReminderPermissionBattery => '电池无限制';
 
   @override

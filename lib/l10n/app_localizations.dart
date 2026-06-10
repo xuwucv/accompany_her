@@ -464,6 +464,18 @@ abstract class AppLocalizations {
   /// **'允许应用关闭后仍按设定时间触发提醒。'**
   String get careReminderPermissionExactAlarmDescription;
 
+  /// No description provided for @careReminderPermissionFullScreen.
+  ///
+  /// In zh, this message translates to:
+  /// **'锁屏弹窗权限'**
+  String get careReminderPermissionFullScreen;
+
+  /// No description provided for @careReminderPermissionFullScreenDescription.
+  ///
+  /// In zh, this message translates to:
+  /// **'允许强提醒在锁屏时以闹钟弹窗方式显示。'**
+  String get careReminderPermissionFullScreenDescription;
+
   /// No description provided for @careReminderPermissionBattery.
   ///
   /// In zh, this message translates to:

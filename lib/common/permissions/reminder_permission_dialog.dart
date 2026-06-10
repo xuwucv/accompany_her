@@ -39,12 +39,16 @@ class _ReminderPermissionDialog extends StatefulWidget {
 class _ReminderPermissionDialogState extends State<_ReminderPermissionDialog>
     with WidgetsBindingObserver {
   late List<ReminderPermissionStatus> _permissions;
+  late bool _usesStrongPermissionCheck;
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     _permissions = widget.permissions;
+    _usesStrongPermissionCheck = widget.permissions.any((permission) {
+      return permission.type == ReminderPermissionType.fullScreenIntent;
+    });
   }
 
   @override
@@ -135,7 +139,9 @@ class _ReminderPermissionDialogState extends State<_ReminderPermissionDialog>
   }
 
   Future<void> _refreshPermissions() async {
-    final permissions = await widget.scheduler.checkWeakReminderPermissions();
+    final permissions = _usesStrongPermissionCheck
+        ? await widget.scheduler.checkStrongReminderPermissions()
+        : await widget.scheduler.checkWeakReminderPermissions();
 
     if (!mounted) {
       return;
@@ -150,6 +156,7 @@ class _ReminderPermissionDialogState extends State<_ReminderPermissionDialog>
     return switch (type) {
       ReminderPermissionType.notification => Icons.notifications_outlined,
       ReminderPermissionType.exactAlarm => Icons.alarm,
+      ReminderPermissionType.fullScreenIntent => Icons.open_in_full,
       ReminderPermissionType.batteryOptimization => Icons.battery_saver,
       ReminderPermissionType.autoStart => Icons.restart_alt,
     };
@@ -160,7 +167,8 @@ class _ReminderPermissionDialogState extends State<_ReminderPermissionDialog>
       ReminderPermissionType.autoStart => 0,
       ReminderPermissionType.notification => 1,
       ReminderPermissionType.exactAlarm => 2,
-      ReminderPermissionType.batteryOptimization => 3,
+      ReminderPermissionType.fullScreenIntent => 3,
+      ReminderPermissionType.batteryOptimization => 4,
     };
   }
 
@@ -170,6 +178,8 @@ class _ReminderPermissionDialogState extends State<_ReminderPermissionDialog>
         l10n.careReminderPermissionNotification,
       ReminderPermissionType.exactAlarm =>
         l10n.careReminderPermissionExactAlarm,
+      ReminderPermissionType.fullScreenIntent =>
+        l10n.careReminderPermissionFullScreen,
       ReminderPermissionType.batteryOptimization =>
         l10n.careReminderPermissionBattery,
       ReminderPermissionType.autoStart => l10n.careReminderPermissionAutoStart,
@@ -185,6 +195,8 @@ class _ReminderPermissionDialogState extends State<_ReminderPermissionDialog>
         l10n.careReminderPermissionNotificationDescription,
       ReminderPermissionType.exactAlarm =>
         l10n.careReminderPermissionExactAlarmDescription,
+      ReminderPermissionType.fullScreenIntent =>
+        l10n.careReminderPermissionFullScreenDescription,
       ReminderPermissionType.batteryOptimization =>
         l10n.careReminderPermissionBatteryDescription,
       ReminderPermissionType.autoStart =>
