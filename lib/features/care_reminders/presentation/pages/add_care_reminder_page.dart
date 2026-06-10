@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_popup/flutter_popup.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -304,11 +305,42 @@ class _AddCareReminderPageState extends ConsumerState<AddCareReminderPage> {
                         ],
                       ),
                     const SizedBox(height: AppSpacing.md),
-                    Text(
-                      l10n.careReminderStrengthTitle,
-                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.w700,
-                      ),
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          l10n.careReminderStrengthTitle,
+                          style: Theme.of(context).textTheme.titleMedium
+                              ?.copyWith(fontWeight: FontWeight.w700),
+                        ),
+                        const SizedBox(width: AppSpacing.xs),
+                        CustomPopup(
+                          position: PopupPosition.top,
+                          contentPadding: const EdgeInsets.all(AppSpacing.md),
+                          contentRadius: AppRadius.md,
+                          content: SizedBox(
+                            width: 240,
+                            child: Text(
+                              l10n.careReminderStrengthHelp,
+                              style: Theme.of(context).textTheme.bodySmall,
+                            ),
+                          ),
+                          child: Tooltip(
+                            message: l10n.careReminderStrengthHelpTooltip,
+                            child: SizedBox(
+                              width: 32,
+                              height: 32,
+                              child: Icon(
+                                Icons.help_outline,
+                                size: 18,
+                                color: Theme.of(
+                                  context,
+                                ).colorScheme.onSurfaceVariant,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                     const SizedBox(height: AppSpacing.sm),
                     SegmentedButton<String>(

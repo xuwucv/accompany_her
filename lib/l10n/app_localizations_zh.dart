@@ -71,6 +71,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get careReminderStrengthTitle => '提醒方式';
 
   @override
+  String get careReminderStrengthHelpTooltip => '提醒方式说明';
+
+  @override
+  String get careReminderStrengthHelp =>
+      '弱提醒：到点发送通知，适合普通照护事项。\n强提醒：到点以闹钟方式响铃，可在通知栏或弹窗中停止或稍后提醒。';
+
+  @override
   String get careReminderStrengthWeak => '弱提醒';
 
   @override

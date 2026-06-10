@@ -218,6 +218,18 @@ abstract class AppLocalizations {
   /// **'提醒方式'**
   String get careReminderStrengthTitle;
 
+  /// No description provided for @careReminderStrengthHelpTooltip.
+  ///
+  /// In zh, this message translates to:
+  /// **'提醒方式说明'**
+  String get careReminderStrengthHelpTooltip;
+
+  /// No description provided for @careReminderStrengthHelp.
+  ///
+  /// In zh, this message translates to:
+  /// **'弱提醒：到点发送通知，适合普通照护事项。\n强提醒：到点以闹钟方式响铃，可在通知栏或弹窗中停止或稍后提醒。'**
+  String get careReminderStrengthHelp;
+
   /// No description provided for @careReminderStrengthWeak.
   ///
   /// In zh, this message translates to:

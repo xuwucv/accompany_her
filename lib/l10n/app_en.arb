@@ -25,6 +25,8 @@
   "careReminderDateLabel": "Reminder date",
   "careReminderTimeLabel": "Reminder time",
   "careReminderStrengthTitle": "Reminder strength",
+  "careReminderStrengthHelpTooltip": "Reminder strength help",
+  "careReminderStrengthHelp": "Weak: sends a notification at the scheduled time.\nStrong: rings like an alarm and can be stopped or snoozed from the notification or popup.",
   "careReminderStrengthWeak": "Weak",
   "careReminderStrengthStrong": "Strong",
   "careReminderRepeatTitle": "Repeat",

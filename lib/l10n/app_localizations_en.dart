@@ -73,6 +73,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get careReminderStrengthTitle => 'Reminder strength';
 
   @override
+  String get careReminderStrengthHelpTooltip => 'Reminder strength help';
+
+  @override
+  String get careReminderStrengthHelp =>
+      'Weak: sends a notification at the scheduled time.\nStrong: rings like an alarm and can be stopped or snoozed from the notification or popup.';
+
+  @override
   String get careReminderStrengthWeak => 'Weak';
 
   @override
